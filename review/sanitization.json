@@ -1,6 +1,6 @@
 {
   "stagedPaths": 189,
-  "historyCommits": 6,
+  "historyCommits": 7,
   "generatedArtifacts": {
     "seed": 814713,
     "artifacts": {
@@ -73,16 +73,16 @@
         "sha256": "6103f595c414ddef775a49919b98852bbac2a4eadf66fc4d37d22c037eb04950"
       },
       "hub.en.html": {
-        "bytes": 1690574,
-        "sha256": "2bdbc44a25c52fa83051dbc4e89aba64ff4659aa2a3287aecdc50f90529b0992"
+        "bytes": 1690573,
+        "sha256": "bce0345eebfd8ea2d02bd46fa75930285260a712447c8442e1023ff227357038"
       },
       "developer/index.html": {
-        "bytes": 1692449,
-        "sha256": "35ac09e9eea21e17013ae0e2dd83893ccd454d4714388d112c92401503cdc172"
+        "bytes": 1692448,
+        "sha256": "1da3475692465f45fcae006d86984643714bc3003100a3745742b0bca36bd1bd"
       },
       "databuilder.html": {
-        "bytes": 1690577,
-        "sha256": "946d4161b0936db3975bcec715bfdc68f683b72a8589b9bf9f395e4e45a41df0"
+        "bytes": 1690576,
+        "sha256": "59b00ff7b802b8ab9c522fae36b0fcf37597504492f86c4835537ee033b7bc7a"
       },
       "databuilder-source.zip": {
         "bytes": 85546,

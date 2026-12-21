@@ -68,7 +68,9 @@ const online = html.replace('</footer>', '<a href="../">Ver edições</a><a href
 const configFile = new URL('developer/vite.config.mjs', root);
 await build({configFile: fileURLToPath(configFile)});
 const notices = await thirdPartyNotices();
-const developer = injectPolicy(await read('dist/developer/index.html')).replace('</head>', () => tabIcon +
+// Vite may write CRCRLF after the injected snapshot on a Windows checkout.
+const hubHtml = (await read('dist/developer/index.html')).replace(/\r+\n/g, '\n');
+const developer = injectPolicy(hubHtml).replace('</head>', () => tabIcon +
   '<!--\n' + notices.replaceAll('--', '—') + '\n--></head>');
 // Only the portal and hosted Hub have a local apple-touch-icon. Offline files remain data-only.
 const withLocalIcon = page => page.replace('img-src data:;', "img-src data: 'self';");
