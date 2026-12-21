@@ -1,0 +1,8 @@
+{
+  "bucket": "ASSET_BUCKET",
+  "uniformBucketLevelAccess": true,
+  "publicAccessPrevention": "enforced",
+  "snapshotKey": "snapshots/SNAPSHOT_VERSION/synthetic.json",
+  "assetPrefix": "creative/SNAPSHOT_VERSION/",
+  "manifestFields": ["object", "generation", "bytes", "sha256", "source", "license"]
+}

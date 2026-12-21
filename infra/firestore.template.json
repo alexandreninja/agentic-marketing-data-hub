@@ -1,0 +1,7 @@
+{
+  "collection": "demo_sessions",
+  "documentKey": "OPAQUE_SESSION_ID",
+  "fields": {"profileId": "string", "createdAt": "timestamp", "expiresAt": "timestamp"},
+  "ttlField": "expiresAt",
+  "access": "backend service account"
+}

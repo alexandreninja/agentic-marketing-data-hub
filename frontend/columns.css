@@ -1,0 +1,61 @@
+/* Minhas colunas · utiliza as mesmas superfícies e tokens do Executive */
+#dialog[data-columns]{width:min(94vw,840px);max-width:none;max-height:92dvh;padding:22px 24px;overscroll-behavior:contain}
+#dialog[data-columns] .dtop h2{font-size:26px;letter-spacing:-.55px}
+#columnEditor{font-size:14px;line-height:1.35}
+#columnEditor input:not([type=checkbox]),#columnEditor select{font-size:14px;min-height:40px;width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;border-radius:9px}
+.ceProfile,.ceName,.ceButtons,#ceConfirm{display:flex;align-items:end;gap:10px;margin-top:12px}
+.ceProfile label,.ceName label{flex:1;min-width:0;font-weight:700}
+.ceName label input,.ceProfile label select{display:block;margin-top:5px}
+.ceHint,#ceInstructions{color:var(--muted);font-size:13px;margin-top:7px;overflow-wrap:anywhere}
+#ceInstructions{min-height:40px;display:flex;align-items:center;margin:0 0 6px}
+#ceMessage[data-error],#columnEditor .ceDelete{color:#b32342}
+.dark #ceMessage[data-error],.dark #columnEditor .ceDelete{color:#ffabab}
+#ceConfirm{background:var(--soft);border-radius:8px;padding:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.ceGrid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:24px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.ceGrid h3{margin:0 0 9px;font-size:18px}
+.ceGrid #ceCount{font:700 12px Figtree,Arial,sans-serif;margin-left:5px}
+#ceChoices,#ceOrder{position:relative;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;max-height:clamp(156px,35dvh,356px);padding:3px 4px;margin:6px 0 0;list-style:none}
+#ceChoices label,#ceOrder li{display:flex;align-items:center;gap:7px;border-radius:9px;min-height:40px;line-height:1.18}
+#ceChoices label{cursor:pointer;padding:6px 8px;margin-bottom:3px}
+#ceChoices label:hover,#ceChoices label:has(:checked){background:var(--soft)}
+#ceChoices input{width:17px;height:17px;accent-color:var(--blue);margin:2px 3px;flex:none}
+#ceChoices label:has(:focus-visible){outline:2px solid var(--blue);outline-offset:-2px}
+#ceOrder [data-item]{position:relative;border:1px solid var(--line);background:var(--surface);padding:4px 5px;gap:2px;font-weight:600}
+#ceOrder li+li{margin-top:6px}
+#ceOrder.ceDragging li:not(.ceMoving){transition:transform var(--micro) var(--curve)}
+#ceOrder li.ceMoving{border-color:var(--blue);box-shadow:0 5px 15px #07163d30;z-index:2;background:var(--soft)}
+.ceText{flex:1;min-width:0;overflow-wrap:anywhere;padding:0 4px}
+.ceGrip,.ceControl{display:grid;place-items:center;min-width:32px;min-height:34px;flex:none;color:var(--blue);padding:0;border:0;background:transparent;border-radius:7px}
+.ceGrip{touch-action:none;user-select:none;cursor:grab;color:var(--muted);min-width:25px}
+.ceMoving .ceGrip{cursor:grabbing}
+.ceControl:hover:not(:disabled){background:var(--soft)}.ceControl:disabled{opacity:.36}
+.ceControl:focus-visible{outline-offset:-2px}
+.ceFooter{background:var(--surface);border-top:1px solid var(--line);margin-top:14px;padding-top:4px;position:sticky;bottom:-1px;z-index:3}
+.ceButtons{align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.ceButtons>:first-child{margin-right:auto}
+#columnEditor .btn{min-height:39px;font-size:14px}
+#cols{max-width:min(100%,260px);text-overflow:ellipsis}
+#campaign-table .tabletools .btn{display:inline-flex;gap:7px;align-items:center}
+#campaign-table .tabletools select,#campaign-table .tabletools .btn,#campaign-table .tabletools input{min-height:39px}
+@media(max-width:720px){
+ #dialog[data-columns]{padding:15px 13px;max-height:94dvh;width:min(96vw,500px)}
+ #dialog[data-columns] .dtop h2{font-size:22px}
+ .ceGrid{grid-template-columns:1fr;gap:12px;padding-top:10px;margin-top:10px}
+ #ceChoices,#ceOrder{max-height:174px;overscroll-behavior:auto}
+ #ceInstructions{min-height:auto;margin:4px 0}
+ .ceProfile,.ceName,.ceButtons{gap:7px;margin-top:8px}
+ .ceProfile,.ceName{flex-wrap:wrap}
+ .ceName label,.ceProfile label{min-width:142px}
+ #ceMessage,.ceHint,#ceInstructions{font-size:12px}
+ #columnEditor .btn{padding:7px 9px;font-size:13px}
+ .ceFooter{margin-top:10px;padding:4px 0 0}
+ .ceButtons>:first-child{margin-right:auto}
+ #cols{min-width:110px;max-width:100%;width:130px;flex:1}
+ .ceText{font-size:13px}
+ .ceControl{min-width:30px;min-height:36px}
+ .ceGrip{min-width:23px}
+}
+@media(max-height:530px){.ceFooter{position:static}}
+@media(prefers-reduced-motion:reduce){#ceOrder.ceDragging li{transition:none!important}}
+#ceChoices:has(label:not([hidden])):after{display:none}#ceChoices:after{content:"Nenhum indicador encontrado.";font-size:13px;color:var(--muted)}
+#campaign-table .tablescroll th,#campaign-table .tablescroll td{vertical-align:middle}#campaign-table .tablescroll td:not(:first-child){font-variant-numeric:tabular-nums}

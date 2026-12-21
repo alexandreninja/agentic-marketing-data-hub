@@ -1,0 +1,15 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: marketing-demo-service
+spec:
+  template:
+    spec:
+      serviceAccountName: SERVICE_ACCOUNT
+      containers:
+        - image: IMAGE_REF
+          ports:
+            - containerPort: 8080
+          env:
+            - name: BIND_ADDRESS
+              value: "0.0.0.0"
