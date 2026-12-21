@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "visibility": "portfolio",
+  "historicalBasis": {
+    "delivery": "2026-12-19",
+    "sessions": ["25", "25.1", "26", "27", "28"],
+    "evidencePolicy": "Institutional operational evidence remains in private custody"
+  },
+  "candidate": {
+    "dataSeed": 814713,
+    "buildManifest": "dist/manifest.json",
+    "sanitizationManifest": "review/sanitization.json",
+    "review": "review/REVIEW.md",
+    "browserResults": "review/browser-results.json",
+    "screenshots": {
+      "Executive": "review/screenshots/executive.png",
+      "Movimento": "review/screenshots/movimento.png",
+      "Atlântico": "review/screenshots/atlantico.png",
+      "Atlântico mobile": "review/screenshots/atlantico-mobile.png"
+    },
+    "tests": ["tests/model.test.mjs", "tests/browser.mjs", "scripts/audit.py"]
+  }
+}

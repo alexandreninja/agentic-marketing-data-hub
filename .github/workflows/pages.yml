@@ -1,0 +1,48 @@
+name: Release approved candidate to Pages
+on:
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: Full SHA of the commit approved for public release
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: pages
+jobs:
+  build:
+    if: ${{ !github.event.repository.private && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify release revision
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+        run: test "$APPROVED_SHA" = "$GITHUB_SHA"
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm run build
+      - run: npm test
+      - run: npm run audit
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

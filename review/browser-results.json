@@ -1,0 +1,15 @@
+{
+  "browser": "159.0.8154.113",
+  "checks": [
+    "file://, rede offline, abertura sem senha e progresso simulado",
+    "três layouts, três temas, indicadores invariantes e capturas",
+    "filtro dependente e hierarquia de mídia",
+    "campanhas, perfil de colunas, criativos e ampliação",
+    "guia, reorganização e explicação de proveniência",
+    "preferências por navegador e visualização móvel",
+    "cancelamento e retomada em simulação lenta",
+    "build servido no subcaminho do Pages, download offline e API HTTP"
+  ],
+  "errors": [],
+  "outbound": []
+}
