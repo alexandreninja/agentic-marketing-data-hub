@@ -2,7 +2,7 @@ MIT License
 
 Copyright (c) 2026 Alexandre Carvalho Ribeiro Costa
 
-Scope: the original DataBuilder code, the generic shared analytical engine,
+Scope: the original Agentic Marketing Data Hub interface code, the generic shared analytical engine,
 synthetic generator and contracts distributed in databuilder-source.zip.
 Third-party components retain their own license terms. This notice grants no
 rights over materials in the institutional Portfolio Edition.

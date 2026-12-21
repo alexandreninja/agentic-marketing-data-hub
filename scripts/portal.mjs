@@ -1,0 +1,79 @@
+import {readFile} from 'node:fs/promises';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import * as lucide from 'lucide-react';
+import {localize} from '../portal/english.mjs';
+
+const root = new URL('../', import.meta.url);
+const bytes = name => readFile(new URL(name,root));
+const read = async name => (await bytes(name)).toString('utf8').replaceAll('\r\n','\n');
+const inline = (type, data) => 'data:'+type+';base64,'+Buffer.from(data).toString('base64');
+const base = 'https://alexandreninja.github.io/agentic-marketing-data-hub/';
+const icon = await read('docs/visual/dashboard.svg');
+const mark = inline('image/svg+xml',icon);
+const hub = await bytes('review/screenshots/databuilder-light.png');
+export const tabIcon = '<link rel="icon" type="image/svg+xml" href="'+mark+'">';
+export const publicFiles = {
+  'favicon.svg':icon,
+  'favicon-16.png':await bytes('docs/visual/icon-16.png'),
+  'favicon-32.png':await bytes('docs/visual/icon-32.png'),
+  'favicon-48.png':await bytes('docs/visual/icon-48.png'),
+  'apple-touch-icon.png':await bytes('docs/visual/icon-180.png'),
+  'icon-192.png':await bytes('docs/visual/icon-192.png'),
+  'icon-512.png':await bytes('docs/visual/icon-512.png'),
+  'thumbnail.png':await bytes('docs/visual/thumbnail.pt.png'),
+  'thumbnail-en.png':await bytes('docs/visual/thumbnail.en.png'),
+  'hub-preview.png':hub
+};
+
+export function sharing(isHub,en=false,frame=false) {
+  const title = isHub ? 'Agentic Marketing Data Hub' : en ? '2026 Management Dashboard · Sebrae Rio Paid Media Management Platform' :
+    'Dashboard Gerencial 2026 · Plataforma de Gestão de Tráfego do Sebrae Rio';
+  const description = en ? 'Compare paid media campaigns and conversions by initiative in an interactive demo with synthetic data.' :
+    isHub ? 'Experimente o painel de mídia e adapte o código, as fontes e os testes à sua equipe.' :
+    'Compare campanhas e conversões por iniciativa na demonstração interativa com dados sintéticos.';
+  const alt = en ? 'Sebrae Rio 2026 paid media management dashboard' : isHub ? 'Visão geral do Agentic Marketing Data Hub com dados sintéticos' :
+    'Dashboard Gerencial 2026 da Plataforma de Gestão de Tráfego do Sebrae Rio';
+  const image = base+(isHub?'hub-preview.png':en?'thumbnail-en.png':'thumbnail.png');
+  const ptURL=base+(isHub?'developer/':frame?'case.html':'');
+  const enURL=base+(isHub?'developer/?lang=en':frame?'case.en.html':'index.en.html');
+  const url = en?enURL:ptURL;
+  const og = {type:'website',locale:en?'en_US':'pt_BR',title,description,url,image,'image:type':'image/png',
+    'image:width':isHub?'1440':'1200','image:height':isHub?'1000':'630','image:alt':alt};
+  const twitter = {card:'summary_large_image',title,description,image,'image:alt':alt};
+  return [
+    '<meta name="theme-color" content="'+(isHub?'#073741':'#164bdb')+'">',
+    '<link rel="canonical" href="'+url+'">',
+    '<link rel="alternate" hreflang="pt-BR" href="'+ptURL+'">',
+    '<link rel="alternate" hreflang="en" href="'+enURL+'">',
+    '<link rel="alternate" hreflang="x-default" href="'+ptURL+'">',
+    '<link rel="apple-touch-icon" sizes="180x180" href="'+(isHub?'../':'./')+'apple-touch-icon.png">',
+    ...Object.entries(og).map(([k,v])=>'<meta property="og:'+k+'" content="'+v+'">'),
+    ...Object.entries(twitter).map(([k,v])=>'<meta name="twitter:'+k+'" content="'+v+'">')
+  ].join('\n');
+}
+
+// Local vector paths for the two profile links. No third-party requests at runtime.
+const social = {
+  Github:'M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.25.8-.56V20.6c-3.2.7-3.9-1.4-3.9-1.4-.5-1.35-1.3-1.71-1.3-1.71-1-.7.08-.7.08-.7 1.18.09 1.8 1.2 1.8 1.2 1.06 1.8 2.76 1.28 3.45.97.1-.76.42-1.28.76-1.57-2.61-.3-5.35-1.3-5.35-5.8 0-1.29.46-2.34 1.2-3.17-.12-.3-.51-1.5.13-3.12 0 0 .98-.32 3.22 1.2a11 11 0 0 1 5.86 0C17.29 5 18.27 5.3 18.27 5.3c.64 1.62.25 2.82.13 3.12.74.83 1.2 1.88 1.2 3.17 0 4.5-2.74 5.49-5.35 5.8.43.36.8 1.08.8 2.19v3.26c0 .31.2.66.8.56A11.7 11.7 0 0 0 12 .6Z',
+  Linkedin:'M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM4 9v11h3.3V9Zm1.65-5.5a1.93 1.93 0 1 0 0 3.86 1.93 1.93 0 1 0 0-3.86ZM10 9v11h3.35v-5.45c0-3.5 3.95-3.7 3.95 0V20h3.3v-6.45c0-5.4-5.35-5.8-7.25-3.22V9Z'
+};
+function glyph(_, name) {
+  if (social[name]) return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="'+social[name]+'"/></svg>';
+  return renderToStaticMarkup(createElement(lucide[name],{'aria-hidden':true}));
+}
+export async function renderPortal(counts,en=false) {
+  const preview = async name => inline('image/png',await bytes('review/screenshots/'+name+(en?'-en':'')+'.png'));
+  const css = await read('portal/portal.css');
+  const script = await read('portal/portal.js');
+  return localize(await read('developer/portal.html'),en)
+    .replace('</head>',tabIcon+sharing(false,en)+'</head>')
+    .replace(/\{\{(\w+)\}\}/g,glyph)
+    .replace('/* PORTAL_CSS */',()=>css)
+    .replace('/* PORTAL_JS */',()=>script)
+    .replace('/* CHANNEL_COUNTS */',JSON.stringify(counts))
+    .replace('PORTFOLIO_PREVIEW',await preview('executive'))
+    .replace('MOVIMENTO_PREVIEW',await preview('movimento'))
+    .replace('ATLANTICO_PREVIEW',await preview('atlantico'))
+    .replace('DEVELOPER_PREVIEW',en?await preview('hub'):inline('image/png',hub));
+}

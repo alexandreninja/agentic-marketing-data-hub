@@ -5,6 +5,9 @@ import {build} from 'vite';
 import {generate} from '../data/generate.mjs';
 import {makeModel} from '../data/model.mjs';
 import {packageDeveloper, thirdPartyNotices} from './package-developer.mjs';
+import {renderPortal, publicFiles, sharing, tabIcon} from './portal.mjs';
+import {localize} from '../portal/english.mjs';
+import {englishDashboard} from '../portal/dashboard-en.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = async file => (await readFile(new URL(file, root), 'utf8')).replace(/\r\n/g, '\n');
@@ -65,10 +68,17 @@ const online = html.replace('</footer>', '<a href="../">Ver edições</a><a href
 const configFile = new URL('developer/vite.config.mjs', root);
 await build({configFile: fileURLToPath(configFile)});
 const notices = await thirdPartyNotices();
-const developer = injectPolicy(await read('dist/developer/index.html')).replace('</head>', () =>
+const developer = injectPolicy(await read('dist/developer/index.html')).replace('</head>', () => tabIcon +
   '<!--\n' + notices.replaceAll('--', '—') + '\n--></head>');
-const developerHosted = developer.replace('</head>', '<meta name="editions-portal" content="available"></head>');
-const inter = await readFile(new URL('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', root));
+// Only the portal and hosted Hub have a local apple-touch-icon. Offline files remain data-only.
+const withLocalIcon = page => page.replace('img-src data:;', "img-src data: 'self';");
+const developerHosted = withLocalIcon(developer).replace('</head>', sharing(true)+'<meta name="editions-portal" content="available"></head>');
+const translated=englishDashboard(html);
+if (process.argv.includes('--previews')) {
+  await writeFile(new URL('dashboard.en.html',out),translated);
+  await writeFile(new URL('developer/index.html',out),developerHosted);
+  process.exit(0);
+}
 // Calculate every channel union from the original facts. The portal only switches views.
 const model = makeModel(snapshot);
 const channels = ['Meta Ads', 'Google Ads', 'TikTok Ads'].map(platform =>
@@ -79,19 +89,21 @@ const counts = Array.from({length:8}, (_, mask) => {
   return [selection.reduce((n, rows) => n + model.measure(rows).leads, 0),
     model.measure(selection.flat()).leads];
 });
-const preview = async name => 'data:image/png;base64,' +
-  (await readFile(new URL('review/screenshots/' + name + '.png', root))).toString('base64');
-const portal = injectPolicy(await read('developer/portal.html'))
-  .replace('<!-- HUB -->', await read('docs/visual/hub.svg'))
-  .replace('/* CHANNEL_COUNTS */', JSON.stringify(counts))
-  .replace('PORTFOLIO_PREVIEW', await preview('executive'))
-  .replace('DEVELOPER_PREVIEW', await preview('databuilder-light'))
-  .replace('/* PORTAL_FONT */', () =>
-  '@font-face{font-family:Inter;src:url(data:font/woff2;base64,' + inter.toString('base64') +
-  ') format("woff2");font-weight:100 900;font-display:swap}');
+const portalPage = async en => withLocalIcon(injectPolicy(await renderPortal(counts,en)))
+  .replace('</head>', () => '<!--\n' + licenses.join('\n') + '\nCampuni · authorized portfolio demonstration. See ASSET_NOTICE.md.\n--></head>')
+  .replace('/* PORTAL_FONT */', () => fonts.join('\n'));
 await mkdir(new URL('portfolio/', out), {recursive: true});
+const caseFrame = async en => withLocalIcon(injectPolicy(localize(await read('portal/case.html'),en,true)))
+  .replace("default-src 'none';", "default-src 'none'; frame-src 'self';")
+  .replace('</head>',tabIcon+sharing(false,en,true)+'</head>');
 const artifacts = {
-  'index.html': portal, 'portfolio/index.html': online, [offlineName]: html,
+  'case.html':await caseFrame(false),
+  'case.en.html':await caseFrame(true),
+  ...publicFiles,
+  'index.html':await portalPage(false), 'index.en.html':await portalPage(true),
+  'portfolio/index.html': online, [offlineName]: html,
+  'dashboard.en.html':translated,
+  'hub.en.html':developer.replace('<html lang="pt-BR">','<html lang="en">'),
   'developer/index.html': developerHosted, 'databuilder.html': developer,
   'databuilder-source.zip': await packageDeveloper(notices),
   'DEVELOPER-NOTICES.txt': notices,

@@ -1,0 +1,16 @@
+{
+  "browser": "159.0.8154.113",
+  "widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "checks": [
+    "PT default in en-US, English and back, anchors, metadata and three English downloads",
+    "Case and Hub language controls, four raw values against API for year and Meta Ads, contextual return",
+    "Offline Hub and dashboard, catalog selection and localized PNG links"
+  ],
+  "errors": []
+}

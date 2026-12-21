@@ -1,5 +1,7 @@
 # Contrato local marketing_demo_v1
 
+[Português](API.md) · [English](API.en.md)
+
 Base local `http://127.0.0.1:8787/api/v1/`. As rotas de leitura usam o catálogo gerado com a mesma seed do painel. O contrato de portfólio tem versão e envelope próprios.
 
 | Rota | Retorno |

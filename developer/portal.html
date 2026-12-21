@@ -3,182 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Como ligar investimento em anúncios a conversões sem contar leads em duplicidade. Case de Alexandre Carvalho Ribeiro Costa com dois dashboards e código reutilizável.">
-<title>Agentic Marketing Data Hub · Alexandre Carvalho Ribeiro Costa</title>
+<title>Dashboard Gerencial 2026 · Plataforma de Gestão de Tráfego do Sebrae Rio</title>
+<meta name="description" content="Explore campanhas, investimentos e conversões por iniciativa na Plataforma de Gestão de Tráfego do Sebrae Rio. Demonstração com dados sintéticos.">
 <style>
 /* PORTAL_FONT */
-:root{font:100% Inter,system-ui,sans-serif;color-scheme:dark;--bg:#061524;--panel:#0d2236;--ink:#f4f9ff;--dim:#bdd0df;--mint:#5ae9cb;--blue:#90c7ff;--line:#2a4459;--ease:cubic-bezier(.22,1,.36,1)}
-:root.light{color-scheme:light;--bg:#f6fafc;--panel:#fff;--ink:#092039;--dim:#39546b;--mint:#006955;--blue:#1459ab;--line:#b8cfde}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 78% 18rem,#0c8da81a,transparent 38rem),var(--bg)}
-a,button{color:inherit;text-decoration:none;transition:color .2s,transform .3s var(--ease)}
-button{font:inherit;background:none;cursor:pointer;border:1px solid var(--line);border-radius:50%;width:42px;height:42px;display:grid;place-items:center}
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:5px}
-a:hover,button:hover,summary:hover{color:var(--mint)}
-.wrap{width:min(1240px,89%);margin:auto}
-.top,nav,.brand,.actions,.foot,.by,.head,.primary,.file,.key{display:flex;align-items:center}
-.top,.foot,.head{justify-content:space-between;border-bottom:1px solid var(--line)}
-.top{min-height:78px}
-.brand{font-size:1.36rem;letter-spacing:-.05em;font-weight:780;gap:10px}
-.brand svg{width:24px;color:var(--mint)}
-nav{font-size:.92rem;font-weight:550;gap:clamp(14px,2.5vw,40px)}
-nav a,.file{padding-block:12px}
-.light .sun,:root:not(.light) .moon{display:none}
-.skip{position:absolute;top:-150px;background:var(--panel);padding:12px}
-.skip:focus{top:5px;z-index:1}
-.hero{position:relative;isolation:isolate;padding:clamp(46px,4.7vw,75px) 0}
-.hero>svg{position:absolute;right:-4%;top:0;width:52%;height:100%;z-index:-1}
-h1,h2,h3,p{margin:0;text-wrap:balance}
-h1{font-size:clamp(2.5rem,5.35vw,4.85rem);font-weight:700;line-height:1.02;letter-spacing:-.062em}
-h1 span{display:block;color:var(--mint)}
-.hero p{font-size:clamp(1.02rem,1.45vw,1.24rem);line-height:1.58;color:var(--dim);max-width:min(50%,54ch);margin:24px 0 20px;text-wrap:pretty}
-.by{gap:10px;flex-wrap:wrap;font-size:.92rem;font-weight:600}
-.by:before{content:"";width:30px;height:2px;background:var(--mint)}
-.head{padding:0 0 17px;gap:14px;flex-wrap:wrap}
-.head p{font-size:.93rem;color:var(--dim)}
-h2{font-weight:660;font-size:clamp(1.45rem,2.1vw,2rem);letter-spacing:-.042em}
-.editions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-top:23px}
-article{--accent:var(--blue);--wash:#357cf51a;background:linear-gradient(115deg,var(--wash),transparent),var(--panel);border-radius:20px;padding:clamp(20px,2.5vw,38px) clamp(20px,2.7vw,40px) 0;display:flex;flex-direction:column;overflow:hidden;border:1px solid color-mix(in srgb,var(--line),var(--accent) 28%);min-width:0}
-article+article{--accent:var(--mint);--wash:#0ca6891a}
-h3{font-weight:705;letter-spacing:-.045em;font-size:clamp(1.6rem,2.4vw,2.2rem)}
-article p,.story p,.foot{color:var(--dim);line-height:1.55}
-article p{margin:12px 0 22px;text-wrap:pretty;max-width:51ch}
-.actions{gap:8px 23px;flex-wrap:wrap;margin-top:auto;font-size:.93rem;font-weight:650}
-.primary,.file{gap:10px;min-height:46px}
-.primary{background:var(--accent);color:var(--bg);border-radius:9px;padding:10px 18px}
-.primary:hover{color:var(--bg);transform:translateY(-3px);box-shadow:0 6px 18px #0002}
-.file:hover,.foot a:hover{text-decoration:underline;text-underline-offset:4px}
-.preview{border-radius:10px 10px 0 0;margin-top:28px;overflow:hidden;box-shadow:0 0 0 1px #708fad66,0 10px 30px #00102140;aspect-ratio:2.48;transition:transform .45s var(--ease)}
-.preview img{display:block;width:100%;height:auto}
-article:focus-within .preview,article:hover .preview{transform:translateY(-4px) scale(1.015)}
-.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);margin:76px 0}
-.story h2{font-size:clamp(2rem,3vw,2.75rem);line-height:1.1}
-.story p{margin:1rem 0;text-wrap:pretty}
-summary{font-weight:650;cursor:pointer;padding:12px 0}
-fieldset{border:0;padding:0;margin:0;min-width:0}
-legend{font-weight:650;padding:0;margin-bottom:14px}
-.key{gap:10px 20px;flex-wrap:wrap}
-label{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:42px}
-input{margin:0;width:18px;height:18px;accent-color:var(--mint)}
-output{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 0;border-top:1px solid var(--line);padding-top:19px;gap:16px;color:var(--dim)}
-output b{display:block;font-size:clamp(2rem,4vw,3.6rem);color:var(--blue);font-weight:680;letter-spacing:-.055em}
-output span+span b{color:var(--mint)}
-.foot{border-top:1px solid var(--line);border-bottom:0;padding:24px 0 32px;gap:12px 24px;flex-wrap:wrap;font-size:.9rem}
-.foot a{color:var(--ink);font-weight:600}
-@media(max-width:900px){.wrap{width:92%}.editions{gap:16px}.hero p{max-width:55%}.actions{gap:6px 16px}.story{grid-template-columns:1fr;margin-block:46px}}
-@media(max-width:760px){
- .wrap{width:89%}.editions{grid-template-columns:1fr}.top{min-height:66px}nav a[href^="#"]{display:none}
- .brand{font-size:1.12rem;gap:6px}.brand svg{width:19px}nav{gap:12px;font-size:.84rem}
- .hero{padding:32px 0}.hero>svg{top:0;right:-5%;width:43%;height:150px}
- h1{font-size:clamp(2rem,8.3vw,3rem);max-width:60%}.hero p{max-width:100%;margin:22px 0 14px}
- .by{font-size:.85rem;gap:7px}.by:before{width:14px}.head{gap:8px}.actions{font-size:.88rem}.primary{padding-inline:13px}
- .story{gap:24px}.foot{align-items:start;flex-direction:column}.preview{margin-top:19px}
-}
-@media(prefers-reduced-motion:no-preference){
- html{scroll-behavior:smooth}
- .hero>svg{animation:rise .7s var(--ease) backwards}
- article{animation:rise .45s .08s var(--ease) backwards}article+article{animation-delay:.15s}
- @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.primary:hover,article:hover .preview,article:focus-within .preview{transform:none}}
+/* PORTAL_CSS */
 </style>
 </head>
-<body>
-<a class="skip" href="#edicoes">Ir para os painéis</a>
-<div class="wrap">
-<header class="top">
- <span class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect y="14" width="6" height="10" rx="2"/><rect x="9" y="7" width="6" height="17" rx="2"/><rect x="18" width="6" height="24" rx="2"/></svg>DataBuilder</span>
- <nav aria-label="Navegação principal">
-  <a href="#edicoes">Edições</a><a href="#metodo">Como medir</a>
-  <a href="https://github.com/alexandreninja/agentic-marketing-data-hub">GitHub ↗</a>
-  <button id="theme" aria-label="Usar tema claro">
-   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
-    <path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/>
-   </svg>
-  </button>
- </nav>
+<body id="topo">
+<a class="skip" href="#case">Ir para o dashboard</a>
+<header class="mast">
+  <div class="frame line">
+    <a class="project" href="#topo">Sebrae Rio <span>Marketing e Comunicação</span></a>
+    <!-- LANGUAGES -->
+    <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">{{Menu}}{{X}}</button>
+    <nav id="nav" aria-label="Principal">
+      <a href="#case" aria-current="location">Dashboard</a>
+      <a href="#metodo">Metodologia</a>
+      <a href="#hub">Criar meu painel</a>
+      <span class="networks">
+        <button id="theme" aria-label="Usar tema escuro">{{Moon}}{{Sun}}</button>
+      </span>
+    </nav>
+  </div>
 </header>
 <main>
- <header class="hero">
-  <!-- HUB -->
-  <h1>Agentic Marketing <span>Data Hub</span></h1>
-  <p>Quanto custa conquistar um lead quando a mesma pessoa aparece em três canais? Este painel cruza o investimento em mídia com os registros de conversão de cada iniciativa.</p>
-  <div class="by">Alexandre Carvalho Ribeiro Costa</div>
- </header>
- <section id="edicoes" aria-labelledby="choose">
-  <div class="head"><h2 id="choose">Escolha sua edição</h2><p>Mesmos dados sintéticos e cálculos nas duas versões.</p></div>
-  <div class="editions">
-   <article>
-    <h3>Portfolio Edition</h3>
-    <p>Conheça o painel gerencial do Sebrae Rio. Compare campanhas e criativos em três layouts, do Executive ao Atlântico.</p>
-    <div class="actions"><a class="primary" href="./portfolio/">Abrir Portfolio <span aria-hidden="true">→</span></a><a class="file" aria-label="HTML offline da Portfolio Edition" href="./agentic-marketing-data-hub.html" download>HTML offline ↓</a></div>
-    <div class="preview"><img alt="Visão Executive do painel gerencial com dados fictícios" src="PORTFOLIO_PREVIEW"></div>
-   </article>
-   <article>
-    <h3>Developer Edition</h3>
-    <p>Explore os filtros e indicadores no DataBuilder. Use o código React e o motor de cálculo para criar seu próprio painel.</p>
-    <div class="actions"><a class="primary" href="./developer/">Abrir DataBuilder <span aria-hidden="true">→</span></a><a class="file" aria-label="HTML offline da Developer Edition" href="./databuilder.html" download>HTML offline ↓</a></div>
-    <div class="preview"><img alt="Visão geral do DataBuilder com filtros e indicadores configuráveis" src="DEVELOPER_PREVIEW"></div>
-   </article>
-  </div>
- </section>
- <section id="metodo" class="story" aria-labelledby="method">
-  <div>
-   <h2 id="method">Por que a soma dos canais infla o total?</h2>
-   <p>Uma pessoa pode chegar à mesma iniciativa por anúncios diferentes. Ao reunir os canais, o painel conta esse par uma vez. Em outra iniciativa, a mesma pessoa pode contar de novo.</p>
-   <details><summary>Como isso afeta o custo por lead?</summary><p>Somar leads repetidos faz o custo parecer menor. O CPL consolidado divide o investimento em inscrição e captação pelos pares distintos atribuídos à mídia paga. Sem denominador válido, o painel exibe um traço.</p></details>
-  </div>
-  <fieldset>
-   <legend>Experimente combinar os canais</legend>
-   <div class="key">
-    <label><input type="checkbox" value="1" checked>Meta Ads</label>
-    <label><input type="checkbox" value="2" checked>Google Ads</label>
-    <label><input type="checkbox" value="4" checked>TikTok Ads</label>
-   </div>
-   <output aria-live="polite" aria-atomic="true"></output>
-   <p id="context">Dados sintéticos de 2026. Cada par reúne uma pessoa e uma iniciativa.</p>
-  </fieldset>
- </section>
+  <section id="case" aria-labelledby="title">
+    <div class="frame hero">
+      <div class="lead">
+        <div class="client">Plataforma de Gestão de Tráfego</div>
+        <h1 id="title">Dashboard<br>Gerencial <em>2026</em></h1>
+        <p>Quanto foi investido em cada iniciativa? Compare campanhas do Google Ads, Meta Ads e TikTok Ads e confira quais conversões vieram de mídia paga.</p>
+        <div class="actions">
+          <a class="cta" href="./case.html">Explorar o dashboard {{ArrowUpRight}}</a>
+          <a class="quiet" href="./agentic-marketing-data-hub.html" download="plataforma-gestao-trafego.html">{{Download}} HTML offline</a>
+        </div>
+        <small>Demonstração não oficial e não comercial com dados sintéticos.</small>
+      </div>
+      <figure class="showcase" aria-label="Layouts do painel do Sebrae Rio">
+        <div class="laptop">
+          <button class="expand" aria-label="Ampliar painel do Sebrae Rio" aria-haspopup="dialog">
+            <img width="1440" height="960" src="PORTFOLIO_PREVIEW" alt="Painel gerencial no layout Executive">
+            <img width="1440" height="960" src="MOVIMENTO_PREVIEW" alt="Painel gerencial no layout Movimento" hidden>
+            <img width="1440" height="960" src="ATLANTICO_PREVIEW" alt="Painel gerencial no layout Atlântico" hidden>
+          </button>
+        </div>
+        <figcaption>
+          <div role="group" aria-label="Escolher layout da prévia" class="switch">
+            <button aria-pressed="true">Executive</button>
+            <button aria-pressed="false">Movimento</button>
+            <button aria-pressed="false">Atlântico</button>
+          </div>
+          <button class="zoom" aria-label="Ampliar prévia" aria-haspopup="dialog" title="Ampliar prévia">{{Maximize2}}</button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="metodo" class="frame split" aria-labelledby="problem">
+    <div class="explain">
+      <div class="eyeline">{{ChartNoAxesCombined}} A decisão de marketing</div>
+      <h2 id="problem">Quantos leads chegaram pelos três canais?</h2>
+      <p>Uma pessoa pode responder a mais de um anúncio da mesma iniciativa. Somar os leads de cada canal contaria essa pessoa mais de uma vez.</p>
+      <p>No painel, cada combinação de pessoa e iniciativa conta uma vez. Mude os canais para ver a diferença.</p>
+      <details>
+        <summary>Como isso afeta o custo por lead? {{ChevronDown}}</summary>
+        <p>Contar leads repetidos faz o custo parecer menor. Para calcular o CPL consolidado, o painel divide o investimento em inscrição e captação pelos pares distintos com evidência de mídia paga. Sem um denominador válido, o painel mostra um traço.</p>
+        <a href="https://github.com/alexandreninja/agentic-marketing-data-hub/blob/codex/portfolio-experience/docs/guide.md#indicadores">Conferir os cálculos {{ArrowUpRight}}</a>
+      </details>
+    </div>
+    <fieldset class="lab">
+      <legend>Combine os canais</legend>
+      <div class="channels">
+        <label><input type="checkbox" value="1" checked>Meta Ads</label>
+        <label><input type="checkbox" value="2" checked>Google Ads</label>
+        <label><input type="checkbox" value="4" checked>TikTok Ads</label>
+      </div>
+      <output aria-atomic="true" aria-live="polite"></output>
+      <small>Base sintética de 2026 · Uma pessoa pode participar de várias iniciativas.</small>
+    </fieldset>
+  </section>
+  <section id="hub" aria-labelledby="own">
+    <div class="frame">
+      <div class="eyeline">{{CodeXml}} Engenharia compartilhada</div>
+      <h2 id="own">Quer construir sua própria solução de <em>Marketing Intelligence?</em></h2>
+      <div class="split">
+        <div class="explain">
+          <h3>Agentic Marketing Data Hub</h3>
+          <p>O Hub é a versão independente da engenharia de mensuração desenvolvida para o Sebrae Rio. O pacote reúne um painel em React, o motor de cálculo e uma API local de leitura.</p>
+          <div class="actions">
+            <a class="cta" data-demo href="./developer/">Experimentar o Hub {{ArrowUpRight}}</a>
+            <a class="quiet" href="./databuilder.html" download="agentic-marketing-data-hub-demo.html">{{Download}} HTML offline</a>
+          </div>
+          <details>
+            <summary>Como adaptar para minha equipe? {{ChevronDown}}</summary>
+            <p>Comece pela base sintética e rode os testes do ZIP. Personalize cores e componentes. Para conectar outra fonte, implemente um adaptador e valide unidades, cobertura e deduplicação. Os modelos de infraestrutura exigem configuração própria.</p>
+            <p>Um agente de IA pode ajudar a mapear campos e revisar os testes. O cálculo continua em código e o painel roda sem IA.</p>
+          </details>
+          <div class="resources">
+            <a href="./databuilder-source.zip" download="agentic-marketing-data-hub-source.zip">{{FileArchive}} Código reutilizável · ZIP</a>
+            <a href="https://github.com/alexandreninja/agentic-marketing-data-hub/blob/codex/portfolio-experience/docs/guide.md#tutoria">Tutoria com IA {{ArrowUpRight}}</a>
+          </div>
+        </div>
+        <button class="hub-preview" aria-haspopup="dialog" aria-label="Ampliar prévia do Hub">
+          <img width="1440" height="1000" loading="lazy" src="DEVELOPER_PREVIEW" alt="Visão geral do Agentic Marketing Data Hub com dados sintéticos">
+          <span>{{Maximize2}}</span>
+        </button>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="foot">
- <span>Portfolio Edition · Demonstração não oficial e não comercial</span>
- <a href="https://github.com/alexandreninja/agentic-marketing-data-hub#readme">Documentação ↗</a>
- <a href="./databuilder-source.zip" download>Código reutilizável · ZIP ↓</a>
+<footer class="frame">
+  <div class="resources">
+    <a href="https://github.com/alexandreninja">{{Github}} GitHub do autor</a>
+    <a href="https://www.linkedin.com/in/alexandrecarvalhoribeirocosta/">{{Linkedin}} LinkedIn</a>
+  </div>
+  <div class="resources">
+    <a href="https://github.com/alexandreninja/agentic-marketing-data-hub/tree/codex/portfolio-experience#readme">Documentação {{BookOpen}}</a>
+    <a href="#topo">Topo {{ArrowUp}}</a>
+  </div>
 </footer>
-</div>
+<dialog aria-labelledby="zoom-title">
+  <header><h2 id="zoom-title"></h2><button aria-label="Fechar prévia" autofocus>{{X}}</button></header>
+  <p class="pan-hint" id="pan-hint">{{MoveHorizontal}} Arraste para os lados ou use as setas para ver o painel.</p>
+  <div tabindex="0" role="region" aria-label="Imagem ampliada com rolagem" aria-describedby="pan-hint"><img alt=""></div>
+</dialog>
 <script>
-const theme = document.getElementById('theme');
-function setTheme(light) {
-  document.documentElement.classList.toggle('light', light);
-  theme.setAttribute('aria-label', light ? 'Usar tema escuro' : 'Usar tema claro');
-}
-try { setTheme(localStorage.getItem('hub.theme') === 'light'); } catch {}
-theme.onclick = () => {
-  const light = !document.documentElement.classList.contains('light');
-  setTheme(light);
-  try { localStorage.setItem('hub.theme', light ? 'light' : 'dark'); } catch {}
-};
 const counts = /* CHANNEL_COUNTS */;
-const group = document.querySelector('fieldset');
-const output = group.querySelector('output');
-function compare() {
-  const mask = [...group.querySelectorAll(':checked')].reduce((sum, input) => sum + Number(input.value), 0);
-  if (!mask) {
-    output.textContent = 'Selecione ao menos um canal.';
-    return;
-  }
-  const [sum, unique] = counts[mask];
-  output.innerHTML = '<span>Soma dos canais<b>' + sum.toLocaleString('pt-BR') +
-    '</b></span><span>Pares distintos<b>' + unique.toLocaleString('pt-BR') + '</b></span>';
-}
-group.onchange = compare;
-compare();
-if (location.protocol === 'file:') {
-  document.querySelectorAll('.actions').forEach(row => {
-    row.querySelector('.primary').href = row.querySelector('.file').href;
-  });
-}
+/* PORTAL_JS */
 </script>
 </body>
 </html>

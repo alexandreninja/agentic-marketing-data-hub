@@ -1,12 +1,14 @@
-# Como ler e reproduzir o case
+# Plataforma de Gestão de Tráfego do Sebrae Rio · Dashboard Gerencial 2026
 
-[Início](../README.md) · [English](guide.en.md) · [Indicadores](#indicadores) · [Arquitetura](#arquitetura) · [Reprodução](#reprodução) · [Glossário](#glossário) · [Tutoria](#tutoria)
+[Português](guide.md) · [English](guide.en.md)
+
+[Início](../README.md) · [Indicadores](#indicadores) · [Arquitetura](#arquitetura) · [Reprodução](#reprodução) · [Glossário](#glossário) · [Tutoria](#tutoria)
 
 ## Case
 
 Imagine que a equipe de Growth precise explicar o custo de captar participantes para um evento. A campanha de vídeo trouxe visualizações, a de tráfego trouxe visitas e a de inscrição registrou resultados na plataforma. Qual desses números ajuda a decidir quanto investir na próxima edição?
 
-Na Plataforma de Gestão de Tráfego entregue ao Sebrae Rio em **19 de dezembro de 2026**, Alexandre Carvalho Ribeiro Costa trabalhou na ligação entre a pergunta de marketing e a implementação. Três escolhas orientaram a entrega.
+O dashboard entregue em **19 de dezembro de 2026** organiza a análise em torno de três decisões de gestão.
 
 | Escolha | O que o gestor consegue fazer |
 | --- | --- |
@@ -14,7 +16,7 @@ Na Plataforma de Gestão de Tráfego entregue ao Sebrae Rio em **19 de dezembro 
 | Preservar a unidade de cada objetivo | Comparar custos de campanhas que buscam o mesmo tipo de resultado. |
 | Reconciliar conversões com evidências de origem | Conferir quantos pares de pessoa e iniciativa têm vínculo direto e quantos entram pela identificação da mídia paga. |
 
-O resultado foi uma interface gerencial com indicadores, campanhas, criativos e metodologia. A [Portfolio Edition](https://alexandreninja.github.io/agentic-marketing-data-hub/portfolio/) demonstra essa experiência. A [Developer Edition](https://alexandreninja.github.io/agentic-marketing-data-hub/developer/) permite estudar e adaptar a solução genérica. O [resumo do case](../CASE_BRIEF.md) delimita a entrega. Todos os exemplos a seguir usam uma simulação de 2026.
+O resultado foi uma interface gerencial com indicadores, campanhas, criativos e metodologia. A [Portfolio Edition](#reprodução) demonstra essa experiência. O [Agentic Marketing Data Hub](#reprodução) permite estudar e adaptar a solução genérica. O [resumo do case](../CASE_BRIEF.md) delimita a entrega. Todos os exemplos a seguir usam uma simulação de 2026.
 
 ## Indicadores
 
@@ -22,9 +24,11 @@ O resultado foi uma interface gerencial com indicadores, campanhas, criativos e 
 
 ### Quantos leads chegaram pelos três canais?
 
-1. Na **Visão geral** da DataBuilder, comece com o ano inteiro. Se já houver filtros ativos, use **Limpar recorte**. Em **Leads únicos**, confira 748.
+1. Na **Visão geral** do Hub, comece com o ano inteiro. Se já houver filtros ativos, use **Limpar recorte**. Em **Leads únicos**, confira 748.
 2. Em **Plataforma**, selecione um canal de cada vez. Meta Ads mostra 601, Google Ads mostra 589 e TikTok Ads mostra 590.
 3. Volte a todas as plataformas. A soma dos três números é 1.780 porque um par pode aparecer em vários canais. O painel reúne os conjuntos e conta cada par uma única vez. A mesma pessoa em duas iniciativas distintas conta duas vezes.
+
+![A soma de 1.780 leads por canal corresponde a 748 pares distintos na visão consolidada](visual/evolution.pt.png)
 
 **Para o relatório da iniciativa**, use o total recalculado no recorte. Para investigar um canal, use seu próprio recorte. A sobreposição também pode ocorrer entre meses, por isso o total anual pode divergir da soma da coluna de leads no CSV.
 
@@ -65,7 +69,7 @@ A [especificação](../MASTER_SPEC.md) descreve o fluxo institucional. Bronze co
 | Gerar | A [seed 814713](../data/generate.mjs) produz 24 campanhas, 48 anúncios e 1.980 observações. Cada fato corresponde a um anúncio em um dia observado. O catálogo atribui o objetivo explicitamente. |
 | Reconciliar | O [schema SQLite](../data/schema.sql) exige compatibilidade entre fato e iniciativa. A referência explícita de campanha prevalece. Quando contraditória, invalida o vínculo. Quando ausente, a combinação exata de origem, meio e campanha nas UTMs pode confirmar a mídia paga. |
 | Medir | O [motor](../data/model.mjs) reúne pares nos objetivos de inscrição e captação. Dos 748 pares do ano, 701 têm referência aceita e 47 são adicionais, identificados por UTM e fora do conjunto vinculado. A [consulta SQL](../data/metrics.sql) refaz o cálculo independentemente. |
-| Apresentar | O [adaptador Portfolio](../frontend/demo.js) e o [adaptador DataBuilder](../developer/analytics.mjs) usam o mesmo motor local. A [API HTTP](API.md) oferece os resultados para outros consumidores. O GitHub Pages serve os arquivos estáticos. |
+| Apresentar | O [adaptador Portfolio](../frontend/demo.js) e o [adaptador Hub](../developer/analytics.mjs) usam o mesmo motor local. A [API HTTP](API.md) oferece os resultados para outros consumidores. O GitHub Pages serve os arquivos estáticos. |
 
 ### Desenvolvimento assistido por IA
 
@@ -107,7 +111,17 @@ A evolução para 2027 é uma proposta. Para avaliar uma integração assistida 
 
 ## Reprodução
 
-**Para explorar sem instalar**, baixe o HTML da [Portfolio](https://alexandreninja.github.io/agentic-marketing-data-hub/agentic-marketing-data-hub.html) ou da [DataBuilder](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder.html) pelo portal e abra o arquivo no navegador. Os dados e as fontes estão incorporados.
+Para avaliar esta branch, abra o [workflow do candidato](https://github.com/alexandreninja/agentic-marketing-data-hub/actions/workflows/verify.yml?query=branch%3Acodex%2Fportfolio-experience), escolha uma execução concluída com sucesso para o commit exato e baixe **portfolio-and-developer-candidate** em **Artifacts**. Entre no GitHub se solicitado. Extraia o download preservando as pastas. O artefato contém o conteúdo de `dist/`. Se ele expirou ou a revisão é posterior à execução, faça o build local pelos comandos abaixo.
+
+| Experiência | Português (padrão) | English |
+| --- | --- | --- |
+| Portal | `index.html` | `index.en.html` |
+| Case com navegação de retorno | `case.html` | `case.en.html` |
+| Dashboard do case autocontido | `agentic-marketing-data-hub.html` | `dashboard.en.html` |
+| Hub servido | `developer/` | `developer/?lang=en` |
+| Hub autocontido | `databuilder.html` | `hub.en.html` |
+
+Abra o HTML autocontido diretamente para uso offline. Para navegar por todas as rotas estáticas, rode `python -m http.server 8080 --bind 127.0.0.1` na pasta extraída e visite o [portal local](http://127.0.0.1:8080/). O servidor estático atende os arquivos. Para consultar também a API analítica, use o build de código abaixo. O arquivo `databuilder-source.zip` dentro do candidato contém o código reutilizável.
 
 **Para verificar o repositório**, use Node.js 22.12 ou superior, npm, Git e Python 3 com SQLite. Execute na raiz do clone, na revisão que pretende avaliar.
 
@@ -140,11 +154,11 @@ node tests/browser.mjs
 node tests/browser-editions.mjs
 ```
 
-Esses testes geram capturas e resultados em `review/`. É possível apontar `BROWSER_PATH` para um navegador compatível já instalado. Consulte a [revisão](../review/G4.md) para comparar os resultados e conhecer os limites dos testes.
+Esses testes geram capturas e resultados em `review/`. É possível apontar `BROWSER_PATH` para um navegador compatível já instalado. Consulte a [revisão](../review/RECYCLE.md) para comparar os resultados e conhecer os limites dos testes.
 
-### Adaptar somente a DataBuilder
+### Adaptar somente o Hub
 
-Extraia o [ZIP de código](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder-source.zip). Na pasta extraída, rode `npm ci`, `npm run build`, `npm test` e `npm start`. Abra a [DataBuilder local](http://127.0.0.1:8787/developer/). O pacote tem seu próprio README, comandos e [escopo de licença](../LICENSE-DEVELOPER.txt). Os [ativos institucionais](../ASSET_NOTICE.md) permanecem separados.
+Extraia o arquivo `databuilder-source.zip` do candidato baixado e abra seu README. Na pasta extraída, rode `npm ci`, `npm run build`, `npm test` e `npm start`. Abra o [Hub local](http://127.0.0.1:8787/developer/). O pacote tem seu próprio README, comandos e [escopo de licença](../LICENSE-DEVELOPER.txt). Os [ativos institucionais](../ASSET_NOTICE.md) permanecem separados.
 
 ## Glossário
 
@@ -164,8 +178,23 @@ Para estudar o case com um assistente de IA, compartilhe apenas os arquivos púb
 
 > Leia este guia, `data/model.mjs` e `tests/model.test.mjs`. Se algum arquivo estiver inacessível, diga qual falta. Guie-me pelo exemplo de Inscrições, um filtro por vez. Peça que eu identifique o numerador, o denominador e a unidade antes de mostrar a resposta. Confira o resultado na API sintética ou explique como eu posso verificá-lo. Encerre com o exemplo de zero e indisponibilidade. Diferencie o que você verificou de uma hipótese e não solicite credenciais nem dados reais.
 
+### Da demonstração ao seu primeiro adaptador
+
+![Tutoria do Hub com etapas para mapear uma fonte, adaptar os componentes e verificar os resultados](visual/adapt.pt.png)
+
+Comece com uma pergunta que a nova fonte precisa responder. Se ela entrega apenas totais mensais de uma campanha, é possível avaliar o investimento por período, mas faltam os registros por pessoa e iniciativa para calcular leads distintos entre canais.
+
+1. **Reproduza o exemplo antes de editar.** Extraia o ZIP e siga o [README do pacote](../developer/REUSE.md). Anote o resultado anual com a seed padrão, depois filtre Meta Ads. Espere 748 e 601 leads, respectivamente.
+2. **Defina o contrato.** Construa uma pequena amostra fictícia da nova fonte. Para cada campo de campanhas, anúncios, fatos e conversões em `data/generate.mjs`, documente a origem, a unidade, a chave e a possibilidade de ausência. Identifique as medidas que a fonte permite publicar.
+3. **Adapte as duas entradas.** A configuração Vite incorpora o snapshot no HTML. O servidor Node cria a base para a API. Faça ambos receberem o mesmo conteúdo normalizado e revise período, canais e cobertura declarados. Guarde a amostra original para os testes de regressão. Para mudar o visual, edite estilos, componentes e gráficos na pasta `developer/`.
+4. **Peça uma prova.** Compare um período vazio, um denominador zero e uma pessoa repetida entre canais. Use os mesmos filtros no HTML offline e na API. Verifique no replay os campos cobertos pelo SQL e registre versão, comandos e divergências.
+
+> Você será meu tutor de adaptação. Primeiro, ajude-me a definir a pergunta de negócio e a desenhar uma amostra inteiramente fictícia. Mostre como cada campo chega ao motor e quais indicadores perdem cobertura. Implemente uma transformação pequena e mostre o resultado nos testes. Só proponha integrar a fonte seguinte após reconciliar a primeira. Liste o que foi verificado e o que ainda depende de implementação.
+
+O fluxo pode ser conduzido com ChatGPT, Codex, Claude, Gemini ou outro agente com acesso aos arquivos. A execução offline e a API local dispensam esses serviços.
+
 ## Referências
 
-Os guias do autor sobre [Google Analytics MCP](https://github.com/alexandreninja/google-analytics-mcp-cloud-run-guide) e [Google Ads MCP](https://github.com/alexandreninja/google-ads-mcp-cloud-run-guide) aprofundam o uso de ferramentas remotas em Cloud Run. São leituras complementares. O painel executa localmente.
+Os guias sobre [Google Analytics MCP](https://github.com/alexandreninja/google-analytics-mcp-cloud-run-guide) e [Google Ads MCP](https://github.com/alexandreninja/google-ads-mcp-cloud-run-guide) aprofundam o uso de ferramentas remotas em Cloud Run. São leituras complementares. O painel executa localmente.
 
 [Voltar ao início](../README.md) · [Abrir o portal](https://alexandreninja.github.io/agentic-marketing-data-hub/)

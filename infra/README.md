@@ -1,5 +1,7 @@
 # Infraestrutura de referência
 
+[Português](README.md) · [English](README.en.md)
+
 | Arquivo | Uso previsto |
 | --- | --- |
 | `bigquery.sql` | Fato particionado e visão Gold por objetivo. O SQL em `data/` demonstra a união de conversões |

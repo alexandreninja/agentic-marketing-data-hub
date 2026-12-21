@@ -1,13 +1,15 @@
 # Estado do projeto
 
+[Português](PROJECT_STATE.md) · [English](PROJECT_STATE.en.md)
+
 | Gate | Estado |
 | --- | --- |
 | G0 · Recuperação | Sessões 25, 25.1, 26, 27 e 28, entrega definitiva e checkpoints privados inventariados |
 | G1 · Especificação | Grão, contratos, componentes e critérios de publicação definidos |
 | G2 · Demonstração | Candidato verificado com três layouts, tipografia e marca autorizadas e base sintética |
 | G3 · Publicação | [Portal ativo](https://alexandreninja.github.io/agentic-marketing-data-hub/) em `986459c199fd7f84ba2857207f0f1fe657494a33` |
-| G4.1–4.4 · Experiência de portfólio | [Candidato integrado e verificado](review/G4.md) em `codex/portfolio-experience` |
-| G4.5 · Aceite visual | Aguardando decisão humana. Sem integração em main ou atualização do Pages |
+| G4.1–4.4 · Experiência de portfólio | [Candidato anterior a78e796](review/G4.md) em `codex/portfolio-experience` |
+| G4.5 · Aceite visual | [Redesign do dashboard e evidências](review/RECYCLE.md). Aguardando decisão humana. Sem integração em main ou atualização do Pages |
 
 A referência é a entrega gerencial de 19/12/2026. Os arquivos públicos de prova documentam o candidato de portfólio. A revisão de procedência mantém seus recibos em custódia privada.
 

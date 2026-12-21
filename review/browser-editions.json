@@ -5,7 +5,7 @@
     "Seis valores brutos equivalentes no DOM de ambas as edições e na API em quatro recortes, incluindo CPR nulo",
     "Filtros dependentes, hierarquia, busca, criativos e UTMs, preferências persistentes",
     "Guia contextual, exportação, temas e responsividade em 1440, 390 e 320 px",
-    "HTML autocontido DataBuilder em file:// com rede desligada"
+    "HTML autocontido do Hub em file:// com rede desligada"
   ],
   "errors": [],
   "external": []

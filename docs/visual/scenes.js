@@ -1,100 +1,156 @@
 const params = new URLSearchParams(location.search);
 const en = params.get('lang') === 'en';
-const t = (pt,eng) => en ? eng : pt;
+const t = (pt, eng) => en ? eng : pt;
 const asset = params.get('asset') || 'cover';
-document.documentElement.lang = t('pt-BR','en');
-const iconPaths = {
-  database:'M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
-  link:'M14 7l2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0M10 17l-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0M8 16l8-8',
-  chart:'M3 3v18h18M8 16v-4m5 4V6m5 10V9',
-  code:'M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',
-  check:'M21 11a9 9 0 1 1-6-8M8 11l4 4 10-11',
-  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
-  message:'M3 3h18v14H9l-6 5ZM8 8h8m-8 4h4',
-  screen:'M2 4h20v13H2Zm10 13v4m-5 0h10'
-};
-const icon = name => name === 'playwright' ? '<img width="58" height="58" style="display:block;margin-bottom:42px" src="../../node_modules/playwright-core/lib/vite/traceViewer/playwright-logo.svg" alt="Playwright">' : '<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+iconPaths[name]+'"/></svg>';
-const logo = '<span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect y="14" width="6" height="10" rx="2"/><rect x="9" y="7" width="6" height="17" rx="2"/><rect x="18" width="6" height="24" rx="2"/></svg>DataBuilder</span>';
-const pair = (...items) => '<div class="pair">'+items.join('')+'</div>';
-const steps = (...items) => '<div class="steps">'+items.map(([glyph,title,body]) =>
-  '<article>'+icon(glyph)+'<h2>'+title+'</h2><p>'+body+'</p></article>').join('')+'</div>';
-const lane = (name, ...items) => '<h2>'+name+'</h2><div class="lane">'+items.map(([title,body]) =>
-  '<div><strong>'+title+'</strong><span>'+body+'</span></div>').join('')+'</div>';
-const panel = (tag,title,body,number='',style='') => '<article class="'+style+'"><small>'+tag+'</small><h2>'+title+'</h2>'+
-  (number?'<strong>'+number+'</strong>':'')+'<p>'+body+'</p></article>';
-const screen = (label,name,width) => '<article><h2>'+label+'</h2><img width="'+width+'" style="height:auto" alt="'+label+'" src="../../review/screenshots/'+name+'.png"></article>';
+const hub = 'Agentic Marketing Data Hub';
+const caseTitle = t('Plataforma de Gestão de Tráfego', 'Traffic Management Platform');
+document.documentElement.lang = en ? 'en' : 'pt-BR';
+
+const art = (viewBox, body, cls = '') =>
+  '<svg class="drawing '+cls+'" viewBox="'+viewBox+'" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
+const paths = (n, fn) => Array.from({length:n}, (_,i) => fn(i)).join('');
+const mast = label => '<header><span class="mast-label">'+label+'</span></header>';
+const foot = (note) => '<footer>'+note+'</footer>';
+const eyebrow = s => '<div class="eyebrow">'+s+'</div>';
+const title = (a,b) => eyebrow(a)+'<h1>'+b+'</h1>';
+const screen = (name,alt) => '<img class="screen" src="../../review/screenshots/'+(en?(name==='executive'?'executive-en':'hub-en'):name)+'.png" alt="'+alt+'">';
+const dashboard = screen('executive', t('Visão geral da Portfolio Edition no layout Executive','Portfolio Edition overview in the Executive layout'));
+const hubScreen = screen('databuilder-light',t('Visão geral da demonstração do Hub','Overview in the Hub demo'));
+// Staggered ribbons recall the visual language of the management dashboard.
+const ribbons = art('0 0 500 140', paths(6, i => {
+  const x = 4 + i * 84, y = 100 - i * 19;
+  const strip = (dy, color) => '<path fill="'+color+'" d="M'+x+' '+(y+dy)+'h80l-5 19h-80Z"/>';
+  return strip(0,'#68bdf8') + (i > 0 ? strip(38,'#9584f4') : '') + (i > 2 ? strip(76,'#9bf1bd') : '');
+}), 'ribbons');
+function showcase(image) {
+  return '<div class="showcase"><div class="screen-mat">'+image+'</div></div>';
+}
+const intro = t('Case profissional','Professional case study');
+function cover() {
+  const heading = t('Plataforma de<br><em>Gestão de Tráfego</em>', 'Traffic Management<br><em>Platform</em>');
+  const byline = t('Sebrae Rio  /  Marketing e Comunicação','Sebrae Rio  /  Marketing and Communications');
+  const sub = t('Investimentos, campanhas e conversões em um painel gerencial.', 'Spend, campaigns and conversions in one management dashboard.');
+  return '<div class="cover-spread"><div class="cover-copy">'+eyebrow(byline)+'<h1>'+heading+'</h1><p>'+sub+'</p></div>'+
+    showcase(dashboard)+'</div>'+ribbons+foot(t('Portfolio Edition  /  Dados sintéticos de 2026','Portfolio Edition  /  Synthetic 2026 data'));
+}
+const statement = (label, head, desc) => '<div class="statement">'+eyebrow(label)+'<h1>'+head+'</h1><p>'+desc+'</p></div>';
+function feature(isHub) {
+  const label = isHub ? t('Arquitetura reutilizável','Reusable architecture') : intro+' / Sebrae Rio';
+  const head = isHub ? 'Agentic Marketing<br><em>Data Hub</em>' : t('Por dentro do<br><em>Executive.</em>','Inside the<br><em>Executive view.</em>');
+  const body = isHub ? t('A engenharia do case ganhou uma interface independente. O mesmo motor calcula os indicadores na demonstração e na API local.','The engineering behind the case now powers an independent interface. The demo and local API use the same calculation engine.') :
+    t('Quanto foi investido? O que cada campanha entregou? A visão gerencial reúne os três canais e preserva a unidade de cada objetivo.','How much was spent? What did each campaign deliver? The management view brings three channels together and keeps each objective in its own unit.');
+  const detail = isHub ? t('HTML offline · Fontes · Testes','Offline HTML · Source code · Tests') : 'Meta Ads · Google Ads · TikTok Ads';
+  return mast(isHub ? hub : 'Sebrae Rio · Portfolio Edition')+'<div class="feature"><div>'+statement(label,head,body)+'<div class="detail">'+detail+'</div></div>'+showcase(isHub?hubScreen:dashboard)+'</div>'+
+    foot(isHub?t('O pacote reutilizável inclui somente ativos genéricos.','The reusable package includes only generic assets.'):t('Portfólio não oficial, não comercial · Dados sintéticos','Unofficial, noncommercial portfolio · Synthetic data'));
+}
+const row = (head,body) => '<div class="row"><h2>'+head+'</h2><p>'+body+'</p></div>';
+const lines = items => '<div class="rows">'+items.map(x=>row(...x)).join('')+'</div>';
+const item = (label,head,body) => '<div class="item">'+eyebrow(label)+'<h2>'+head+'</h2><p>'+body+'</p></div>';
+const split = (left,right) => '<div class="split"><div>'+left+'</div><div>'+right+'</div></div>';
+const cash = (pt,eng) => '<strong class="money">'+t(pt,eng)+'</strong>';
+const calc = (tag,amount,count,unit) => '<div class="calc">'+eyebrow(tag)+amount+'<span>'+count+'</span><p>'+unit+'</p></div>';
+const file = (name,head,body) => '<div class="file"><code>'+name+'</code><div><h2>'+head+'</h2><p>'+body+'</p></div></div>';
+const arrow = '<span class="arrow" aria-hidden="true">→</span>';
+const flow = (...s) => '<div class="flow">'+s.map(i=>'<b>'+i+'</b>').join(arrow)+'</div>';
+// Three separated isometric sheets show the successive changes in grain.
+const sheet = (y,colour,marks) => '<g transform="translate(0 '+y+')"><path d="M30 109 280 9 515 101 263 204Z" fill="'+colour+'" stroke="#073741" stroke-width="3"/>'+marks+'</g>';
+const layerPrint = art('0 0 548 440',
+  sheet(210,'#5479f3',paths(11,i=>'<path d="m'+(75+i*19)+' '+(106-i*7.6)+' 183 71" stroke="#c6d8ff" stroke-width="3"/>'))+
+  sheet(116,'#64d6cf',paths(7,i=>'<path d="m'+(97+i*24)+' '+(112-i*9.6)+' 139 55" stroke="#086660" stroke-width="3"/>'))+
+  sheet(20,'#ceff99',paths(4,i=>'<path d="m'+(172+i*30)+' '+(113-i*12)+' 47 -19 24 10 -47 19Z" fill="#306e56"/>')));
+const gitPrint = art('0 0 1400 140','<path d="M25 32H1376" stroke="#a3b7d3" stroke-width="3"/><path d="M32 32C182 32 189 108 351 108H885" stroke="#164bdb" stroke-width="8"/><path d="M885 108C1084 108 1080 32 1347 32" stroke="#486486" stroke-dasharray="10 12" stroke-width="4"/>'+[[32,32],[351,108],[885,108],[1347,32]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="14" stroke="#164bdb" stroke-width="5" fill="'+(i===3?'#f6f8fc':'#164bdb')+'"/>').join(''));
+const pulse = art('0 0 515 130',paths(8,i=>'<path d="M0 '+(58+i*5)+'C52 '+(115-i*10)+' 97 '+(12+i*12)+' 136 '+(76-i*8)+'S206 '+(3+i*5)+' 248 '+(58+i*4)+' 316 '+(108-i*8)+' 348 '+(60-i*4)+' 430 '+(18+i*7)+' 515 '+(71-i*6)+'" stroke="currentColor" stroke-width="2.3"/>'));
+const ticks = art('0 0 515 130',paths(28,i=>'<path d="M'+(10+i*18)+' 95v-'+(28+(i%7)*8)+'" stroke="currentColor" stroke-width="5"/>'));
+const codeItem = (subject,head,desc) => '<div class="stack-row"><span>'+subject+'</span><h2>'+head+'</h2><p>'+desc+'</p></div>';
+
 const scenes = {
- architecture:[
-  t('Do anúncio ao painel','From ad to dashboard'),
-  lane(t('Entrega institucional de 2026','2026 delivery'),
-    [t('Mídia + conversões','Ads + conversions'),t('Três canais e CRM','Three channels and CRM')],
-    ['Bronze → Silver → Gold',t('Tratamento em SQL e Python','SQL and Python processing')],
-    [t('API → painel','API → dashboard'),'Cloud Run → CloudPages'])+
-  lane(t('Demonstração pública','Public demo'),
-    [t('Gerador sintético','Synthetic generator'),'data/generate.mjs'],
-    [t('Motor compartilhado','Shared model'),'data/model.mjs'],
-    [t('Duas edições e API','Two editions and API'),t('HTML offline ou Node.js local','Offline HTML or local Node.js')]),
-  t('O replay em SQLite confere os cálculos da demonstração.','A SQLite replay checks the demo calculations.')],
- measurement:[
-  t('O que entra no denominador?','What goes in the denominator?'),
-  pair(panel(t('Mídia · CPR','Advertising · CPR'),t('Resultados Ads','Ad results'),t('R$ 65.599,13 ÷ 13.796 resultados reportados pelas plataformas.','BRL 65,599.13 ÷ 13,796 results reported by ad platforms.'),t('R$ 4,75','BRL 4.75')),
-       panel(t('Conversões · CPL consolidado','Conversions · Consolidated CPL'),t('Pares distintos','Distinct pairs'),t('R$ 65.599,13 ÷ 452 pares de pessoa e iniciativa com evidência de mídia paga.','BRL 65,599.13 ÷ 452 person–initiative pairs with evidence of paid media.'),t('R$ 145,13','BRL 145.13'))),
-  t('Inscrições · Três canais · Dados sintéticos de 2026','Registrations · Three channels · Synthetic 2026 data')],
- editions:[
-  t('Duas formas de investigar a mesma campanha','Two ways to explore the same campaign'),
-  pair(screen('Portfolio Edition · Sebrae Rio','executive',1440),screen('Developer Edition · DataBuilder','databuilder-light',1440)),
-  t('Portfólio não oficial e não comercial. A licença do ZIP exclui a interface Sebrae.','Unofficial, noncommercial portfolio. The ZIP license excludes the Sebrae interface.')],
- engineering:[
-  t('Quem calcula o indicador?','Who calculates the metric?'),
-  pair(panel(t('IA · probabilístico','AI · probabilistic'),t('Formular uma hipótese','Frame a hypothesis'),t('“O CPL mudou porque entrou outro canal?” Um assistente pode sugerir filtros e explicar como conferir a hipótese.','“Did CPL change when we added another channel?” An assistant can suggest filters and explain how to check.')),
-       panel(t('Código · determinístico','Code · deterministic'),t('Recalcular o recorte','Recalculate the selection'),t('O motor seleciona o gasto elegível, reúne pares distintos e divide os valores. O SQL permite repetir a conta.','The model selects eligible spend, counts distinct pairs and divides the values. SQL provides an independent check.'))),
-  t('Os painéis funcionam sem chamadas a modelos de linguagem.','Both dashboards run without calling a language model.')],
- medallion:[
-  t('Como um registro vira indicador','How a record becomes a metric'),
-  steps(['database','Bronze',t('Preserva as extrações de mídia e de conversões com sua origem.','Keeps snapshots of ad and conversion data with their source.')],
-        ['link','Silver',t('Reconcilia a campanha e a iniciativa com as evidências de conversão.','Matches campaign and initiative records to conversion evidence.')],
-        ['chart','Gold',t('Entrega à API os agregados adequados ao recorte solicitado.','Serves the API with aggregates for the requested selection.')]),
-  t('Arquitetura Medallion · Entrega institucional de 2026','Medallion architecture · 2026 delivery')],
- stack:[
-  t('O que roda na demonstração','Inside the demo'),
-  steps(['screen',t('Interfaces','Interfaces'),t('HTML, CSS e SVG na Portfolio. React, shadcn/ui e Tailwind CSS na DataBuilder.','HTML, CSS and SVG in Portfolio. React, shadcn/ui and Tailwind CSS in DataBuilder.')],
-        ['code',t('Motor de cálculo','Calculation engine'),t('O navegador e a API Node.js executam o mesmo módulo JavaScript.','The browser and the Node.js API run the same JavaScript module.')],
-        ['playwright',t('Verificação','Verification'),t('Python e SQLite para repetir a conta. Playwright para conferir as telas.','Python and SQLite to replay calculations. Playwright to check the screens.')]),
-  t('Vite empacota a Developer Edition em um único arquivo HTML.','Vite bundles Developer Edition into one HTML file.')],
- agents:[
-  t('Quando dividir o trabalho entre agentes?','When should agents split the work?'),
-  lane(t('Tarefas independentes desta revisão','Independent work in this review'),
-    [t('Coordenação','Coordination'),t('Delimita arquivos e critérios','Sets file boundaries and criteria')],
-    [t('Texto e interface','Copy and interface'),t('Em paralelo, com o mesmo contrato','In parallel under one contract')],
-    [t('Integração','Integration'),t('Portal, imagens e testes','Portal, images and tests')])+
-  lane(t('Se uma verificação falhar','If a check fails'),
-    [t('Localizar','Locate'),t('Isolar o recorte afetado','Isolate the affected selection')],
-    [t('Corrigir','Correct'),t('Revisar a camada responsável','Review the responsible layer')],
-    [t('Repetir','Retest'),t('Comparar as duas telas e a API','Compare both screens and the API')]),
-  t('O aceite visual cabe ao responsável pelo case.','The case owner reviews the visual result.')],
- context:[
-  t('Como retomar uma decisão sobre CPL','Revisiting a CPL decision'),
-  steps(['book',t('Estado','State'),t('PROJECT_STATE.md identifica o checkpoint e o que já foi aceito.','PROJECT_STATE.md identifies the checkpoint and previous approvals.')],
-        ['code',t('Contrato','Contract'),t('MASTER_SPEC.md registra quais gastos e quais pares entram no cálculo.','MASTER_SPEC.md defines which costs and pairs count towards CPL.')],
-        ['check',t('Evidência','Evidence'),t('EVIDENCE_INDEX.json aponta para o manifesto, os testes e a revisão.','EVIDENCE_INDEX.json points to the manifest, tests and review.')]),
-  t('Registre a decisão, a versão e o limite de acesso.','Record the decision, revision and access boundary.')],
- git:[
-  t('Da branch ao aceite visual','From branch to visual review'),
-  '<div class="branch"><svg viewBox="0 0 1456 168" aria-hidden="true"><path stroke="#40607a" stroke-width="4" d="M22 33H1420"/><path d="M22 33C250 33 202 121 397 121H770" fill="none" stroke="#5ff4d4" stroke-width="5"/><path d="M770 121C950 121 945 33 1147 33H1420" fill="none" stroke="#bea8ff" stroke-dasharray="12 12" stroke-width="5"/><g fill="#5ff4d4"><circle cx="22" cy="33" r="15"/><circle cx="397" cy="121" r="15"/><circle cx="770" cy="121" r="15"/><circle cx="1147" cy="33" r="15" fill="#bea8ff"/></g></svg>'+
-  [['main','986459c'],[t('Branch','Branch'),'codex/portfolio-experience'],[t('Candidato','Candidate'),t('Build, testes e revisão humana','Build, tests and human review')],[t('Após aceite','After approval'),t('Integração e publicação manual','Merge and manual release')]].map(([a,b])=>'<section><h2>'+a+'</h2><p>'+b+'</p></section>').join('')+'</div>',
-  t('A linha tracejada indica uma etapa futura.','The dashed line indicates a future step.')],
- roadmap:[
-  t('Onde a IA poderia entrar?','Where could AI fit?'),
-  pair(panel(t('2026 · entregue','2026 · delivered'),t('Painel gerencial','Management dashboard'),t('As camadas de dados alimentam uma API em Cloud Run. A equipe consulta os indicadores em CloudPages.','The data layers feed a Cloud Run API. The team reviews metrics in CloudPages.')),
-       panel(t('2027 · proposta','2027 · proposal'),t('Consulta assistida','Assisted queries'),t('Avaliar um cliente MCP de leitura. Testar se valores e lacunas de cobertura coincidem com a API para os mesmos filtros.','Evaluate a read-only MCP client. Check that values and coverage gaps match the API under identical filters.'),'','plan')),
-  t('A demonstração inclui um adaptador local com dados fictícios.','The demo includes a local adapter with synthetic data.')]
+  evolution:()=>plate(t('Sebrae Rio / Medição','Sebrae Rio / Measurement'),t('Da planilha ao painel.','From spreadsheet to dashboard.'),
+    split('<table><thead><tr><th>'+t('Canal','Channel')+'</th><th>Leads</th></tr></thead><tbody>'+
+      [['Meta Ads',601],['Google Ads',589],['TikTok Ads',590],[t('Soma','Sum'),t('1.780','1,780')]].map(([name,n])=>'<tr><td>'+name+'</td><td>'+n+'</td></tr>').join('')+
+      '</tbody></table>', '<div class="calc">'+eyebrow(t('Painel · Três canais','Dashboard · All channels'))+
+      cash('748','748')+'<span>'+t('Pares distintos de pessoa e iniciativa','Distinct person–initiative pairs')+'</span><p>'+
+      t('Se uma pessoa chega por dois canais para a mesma iniciativa, o painel a conta uma vez.','If someone arrives through two channels for the same initiative, the dashboard counts them once.')+'</p></div>'),
+    t('Exemplo com dados sintéticos · Janeiro a dezembro de 2026','Synthetic example · January to December 2026')),
+  case:()=>feature(false), editions:()=>feature(true),
+  architecture:()=>plate(t('Arquitetura de dados','Data architecture'),t('Do anúncio ao painel.','From ad to dashboard.'),
+    '<div class="lanes">'+item('Sebrae Rio · 2026',t('Entrega institucional','Institutional delivery'),t('Mídia paga e CRM alimentam uma arquitetura em camadas.','Paid media and CRM feed a layered data architecture.'))+
+    flow('Bronze / Silver / Gold','Cloud Run','CloudPages')+
+    item('Portfolio Edition + Hub',t('Demonstração pública','Public demonstration'),t('A base sintética percorre o motor compartilhado nas duas interfaces.','Synthetic data runs through the shared engine in both interfaces.'))+
+    flow(t('Gerador','Generator'),'makeModel',t('HTML ou API','HTML or API'))+'</div>',
+    t('O replay em SQLite verifica os cálculos da demonstração.','SQLite replay verifies the demo calculations.')),
+  measurement:()=>plate(t('Metodologia / Inscrições','Methodology / Registrations'),t('Quanto custa um resultado?','What does a result cost?'),
+    '<div class="measures">'+calc(t('CPR · Resultados de anúncios','CPR · Ad results'),cash('R$ 4,75','BRL 4.75'),t('R$ 65.599,13 ÷ 13.796','BRL 65,599.13 ÷ 13,796'),t('Resultados de inscrição reportados pelas plataformas.','Registration results reported by ad platforms.'))+
+    calc(t('CPL consolidado · Conversões','Consolidated CPL · Conversions'),cash('R$ 145,13','BRL 145.13'),t('R$ 65.599,13 ÷ 452','BRL 65,599.13 ÷ 452'),t('Pares distintos de pessoa e iniciativa com evidência de mídia paga.','Distinct person–initiative pairs with evidence of paid media.'))+'</div>',
+    t('Três canais · Mesmo investimento elegível · Dados sintéticos de 2026','Three channels · Same eligible spend · Synthetic 2026 data')),
+  medallion:()=>plate(t('Engenharia / Arquitetura Medallion','Engineering / Medallion architecture'),t('Três camadas de dados.','Three layers of data.'),
+    split(layerPrint,lines([['Bronze',t('Guarda as extrações e a origem de cada registro.','Retains source extracts and the provenance of each record.')],['Silver',t('Reconcilia campanhas, iniciativas e evidências de conversão.','Reconciles campaigns, initiatives and conversion evidence.')],['Gold',t('Entrega agregados com a unidade e o recorte solicitados.','Delivers aggregates for the requested unit and selection.')]])), 'Sebrae Rio · 2026'),
+  engineering:()=>plate(t('Engenharia / Uso de IA','Engineering / AI assistance'),t('Da hipótese ao cálculo.','From hypothesis to calculation.'),
+    '<div class="signals"><div>'+pulse+item(t('IA probabilística','Probabilistic AI'),t('Investigar a variação','Investigate a change'),t('Um agente pode sugerir como testar se a entrada de um canal alterou o CPL.','An agent can suggest how to test whether adding a channel changed CPL.'))+'</div><div>'+ticks+
+    item(t('Código determinístico','Deterministic code'),t('Recalcular o recorte','Recalculate the selection'),t('O motor divide o gasto elegível pelos pares distintos. O replay SQL permite conferir o resultado.','The engine divides eligible spend by distinct pairs. A SQL replay checks the result.'))+'</div></div>',
+    t('Os painéis funcionam offline, sem chamadas a modelos de linguagem.','The dashboards run offline without calling a language model.')),
+  stack:()=>plate(t('Implementação / Demonstração','Implementation / Demonstration'),t('O que roda no navegador?','What runs in the browser?'),
+    '<div class="stack">'+codeItem(t('Interface','Interface'),'React + shadcn/ui',t('O Hub usa componentes locais, Tailwind CSS e gráficos acessíveis.','The Hub uses local components, Tailwind CSS and accessible charts.'))+
+    codeItem(t('Cálculo','Calculation'),'JavaScript',t('O mesmo módulo atende o navegador e a API local em Node.js.','The same module powers the browser and the local Node.js API.'))+
+    codeItem(t('Validação','Validation'),'SQLite + Playwright',t('Python coordena o replay SQL. O navegador verifica as interfaces.','Python runs the SQL replay. Browser checks exercise both interfaces.'))+'</div>',
+    t('Vite empacota o Hub em um HTML autocontido.','Vite bundles the Hub into a self-contained HTML file.')),
+  agents:()=>plate(t('Orquestração adaptativa','Adaptive orchestration'),t('Quando dividir o trabalho?','When should work split?'),
+    '<div class="workflow"><div>'+item(t('Coordenação','Coordination'),t('Definir o contrato','Set the contract'),t('Delimitar arquivos, critérios e a pergunta de negócio.','Agree on files, criteria and the business question.'))+'</div><div class="fork">'+
+    row(t('Texto e narrativa','Copy and narrative'),t('Explicar o problema e o case.','Explain the problem and the case.'))+
+    row(t('Interface e código','Interface and code'),t('Implementar e testar o recorte.','Implement and test the selection.'))+'</div><div>'+
+    item(t('Integração','Integration'),t('Conferir as entregas','Review the work'),t('Comparar as telas com a API. Se os valores divergirem, isolar o recorte e repetir o teste.','Compare the screens with the API. If values differ, isolate the selection and rerun the test.'))+'</div></div>',
+    t('O responsável pelo case decide o aceite visual.','The case owner decides on visual approval.')),
+  context:()=>plate(t('Context engineering / Memória operacional','Context engineering / Operational memory'),t('Como retomar uma decisão?','How do you revisit a decision?'),
+    '<div class="files">'+file('PROJECT_STATE.md',t('Localizar a versão','Locate the revision'),t('Qual checkpoint está em revisão e o que já foi aceito?','Which checkpoint is under review and what has been approved?'))+
+    file('MASTER_SPEC.md',t('Consultar a regra','Read the rule'),t('Quais gastos e pares de pessoa e iniciativa entram no CPL?','Which costs and person–initiative pairs count toward CPL?'))+
+    file('EVIDENCE_INDEX.json',t('Conferir a evidência','Check the evidence'),t('Onde estão o manifesto, o teste reproduzível e a revisão?','Where are the manifest, reproducible test and review?'))+'</div>',
+    t('Cada referência identifica a decisão, a versão e o limite de acesso.','Each reference identifies the decision, revision and access boundary.')),
+  git:()=>plate(t('Controle de versão / Git','Version control / Git'),t('Da branch ao aceite visual.','From branch to visual approval.'),
+    '<div class="git-map">'+gitPrint+'<div class="milestones">'+item('main',t('Publicado','Published'),'986459c')+item('branch',t('Revisão','Review'),'codex/portfolio-experience')+
+    item(t('candidato','candidate'),t('Validação','Validation'),t('Build, testes e inspeção visual.','Build, tests and visual inspection.'))+
+    item(t('após aceite','after approval'),t('Publicação','Release'),t('Integração e publicação manual.','Merge and manual release.'))+'</div></div>',
+    t('O trecho tracejado representa uma etapa futura.','The dashed line represents a future step.')),
+  roadmap:()=>plate(t('Evolução do case','Case roadmap'),t('Do painel à consulta assistida.','From dashboard to assisted queries.'),
+    '<div class="years"><div><strong>2026</strong>'+item(t('Entrega institucional','Institutional delivery'),t('Leitura gerencial','Management reporting'),t('A API em Cloud Run entrega indicadores para consulta no dashboard em CloudPages.','A Cloud Run API serves metrics for the dashboard in CloudPages.'))+'</div><div><strong>2027</strong>'+
+    item(t('Proposta','Proposal'),t('Consulta via MCP','Queries via MCP'),t('Avaliar um cliente de leitura e comparar valores e lacunas de cobertura com a API para os mesmos filtros.','Evaluate a read-only client and compare values and coverage gaps with the API under identical filters.'))+'</div></div>',
+    t('A demonstração já inclui um adaptador local com dados fictícios.','The demo already includes a local adapter with synthetic data.')),
+  adapt:()=>plate(t('Tutoria / Agentic Marketing Data Hub','Guided adaptation / Agentic Marketing Data Hub'),t('Construa a sua versão.','Build your own version.'),
+    '<div class="adaptation"><div class="prompt">'+eyebrow(t('Ponto de partida para o agente','Opening prompt for your agent'))+'<blockquote>'+t('“Leia o contrato do CPL. Como adaptar a minha fonte sem alterar o significado do indicador?”','“Read the CPL contract. How can I adapt my source while preserving the meaning of the metric?”')+'</blockquote></div>'+
+    lines([[t('Mapear a fonte','Map the source'),t('Identificar campos, unidades e cobertura antes de implementar o adaptador.','Identify fields, units and coverage before implementing the adapter.')],[t('Personalizar a interface','Customize the interface'),t('Usar identidade própria e os componentes do pacote reutilizável.','Use your own identity and components from the reusable package.')],[t('Reproduzir os testes','Reproduce the tests'),t('Comparar o modelo, o replay SQL e a interface com o mesmo recorte.','Compare the model, SQL replay and interface under the same filters.')]])+'</div>',
+    t('O agente auxilia a adaptação. O motor calcula os indicadores.','The agent helps with adaptation. The engine calculates the metrics.'))
 };
+function plate(topic, head, body, note) {
+  return mast(['adapt','stack','context','agents','git','engineering'].includes(asset) ? hub : caseTitle+' · Sebrae Rio')+'<div class="plate-heading">'+title(topic,head)+'</div><div class="figure">'+body+'</div>'+foot(note);
+}
 const main = document.querySelector('main');
-main.className = asset;
-const intro = ['cover','social'].includes(asset);
-const [title,content,note] = intro ? ['Agentic Marketing Data Hub',null,'Alexandre Carvalho Ribeiro Costa'] : scenes[asset];
-document.title=title;
-const hero = '<div class="hero"><h1>Agentic Marketing<br><b>Data Hub</b></h1><p>'+t('Da mídia paga ao custo por lead','From paid media to cost per lead')+'</p></div><img class="art" src="hub.svg" alt="">';
-main.innerHTML='<header>'+logo+'<span>'+(intro?t('Portfólio de Marketing Analytics','Marketing Analytics portfolio'):'Agentic Marketing Data Hub')+'</span></header>'+
-  (intro?hero:'<h1>'+title+'</h1><div class="scene">'+content+'</div>')+
-  '<footer>'+note+'</footer>';
+const name = Object.hasOwn(scenes,asset) || ['social','thumbnail'].includes(asset) ? asset : 'cover';
+main.className = name;
+main.innerHTML = Object.hasOwn(scenes,name) ? scenes[name]() : cover();
+document.title = main.querySelector('h1').innerText.replace(/\n/g,' ');
+if (!params.has('export')) {
+  const nav=document.createElement('nav');
+  nav.setAttribute('aria-label',t('Catálogo de imagens','Image catalog'));
+  const titles={
+    cover:['Capa','Cover'],case:['Dashboard','Dashboard'],evolution:['Da planilha ao painel','From spreadsheet to dashboard'],
+    measurement:['Indicadores','Metrics'],architecture:['Arquitetura','Architecture'],medallion:['Camadas de dados','Data layers'],
+    engineering:['IA e cálculo','AI and calculation'],agents:['Agentes','Agents'],context:['Contexto','Context'],
+    git:['Git','Git'],editions:['Hub','Hub'],stack:['Tecnologias','Technology'],adapt:['Tutoria','Tutoring'],
+    roadmap:['Proposta 2027','2027 proposal'],social:['Imagem social','Social card'],thumbnail:['Miniatura','Thumbnail']
+  };
+  for(const [lang,label] of [['pt','Português'],['en','English']]){
+    const a=document.createElement('a');
+    a.href='?asset='+name+'&lang='+lang;
+    a.lang=lang;
+    a.textContent=label;
+    if(lang===t('pt','en')) a.setAttribute('aria-current','page');
+    nav.append(a);
+  }
+  const select=document.createElement('select');
+  select.setAttribute('aria-label',t('Peça','Asset'));
+  for(const [key,labels] of Object.entries(titles)) select.add(new Option(t(...labels),key,false,key===name));
+  select.onchange=()=>location.search='?asset='+select.value+'&lang='+t('pt','en');
+  const save=document.createElement('a');
+  save.href=save.download=name+'.'+t('pt','en')+'.png';
+  save.textContent=t('Baixar PNG','Download PNG');
+  nav.append(select,save);
+  main.before(nav);
+}

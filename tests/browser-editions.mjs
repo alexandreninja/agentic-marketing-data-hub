@@ -34,7 +34,7 @@ async function noOverflow(page) {
 const btn = (page, name) => page.getByRole('button', {name, exact:true});
 const tiles = (page, attr) => page.locator('[data-metric][' + attr + ']').evaluateAll((elements, attr) =>
   Object.fromEntries(elements.map(el => [el.dataset.metric, el.getAttribute(attr) === '' ? null : Number(el.getAttribute(attr))])), attr);
-const toPortal = async page => {await page.goto(base); await page.getByRole('heading',{name:'Agentic Marketing Data Hub'}).waitFor();};
+const toPortal = async page => {await page.goto(base); await page.getByRole('heading',{name:/Dashboard Gerencial 2026/}).waitFor();};
 
 try {
   const portfolio = await browser.newPage({viewport, reducedMotion:'reduce', colorScheme:'light', acceptDownloads:true});
@@ -45,7 +45,14 @@ try {
   await toPortal(portfolio);
   await portfolio.evaluate(() => document.fonts.ready);
   await portfolio.screenshot({path:screenshots('editions-portal.png')});
-  await portfolio.getByRole('link',{name:'Abrir Portfolio'}).click();
+  await portfolio.getByRole('link',{name:'Explorar o dashboard'}).click();
+  assert.match(await portfolio.title(),/Sebrae Rio/);
+  await portfolio.frameLocator('iframe').locator('#enter').click();
+  await portfolio.frameLocator('iframe').locator('.heading h2').waitFor();
+  await portfolio.screenshot({path:screenshots('case-frame.png')});
+  await portfolio.getByRole('link',{name:/Voltar ao portfólio/}).click();
+  await portfolio.locator('#case').waitFor();
+  await portfolio.goto(base+'portfolio/');
   await portfolio.locator('#enter').click();
   await portfolio.locator('.heading h2').waitFor();
   assert.match(await portfolio.locator('.portfolio-purpose').innerText(), /Não oficial e não comercial/);
@@ -53,12 +60,12 @@ try {
   const zipLink = dev.getByRole('link',{name:/Código reutilizável/});
   const zipEvent = dev.waitForEvent('download');
   await zipLink.click();
-  assert.equal((await zipEvent).suggestedFilename(), 'databuilder-source.zip');
-  await dev.getByRole('link',{name:'Abrir DataBuilder'}).click();
+  assert.equal((await zipEvent).suggestedFilename(), 'agentic-marketing-data-hub-source.zip');
+  await dev.getByRole('link',{name:'Experimentar o Hub'}).click();
   await dev.getByRole('heading',{name:'Visão geral'}).waitFor();
   await dev.evaluate(() => document.fonts.ready);
   await noOverflow(dev);
-  await dev.screenshot({path:screenshots('databuilder-light.png')});
+  // preview-languages.mjs captures both light themes together for the portal.
   checks.push('Portal: duas rotas em subcaminho Pages, pacote reutilizável e aviso não oficial no Portfolio');
 
   await portfolio.locator('[data-act=customize]').click();
@@ -147,8 +154,8 @@ try {
   await offline.goto(new URL('databuilder.html',dist).href);
   await offline.getByRole('heading',{name:'Visão geral'}).waitFor();
   assert.equal((await tiles(offline,'data-raw')).spend,16482383);
-  assert.equal(await offline.getByRole('link',{name:'Ver edições'}).count(),0);
-  checks.push('HTML autocontido DataBuilder em file:// com rede desligada');
+  assert.equal(await offline.getByRole('link',{name:'Portfólio do autor'}).count(),0);
+  checks.push('HTML autocontido do Hub em file:// com rede desligada');
   assert.deepEqual(errors,[]);
   assert.deepEqual(external,[]);
   console.log(checks);

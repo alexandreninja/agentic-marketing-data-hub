@@ -1,5 +1,6 @@
 """Load the generated snapshot and independently replay the SQLite model."""
 import json
+import re
 from pathlib import Path
 import sqlite3
 import sys
@@ -34,5 +35,14 @@ def replay(snapshot, start, end, platform=None, objective=None):
 
 if __name__ == "__main__":
     params = sys.argv[1:] or ["2026-01-01", "2026-12-31"]
-    snapshot = json.loads((ROOT / "dist/synthetic.json").read_text(encoding="utf-8"))
+    source = ROOT / "dist/synthetic.json"
+    if source.is_file():
+        snapshot = json.loads(source.read_text(encoding="utf-8"))
+    else:
+        # The standalone source archive embeds the snapshot in its single-file build.
+        page = (ROOT / "dist/developer/index.html").read_text(encoding="utf-8")
+        payload = re.search(r'<script id="synthetic-data" type="application/json">(.*?)</script>', page, re.S)
+        if not payload:
+            sys.exit("Run npm run build to generate the synthetic snapshot.")
+        snapshot = json.loads(payload.group(1))
     print(json.dumps(replay(snapshot, *params)))

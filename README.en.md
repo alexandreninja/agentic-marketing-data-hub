@@ -1,50 +1,41 @@
-# Agentic Marketing Data Hub
+# Sebrae Rio Paid Media Management Platform · 2026 Management Dashboard
 
-[Português](README.md) · [Open the demo hub](https://alexandreninja.github.io/agentic-marketing-data-hub/) · [Case study guide](docs/guide.en.md) · [Test evidence](review/G4.md)
+[Português](README.md) · [English](README.en.md) · [Published site, previous release](https://alexandreninja.github.io/agentic-marketing-data-hub/)
 
-![Agentic Marketing Data Hub, a paid media and conversion analytics project by Alexandre Carvalho Ribeiro Costa](docs/visual/cover.en.png)
+![Screenshot of the 2026 management dashboard for Sebrae Rio’s paid media platform](docs/visual/cover.en.png)
 
-**How do you count leads when the same person appears on three channels?** In the demo, the lead counts for Meta Ads, Google Ads and TikTok Ads add up to 1,780. Matching records across channels yields **748 distinct person–initiative pairs**. You can [reproduce the difference](docs/guide.en.md#metrics) without an account.
+How much does a registration cost when the same person shows up across three channels? The Sebrae Rio dashboard lets managers start with an initiative’s spend, inspect its campaigns and check which conversions can be traced to paid media. The Portfolio Edition recreates that experience with entirely synthetic data.
 
-I’m **Alexandre Carvalho Ribeiro Costa**. I worked on metric definitions, data integration and dashboard design for the paid media management platform delivered to Sebrae Rio in December 2026. This case study traces spend to conversions using **entirely synthetic data**. The figures illustrate the method and say nothing about Sebrae’s actual performance.
+[**Evaluate the bilingual dashboard →**](docs/guide.en.md#reproduction) · [Download the candidate from GitHub Actions](https://github.com/alexandreninja/agentic-marketing-data-hub/actions/workflows/verify.yml?query=branch%3Acodex%2Fportfolio-experience)
 
-## 🧭 Start here
+[![Screenshot of the Portfolio Edition’s Executive dashboard with paid media indicators and filters](docs/visual/case.en.png)](docs/guide.en.md#reproduction)
 
-| I want to… | Where to go |
+## One marketing decision, two denominators
+
+Select the **Registrations** objective in 2026. The same R$65,599.13 in spend yields **R$4.75 per platform-reported result** and **R$145.13 per consolidated lead**. The first calculation counts 13,796 results. The second counts 452 distinct person–initiative pairs with evidence of paid media. The guide walks through both figures. [Measurement walkthrough](docs/guide.en.md#metrics)
+
+| Explore | Where to start |
 | --- | --- |
-| Understand the professional case | [Problem, decisions and deliverable](docs/guide.en.md#case-study) |
-| Try the dashboard | [Choose an edition](https://alexandreninja.github.io/agentic-marketing-data-hub/) |
-| Understand the metrics | [Compare cost per result and cost per lead](docs/guide.en.md#metrics) |
-| Explore the architecture | [From ad to dashboard](docs/guide.en.md#architecture) |
-| Reproduce the solution | [Run the project or adapt the ZIP](docs/guide.en.md#reproduction) |
-| Review tests and evidence | [Visual review](review/G4.md) · [Evidence index](EVIDENCE_INDEX.json) |
+| Why the team needed an initiative-level view | [Business problem and delivery](docs/guide.en.md#case-study) |
+| How campaigns, ads and conversions fit together | [Data architecture](docs/guide.en.md#architecture) · [SQL](data/metrics.sql) |
+| How agents, operational memory and Git support development | [Orchestration and validation](docs/guide.en.md#ai-assisted-development) · [Evidence](EVIDENCE_INDEX.json) |
 
-## Two editions, one calculation
+## Want to build your own marketing intelligence dashboard?
 
-![Portfolio Edition in the Sebrae Rio visual identity alongside the reusable DataBuilder interface in Developer Edition](docs/visual/editions.en.png)
+The **Agentic Marketing Data Hub** makes the dashboard’s engineering available to other teams. Its source package combines an independent interface, a deterministic calculation engine and a local read-only API. You can change the visual identity and map your data to the contract. Each external source needs its own adapter.
 
-| Edition | What to try | Downloads |
-| --- | --- | --- |
-| [**Portfolio · Sebrae Rio**](https://alexandreninja.github.io/agentic-marketing-data-hub/portfolio/) | Explore an initiative in the Executive, Movimento and Atlântico layouts. | [Offline HTML](https://alexandreninja.github.io/agentic-marketing-data-hub/agentic-marketing-data-hub.html) |
-| [**Developer · DataBuilder**](https://alexandreninja.github.io/agentic-marketing-data-hub/developer/) | Choose metrics, inspect ad creatives and export the monthly series. | [Offline HTML](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder.html) · [Source ZIP](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder-source.zip) |
+![Agentic Marketing Data Hub interface built from the engineering behind the case study](docs/visual/editions.en.png)
 
-These links open the live GitHub Pages release. See the [candidate review](review/G4.md) to evaluate changes on this branch. The dashboards are in Brazilian Portuguese.
+[**Open the candidate Hub**](docs/guide.en.md#reproduction) · [HTML and reusable source](https://github.com/alexandreninja/agentic-marketing-data-hub/actions/workflows/verify.yml?query=branch%3Acodex%2Fportfolio-experience) · [Adapt with an agent](docs/guide.en.md#tutoring)
 
-## How much does a registration cost?
+The browser and API calculate the indicators with the same engine. [React](https://github.com/facebook/react), [shadcn/ui](https://ui.shadcn.com/docs) and [Vite](https://github.com/vitejs/vite) power the reusable interface. Tests compare its results with an independent [SQLite](https://github.com/sqlite/sqlite) replay. [Reproduce the tests](docs/guide.en.md#reproduction)
 
-Select **Inscrições** (registrations) for 2026. The same R$65,599.13 in ad spend yields a **cost per result** of R$4.75 and a **consolidated cost per lead** of R$145.13. The first uses 13,796 results reported by ad platforms. The second uses 452 distinct person–initiative pairs with evidence of paid traffic. Choose the denominator that answers your business question.
+Pages links open the published version. To evaluate this branch, see the [visual review](review/RECYCLE.en.md) and the [image catalogue](docs/visual/README.en.md).
 
-## From source to decision
+The MIT license covers original code distributed in the ZIP. The institutional demo is unofficial and non-commercial. Its marks, Campuni font, interface and screenshots have separate terms. [License](LICENSE-DEVELOPER.txt) · [Asset rights](ASSET_NOTICE.en.md)
 
-![Data flow in the case study and demo, with the same calculations in both dashboards and the local API](docs/visual/architecture.en.png)
+Companion guides · [Google Analytics MCP](https://github.com/alexandreninja/google-analytics-mcp-cloud-run-guide) · [Google Ads MCP](https://github.com/alexandreninja/google-ads-mcp-cloud-run-guide)
 
-The [generator](data/generate.mjs) creates synthetic data. A [JavaScript engine](data/model.mjs) recalculates metrics for each filter in the browser and the [local API](docs/API.md). An [independent SQL query](data/metrics.sql) checks the results. AI can assist with development and interpretation. Both dashboards work offline without a language model.
+---
 
-- **Interface** · HTML, CSS and SVG in Portfolio. [React](https://github.com/facebook/react), [shadcn/ui](https://ui.shadcn.com/docs), [Tailwind CSS](https://tailwindcss.com/) and [Vite](https://github.com/vitejs/vite) in DataBuilder.
-- **Calculation and verification** · [Node.js](https://github.com/nodejs/node), [Python](https://github.com/python/cpython), [SQLite](https://github.com/sqlite/sqlite) and [Playwright](https://github.com/microsoft/playwright).
-
-[Specification in Portuguese](MASTER_SPEC.md) · [Glossary](docs/guide.en.md#glossary) · [AI tutor](docs/guide.en.md#tutoring) · [References](docs/guide.en.md#references)
-
-## Reuse and rights
-
-The [DataBuilder ZIP](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder-source.zip) defines the scope of the original code under the [MIT license](LICENSE-DEVELOPER.txt). Retain third-party notices. Portfolio Edition is an unofficial, noncommercial demonstration. The Sebrae brand, Campuni font, institutional interface, graphics and screenshots of this edition are excluded from that license. See [asset rights](ASSET_NOTICE.md).
+[Author’s GitHub](https://github.com/alexandreninja) · [Author’s LinkedIn](https://www.linkedin.com/in/alexandrecarvalhoribeirocosta/)

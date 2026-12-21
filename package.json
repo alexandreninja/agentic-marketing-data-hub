@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "render": "node scripts/render.mjs",
+    "render:icons": "node scripts/icons.mjs",
     "dev:developer": "vite --config developer/vite.config.mjs",
     "start": "node scripts/server.mjs",
     "test": "node --test tests/*.test.mjs",

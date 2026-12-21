@@ -5,9 +5,9 @@ import {chromium} from 'playwright';
 
 const root = new URL('../docs/visual/',import.meta.url);
 const assets = ['cover','editions','architecture','measurement','medallion','engineering','stack',
-  'agents','git','context','roadmap','social'];
-const dimensions = {cover:[1600,600],social:[1280,640]};
-const browser = await chromium.launch({executablePath:process.env.BROWSER_PATH});
+  'agents','git','context','roadmap','social','thumbnail','case','adapt','evolution'];
+const dimensions = {cover:[1600,600],social:[1280,640],thumbnail:[1200,630]};
+const browser = await chromium.launch({executablePath:process.env.BROWSER_PATH,args:['--disable-gpu']});
 const errors = [];
 const manifest = {browser:browser.version(), deviceScaleFactor:1, mobile:[320,390], files:{}};
 const page = await browser.newPage({deviceScaleFactor:1,offline:true,reducedMotion:'reduce'});
@@ -19,12 +19,18 @@ try {
     const [width,height] = dimensions[asset] || [1600,900];
     for (const w of [width,...manifest.mobile]) {
       await page.setViewportSize({width:w,height:w===width?height:844});
-      await page.goto(new URL('index.html?'+new URLSearchParams({asset,lang}),root).href);
+      await page.goto(new URL('index.html?'+new URLSearchParams({asset,lang,export:'1'}),root).href);
       await page.evaluate(()=>document.fonts.ready);
       const diagnostics = await page.evaluate(async () => {
         await Promise.all([...document.images].map(image=>image.decode()));
         const failures=[];
-        if (!document.fonts.check('28px Inter')) failures.push('font');
+        const heading=getComputedStyle(document.querySelector('h1')).fontFamily.split(',')[0];
+        for (const family of [heading,'Figtree','Alegreya Sans']) {
+          if (![...document.fonts].some(face=>face.family.replace(/['"]/g,'')===family && face.status==='loaded'))
+            failures.push(family);
+        }
+        if (/Alexandre Carvalho|portrait|monogram/i.test(document.querySelector('main').innerHTML))
+          failures.push('personal identity in dashboard artwork');
         if (document.documentElement.scrollWidth>innerWidth+1) failures.push('width');
         if (innerWidth>1100 && document.documentElement.scrollHeight>innerHeight+1) failures.push('height');
         if (document.querySelectorAll('h1').length!==1) failures.push('heading');
@@ -33,7 +39,7 @@ try {
           if (!node.textContent.trim()) continue;
           const range=document.createRange();
           range.selectNodeContents(node);
-          const cell=node.parentElement.closest('article,.lane div,section,main').getBoundingClientRect();
+          const cell=node.parentElement.closest('article,section,main').getBoundingClientRect();
           for (const r of range.getClientRects()) {
             if (r.left<cell.left-2 || r.right>cell.right+2 || r.top<cell.top-3 || r.bottom>cell.bottom+3)
               failures.push(node.textContent);
@@ -44,6 +50,7 @@ try {
       assert.deepEqual(diagnostics,[],file+' @ '+w+' '+diagnostics);
       assert.deepEqual(errors,[]);
       if (w!==width) continue;
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
       const bytes=await page.screenshot({animations:'disabled'});
       assert.equal(bytes.readUInt32BE(16),width);
       assert.equal(bytes.readUInt32BE(20),height);
@@ -54,7 +61,7 @@ try {
     }
   }
   if (!process.argv.includes('--check')) await writeFile(new URL('manifest.json',root),JSON.stringify(manifest,null,2)+'\n');
-  console.log('24 PNGs · 48 mobile layouts · '+browser.version());
+  console.log(assets.length*2+' PNGs · '+assets.length*4+' mobile layouts · '+browser.version());
 } finally {
   await browser.close();
 }

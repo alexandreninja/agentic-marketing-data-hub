@@ -1,3 +1,4 @@
+import {displayLabel, t} from './locale.mjs';
 import {useEffect, useId, useRef, useState} from 'react';
 import {ChartNoAxesColumn, ChevronRight, CircleHelp, Eye, ImageIcon, Users, Wallet, Target, SearchX} from 'lucide-react';
 import {Empty, EmptyDescription, EmptyHeader, EmptyTitle} from './ui/empty';
@@ -21,8 +22,19 @@ export function NoData({title, description, children}) {
 
 const metricIcons = {spend: Wallet, imp: Eye, leads: Users, cplConsolidated: Target};
 
-export function MetricBand({total, keys, onExplain}) {
-  return <section className="metric-band" aria-label="Indicadores">
+function MonthBars({series, scope, metric}) {
+  const first = Number(scope.start.slice(5, 7)), last = Number(scope.end.slice(5, 7));
+  const months = Array.from({length:last - first + 1}, (_, index) =>
+    scope.start.slice(0, 5) + String(first + index).padStart(2, '0'));
+  const values = months.map(month => series.find(row => row.month === month)?.[metric]);
+  const peak = Math.max(1, ...values.filter(value => value != null));
+  return <span className="mini-series" aria-hidden="true">
+    {values.map((value, i) => <i key={months[i]} style={{height:value == null ? 0 : 'max(1px, ' + (value / peak * 100) + '%)'}} />)}
+  </span>;
+}
+
+export function MetricBand({total, keys, onExplain, series, scope}) {
+  return <section className="metric-band" aria-label={t('Indicadores', 'Metrics')}>
     {keys.map((key, index) => {
       const Icon = metricIcons[key] || ChartNoAxesColumn;
       return <button aria-haspopup="dialog" style={{'--accent': accents[index % accents.length]}} type="button" key={key} onClick={() => onExplain(key)}
@@ -31,7 +43,8 @@ export function MetricBand({total, keys, onExplain}) {
         <CircleHelp size={15} aria-hidden="true" />
       </span>
       <strong data-metric={key} data-raw={total[key] ?? ''}>{formatValue(key, total[key])}</strong>
-      <span className="sr-only">{total[key] == null ? 'Indisponível. ' : ''}Ver definição</span>
+      <span className="series-caption"><MonthBars series={series} scope={scope} metric={key} /><span>{t('Por mês', 'By month')}</span></span>
+      <span className="sr-only">{total[key] == null ? t('Indisponível. ', 'Unavailable. ') : ''}{t('Ver definição', 'View definition')}</span>
     </button>;})}
   </section>;
 }
@@ -57,7 +70,7 @@ export function Trend({series, metric, onMetric, onMonth, scope}) {
   const [inspected, inspect] = useState(null);
   const selected = plots.findIndex(point => point.month === inspected);
   const label = point => monthName(point.month) + ' · ' + (point.value == null
-    ? 'Indisponível' : formatValue(metric, point.value));
+    ? t('Indisponível', 'Unavailable') : formatValue(metric, point.value));
   const actual = plots.filter(point => point.value != null);
   const unit = indicators[metric][1] === 'money' ? 100 : 1;
   const peak = Math.max(1, ...actual.map(point => point.value)) / unit;
@@ -72,10 +85,10 @@ export function Trend({series, metric, onMetric, onMonth, scope}) {
   return <Card className="panel trend-panel">
     <CardHeader className="panel-head">
       <div>
-        <CardTitle role="heading" aria-level={2} className="panel-title">Evolução mensal</CardTitle>
-        <CardDescription>{selected >= 0 ? label(plots[selected]) : 'Selecione um mês para filtrar o painel.'}</CardDescription>
+        <CardTitle role="heading" aria-level={2} className="panel-title">{t('Evolução mensal', 'Monthly trend')}</CardTitle>
+        <CardDescription>{selected >= 0 ? label(plots[selected]) : t('Selecione um mês para filtrar o painel.', 'Choose a month to filter the dashboard.')}</CardDescription>
       </div>
-      <label><span className="sr-only">Indicador do gráfico</span>
+      <label><span className="sr-only">{t('Indicador do gráfico', 'Chart metric')}</span>
         <select className="input chart-select" value={metric} onChange={event => onMetric(event.target.value)}>
           {chartMetrics.map(key => <option key={key} value={key}>{indicators[key][0]}</option>)}
         </select>
@@ -84,7 +97,7 @@ export function Trend({series, metric, onMetric, onMonth, scope}) {
     <CardContent><div ref={canvas}>
       {actual.length ? <>
         <div className="trend-plot"><svg className="trend-svg" role="img" aria-labelledby={title} viewBox={'0 0 ' + width + ' ' + height}>
-          <title id={title}>{indicators[metric][0]} por mês. Selecione o mês no gráfico ou em Valores por mês.</title>
+          <title id={title}>{indicators[metric][0]} {t('por mês. Selecione o mês no gráfico ou em Valores por mês.', 'by month. Select a month on the chart or under Monthly values.')}</title>
           <defs><linearGradient id={gradient} x1="0%" x2="0%" y1="0%" y2="100%">
             <stop offset="0%" stopColor="var(--chart-1)" stopOpacity=".36" />
             <stop offset="100%" stopColor="var(--chart-1)" stopOpacity=".015" />
@@ -96,7 +109,7 @@ export function Trend({series, metric, onMetric, onMonth, scope}) {
             </text>
           </g>)}
           {area && <path d={area} fill={'url(#' + gradient + ')'} />}
-          <path d={path} fill="none" stroke="var(--chart-1)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+          <path className="series-line" key={metric} pathLength="1" d={path} fill="none" stroke="var(--chart-1)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
           {selected >= 0 && <line className="inspection-line" x1={x(selected)} x2={x(selected)} y1={top} y2={y(0)} />}
           {plots.map((point, index) => <g key={point.month}>
             {point.value != null && <circle cx={x(index)} cy={y(point.value)} r={selected === index ? 6 : 4}
@@ -110,37 +123,31 @@ export function Trend({series, metric, onMetric, onMonth, scope}) {
           {plots.map((point, index) => {
             const slot = (width - left - right) / Math.max(1, plots.length - 1);
             return <button type="button" className="month-target" key={point.month}
-              aria-label={'Filtrar ' + label(point)}
+              aria-label={t('Filtrar ', 'Filter ') + label(point)}
               style={{left: x(index) / width * 100 + '%', width: Math.min(32, slot) / width * 100 + '%'}}
+              onKeyDown={event => {
+                const offset = {ArrowLeft:-1, ArrowRight:1}[event.key];
+                if (!offset) return;
+                event.preventDefault();
+                const siblings = event.currentTarget.parentElement.querySelectorAll('.month-target');
+                siblings[Math.min(plots.length - 1, Math.max(0, index + offset))].focus();
+              }}
               onFocus={() => inspect(point.month)} onBlur={() => inspect(null)}
               onPointerEnter={() => inspect(point.month)} onPointerLeave={() => inspect(null)}
               onClick={() => {inspect(null); onMonth(point.month);}} />;
           })}
         </div>
         <details className="chart-details">
-          <summary>Valores por mês</summary>
+          <summary>{t('Valores por mês', 'Monthly values')}</summary>
           <div className="month-grid">
             {plots.map(point => <Button key={point.month} variant="outline" onClick={() => onMonth(point.month)}>
               {label(point)}
             </Button>)}
           </div>
         </details>
-      </> : <NoData title="Indicador indisponível" description={indicators[metric][2]} />}
+      </> : <NoData title={t('Indicador indisponível', 'Metric unavailable')} description={indicators[metric][2]} />}
     </div></CardContent>
   </Card>;
-}
-
-function ChannelRing({items, total}) {
-  return <div className="channel-ring" aria-hidden="true">
-    <svg viewBox="0 0 120 120">
-      {items.map(({label, color, share}, index) =>
-        <circle key={label} cx="60" cy="60" r="51" transform="rotate(-90 60 60)" fill="none" strokeWidth="14"
-          stroke={color} pathLength="100"
-          strokeDasharray={share * 100 + ' 100'}
-          strokeDashoffset={-100 * items.slice(0, index).reduce((sum, item) => sum + item.share, 0)} />)}
-    </svg>
-    <span>Total<strong>{money(total)}</strong></span>
-  </div>;
 }
 
 export function Breakdown({rows, total, title, onSelect, byChannel}) {
@@ -153,23 +160,27 @@ export function Breakdown({rows, total, title, onSelect, byChannel}) {
   return <Card className="panel breakdown-panel">
     <CardHeader>
       <CardTitle className="panel-title" role="heading" aria-level={2}>{title}</CardTitle>
-      <CardDescription>Selecione um grupo para filtrar o investimento.</CardDescription>
+      <CardDescription>{t('Selecione um grupo para filtrar o investimento.', 'Select a group to filter spend.')}</CardDescription>
     </CardHeader>
     <CardContent>
-      {byChannel && total.spend > 0 && <ChannelRing items={items} total={total.spend} />}
+      {byChannel && total.spend > 0 && <div className="channel-summary">
+        <span>{t('Investimento no recorte', 'Spend in selection')}</span><strong>{money(total.spend)}</strong>
+        <div className="share-track" aria-hidden="true">{items.map(item =>
+          <i key={item.label} style={{width: item.share * 100 + '%', backgroundColor:item.color}} />)}</div>
+      </div>}
       {items.length ? <ol className="breakdown-list">
         {items.map(({value, share, label, color}, index) => <li key={label}>
           <button type="button" className="breakdown-row"
-            aria-label={'Explorar ' + label} aria-describedby={id + index} onClick={() => onSelect(label)}>
+            aria-label={t('Explorar ', 'Explore ') + displayLabel(label)} aria-describedby={id + index} onClick={() => onSelect(label)}>
             <span className="dot" style={{backgroundColor: color}} />
-            <strong>{label}</strong>
+            <strong>{displayLabel(label)}</strong>
             <span id={id + index} className="bar-end">
               <span>{value}</span>{share != null ? portion(share) : '—'}
             </span>
             <ChevronRight size={15} aria-hidden="true" />
           </button>
         </li>)}
-      </ol> : <p className="empty">Nenhum grupo no recorte.</p>}
+      </ol> : <p className="empty">{t('Nenhum grupo no recorte.', 'No groups in this selection.')}</p>}
     </CardContent>
   </Card>;
 }
@@ -177,22 +188,22 @@ export function Breakdown({rows, total, title, onSelect, byChannel}) {
 export function CreativeArt({ad}) {
   return <div className={'creative-art creative-' + (ad.variant % 3)}>
     <ImageIcon size={21} aria-hidden="true" />
-    <span>{ad.campaign.initiative}</span>
-    <small>Peça sintética {ad.variant + 1}</small>
+    <span>{displayLabel(ad.campaign.initiative)}</span>
+    <small>{t('Peça sintética', 'Synthetic creative')} {ad.variant + 1}</small>
   </div>;
 }
 
 export function ResultGroups({groups, onSelect}) {
   return <div className="results-grid">
     {groups.map(({label, metrics}) => <Card className="panel result-card" key={label}>
-      <CardHeader><CardTitle>{label}</CardTitle><CardDescription>{money(metrics.spend)} investidos</CardDescription></CardHeader>
+      <CardHeader><CardTitle>{displayLabel(label)}</CardTitle><CardDescription>{money(metrics.spend)} {t('investidos', 'spent')}</CardDescription></CardHeader>
       <CardContent>
         <dl>
           {['result', 'cpr', 'leads', 'cplConsolidated'].map(key => <div key={key}>
             <dt>{indicators[key][0]}</dt><dd>{formatValue(key, metrics[key])}</dd>
           </div>)}
         </dl>
-        <Button variant="outline" size="sm" onClick={() => onSelect(label)}>Filtrar objetivo</Button>
+        <Button variant="outline" size="sm" onClick={() => onSelect(label)}>{t('Filtrar objetivo', 'Filter by objective')}</Button>
       </CardContent>
     </Card>)}
   </div>;

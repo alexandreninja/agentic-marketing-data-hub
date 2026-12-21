@@ -12,7 +12,7 @@
   "axe": {
     "portal-390": {
       "version": "4.10.3",
-      "passes": 22,
+      "passes": 26,
       "manual": [
         "color-contrast"
       ],
@@ -20,15 +20,23 @@
     },
     "portal-1440": {
       "version": "4.10.3",
-      "passes": 22,
+      "passes": 26,
       "manual": [
         "color-contrast"
       ],
       "violations": []
     },
-    "portal-light": {
+    "portal-preview": {
       "version": "4.10.3",
-      "passes": 21,
+      "passes": 16,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    "portal-dark": {
+      "version": "4.10.3",
+      "passes": 26,
       "manual": [
         "color-contrast"
       ],
@@ -36,7 +44,7 @@
     },
     "developer-390": {
       "version": "4.10.3",
-      "passes": 31,
+      "passes": 32,
       "manual": [
         "color-contrast"
       ],
@@ -44,7 +52,7 @@
     },
     "developer-1440": {
       "version": "4.10.3",
-      "passes": 30,
+      "passes": 31,
       "manual": [
         "color-contrast"
       ],
@@ -52,7 +60,7 @@
     },
     "developer-dark": {
       "version": "4.10.3",
-      "passes": 30,
+      "passes": 31,
       "manual": [
         "color-contrast"
       ],

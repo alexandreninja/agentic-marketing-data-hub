@@ -2,10 +2,44 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
+import {unzipSync} from 'fflate';
 import {queryApi} from '../scripts/server.mjs';
 
 const read = path => readFile(new URL('../'+path,import.meta.url));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+
+test('dashboard previews, social cards, icons and reusable package are distinct', async () => {
+  const base = 'https://alexandreninja.github.io/agentic-marketing-data-hub/';
+  const mark = (await read('dist/favicon.svg')).toString('base64');
+  for (const [route,card,source] of [
+    ['', 'thumbnail.png', 'docs/visual/thumbnail.pt.png'],
+    ['index.en.html', 'thumbnail-en.png', 'docs/visual/thumbnail.en.png'],
+    ['developer/', 'hub-preview.png', 'review/screenshots/databuilder-light.png']
+  ]) {
+    const page = (await read('dist/'+(route.endsWith('.html')?route:route+'index.html'))).toString();
+    const image = await read('dist/'+card);
+    assert.ok(image.equals(await read(source)));
+    assert.ok(page.includes('href="'+base+route+'"'));
+    assert.ok(page.includes('data:image/svg+xml;base64,'+mark));
+    if (route!=='developer/') assert.ok(!/Alexandre Carvalho|portrait|monogram/i.test(page));
+    assert.ok(page.includes('hreflang="x-default"'));
+    for (const [key,value] of Object.entries({'og:url':base+route,'og:image':base+card,
+      'og:image:width':image.readUInt32BE(16),'og:image:height':image.readUInt32BE(20),
+      'twitter:image':base+card,'twitter:card':'summary_large_image'})) {
+      assert.ok(page.includes('"'+key+'" content="'+value+'"'),route+key);
+    }
+  }
+  for (const size of [16,32,48,180,192,512]) {
+    const path = size===180 ? 'apple-touch-icon' : (size<100?'favicon-':'icon-')+size;
+    const icon = await read('dist/'+path+'.png');
+    assert.deepEqual([icon.readUInt32BE(16),icon.readUInt32BE(20)],[size,size]);
+  }
+  for (const [name,bytes] of Object.entries(unzipSync(await read('dist/databuilder-source.zip')))) {
+    assert.doesNotMatch(name,/portrait|monogram|thumbnail|portal/);
+    const text = Buffer.from(bytes).toString();
+    assert.ok(!text.includes(mark),name);
+  }
+});
 
 test('Portfolio hosted and offline files match the published 986459c manifest', async () => {
   assert.equal(digest(await read('dist/portfolio/index.html')),
@@ -26,9 +60,9 @@ test('portfolio narrative uses reproducible denominators, coverage and rounding'
   assert.deepEqual([zero.spend,zero.result,zero.leads,zero.cplConsolidated],[7889,16,0,null]);
 });
 
-test('all twelve bilingual illustrations match the PNG dimensions and hashes', async () => {
+test('all sixteen bilingual illustrations match the PNG dimensions and hashes', async () => {
   const {files} = JSON.parse(await read('docs/visual/manifest.json'));
-  assert.equal(Object.keys(files).length,24);
+  assert.equal(Object.keys(files).length,32);
   for (const [name,entry] of Object.entries(files)) {
     const bytes = await read('docs/visual/'+name);
     assert.equal(digest(bytes),entry.sha256,name);

@@ -93,8 +93,13 @@ export function queryApi(url) {
 }
 
 const staticFiles = new Map([
+  ['favicon.svg', ['favicon.svg', 'image/svg+xml']],
+  ...['favicon-16','favicon-32','favicon-48','icon-192','icon-512','apple-touch-icon',
+    'thumbnail','thumbnail-en','hub-preview'].map(name => [name+'.png',[name+'.png','image/png']]),
+  ...['index.en','case.en','dashboard.en','hub.en'].map(name => [name+'.html',[name+'.html','text/html; charset=utf-8']]),
   ['', ['index.html', 'text/html; charset=utf-8']],
   ['index.html', ['index.html', 'text/html; charset=utf-8']],
+  ['case.html', ['case.html', 'text/html; charset=utf-8']],
   ['portfolio/', ['portfolio/index.html', 'text/html; charset=utf-8']],
   ['portfolio/index.html', ['portfolio/index.html', 'text/html; charset=utf-8']],
   ['developer/', ['developer/index.html', 'text/html; charset=utf-8']],

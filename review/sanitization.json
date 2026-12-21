@@ -1,12 +1,64 @@
 {
-  "stagedPaths": 129,
-  "historyCommits": 5,
+  "stagedPaths": 189,
+  "historyCommits": 6,
   "generatedArtifacts": {
     "seed": 814713,
     "artifacts": {
+      "case.html": {
+        "bytes": 4320,
+        "sha256": "6cf8e00b936923ce3ad05bef4f56bf5d4c19e98c45177e823f00be1a2957a8fb"
+      },
+      "case.en.html": {
+        "bytes": 4218,
+        "sha256": "2b88fcfc1693c41be39cc54ef2a0ba16373f4d3872ebcbbbb418d23cdb993647"
+      },
+      "favicon.svg": {
+        "bytes": 296,
+        "sha256": "5fd83fbcf47b70ebb02d44a971b5f0e1e05aaf227fb3a60d7cf9843adef91578"
+      },
+      "favicon-16.png": {
+        "bytes": 288,
+        "sha256": "d1aeafb63d1d8cb7b82ecd1a214e57bb0cea9e8ae650f4a00e4c91539f1868f2"
+      },
+      "favicon-32.png": {
+        "bytes": 384,
+        "sha256": "2cfadaaeb91b3331958d02eb78f751e8e72481731e86044d9d5747a8a0a9b481"
+      },
+      "favicon-48.png": {
+        "bytes": 537,
+        "sha256": "35b3e4289dd76d1a37991e7c6bf8cc5facccac2afe797547e5566eafe82a919e"
+      },
+      "apple-touch-icon.png": {
+        "bytes": 1895,
+        "sha256": "d360ccbaebe07ef069a813d0da7071516d3243495cf1170c5011d86a23d26ca8"
+      },
+      "icon-192.png": {
+        "bytes": 1953,
+        "sha256": "dda86cf5080417c70dcb5d2dcd1d1ebfbd7dc7c60fd1df1a14f283e34a7e4f6a"
+      },
+      "icon-512.png": {
+        "bytes": 6252,
+        "sha256": "37b7bc152a42f0adedbefcbfe5a352cfc7deef644c03498b7c00d76e85fb7666"
+      },
+      "thumbnail.png": {
+        "bytes": 374853,
+        "sha256": "70794d973fe2e2eb0382bf40763ab116dd2659aee945c3818ffbe61ce4b1b58c"
+      },
+      "thumbnail-en.png": {
+        "bytes": 370303,
+        "sha256": "c7f6551417bec785f00636f00bd5b6494a3b451d95ee7a4c2ca925970a6851b4"
+      },
+      "hub-preview.png": {
+        "bytes": 320282,
+        "sha256": "8e1dc30a5b1b2ded3137a5345b8e621e9f7979c0ea2797e673f41e8346afad24"
+      },
       "index.html": {
-        "bytes": 778198,
-        "sha256": "6b339cd1e8e4b239bfc53846f3d76db17289b327da8f5c35ab77c1c1a5c3f0be"
+        "bytes": 1992384,
+        "sha256": "e9468e83b5853c6abec1bb1a2215d7041d1b2f904a6f1a9ccf0c0b66d8381ef7"
+      },
+      "index.en.html": {
+        "bytes": 1966150,
+        "sha256": "954939a1e53c3044e19d7a223eb0c10bda07210d348424276b2cb2f544e49951"
       },
       "portfolio/index.html": {
         "bytes": 1853691,
@@ -16,21 +68,29 @@
         "bytes": 1853580,
         "sha256": "379572cb656492f2ec1dd189dd195bcd874047a90c1e28c7aad38f338d545ff4"
       },
+      "dashboard.en.html": {
+        "bytes": 1892578,
+        "sha256": "6103f595c414ddef775a49919b98852bbac2a4eadf66fc4d37d22c037eb04950"
+      },
+      "hub.en.html": {
+        "bytes": 1690574,
+        "sha256": "2bdbc44a25c52fa83051dbc4e89aba64ff4659aa2a3287aecdc50f90529b0992"
+      },
       "developer/index.html": {
-        "bytes": 1672128,
-        "sha256": "ba4edad932a191276fc8aa66ec665cfba4b9f29891f34476c0eaee263bc58032"
+        "bytes": 1692449,
+        "sha256": "35ac09e9eea21e17013ae0e2dd83893ccd454d4714388d112c92401503cdc172"
       },
       "databuilder.html": {
-        "bytes": 1672079,
-        "sha256": "b9e988aa8dccb8797dce0b33da27a0c276ade3bc5daaecf2a3e88a7cde43717b"
+        "bytes": 1690577,
+        "sha256": "946d4161b0936db3975bcec715bfdc68f683b72a8589b9bf9f395e4e45a41df0"
       },
       "databuilder-source.zip": {
-        "bytes": 73551,
-        "sha256": "9065022510d29147f72c8a4d1d032268c1f0452fd82e0c9b2b048370829c1775"
+        "bytes": 85546,
+        "sha256": "cc1aaa0d73f2ae76bf0b0f58b3171e1fb2edf444ffebf9a3ca55274c928a8dce"
       },
       "DEVELOPER-NOTICES.txt": {
-        "bytes": 102367,
-        "sha256": "572c788a7d61200ecc379947787e8c8507251a9781332962e9b7b4a7d3ed3f6e"
+        "bytes": 102382,
+        "sha256": "ea2207a31f02a7ebb1477eb6d13cc581f8b0234db91eac832675a0a327eefedf"
       },
       "synthetic.json": {
         "bytes": 1110898,

@@ -21,7 +21,7 @@ ALLOWED_BINARY = {
 ALLOWED_HOST = {
     "127.0.0.1", "localhost", "www.w3.org", "openfontlicense.org", "scripts.sil.org",
     "www.sil.org", "github.com", "docs.github.com", "alexandreninja.github.io",
-    "ui.shadcn.com", "registry.npmjs.org", "tailwindcss.com",
+    "ui.shadcn.com", "registry.npmjs.org", "tailwindcss.com", "www.linkedin.com",
 }
 SIGNALS = {
     "private_key": r"-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----",
@@ -54,6 +54,23 @@ class Assets(HTMLParser):
         self.remote = []
 
     def handle_starttag(self, tag, attrs):
+        if tag == "iframe" and dict(attrs).get("src") in {"./agentic-marketing-data-hub.html", "./dashboard.en.html"} and not dict(attrs).get("srcdoc"):
+            return
+        if tag == "link":
+            link = dict(attrs)
+            if link.get("rel") in {"canonical", "alternate"} and link.get("href") in {
+                "https://alexandreninja.github.io/agentic-marketing-data-hub/",
+                "https://alexandreninja.github.io/agentic-marketing-data-hub/developer/",
+                "https://alexandreninja.github.io/agentic-marketing-data-hub/developer/?lang=en",
+                "https://alexandreninja.github.io/agentic-marketing-data-hub/index.en.html",
+                "https://alexandreninja.github.io/agentic-marketing-data-hub/case.html",
+                "https://alexandreninja.github.io/agentic-marketing-data-hub/case.en.html",
+            }:
+                return
+            if link.get("rel") == "apple-touch-icon" and link.get("href") in {
+                "./apple-touch-icon.png", "../apple-touch-icon.png"
+            }:
+                return
         for key, value in attrs:
             if value and (key in {"src","srcset","poster"} or tag == "link" and key == "href"):
                 if not value.startswith("data:"):
@@ -77,7 +94,9 @@ for file in paths:
                 failures.append(file + ": unrecognized_font")
         elif "frontend/assets/" + family + "-OFL.txt" not in paths:
             failures.append(file + ": missing_license")
-    elif re.fullmatch(r"review/screenshots/(before/)?[a-z-]+\.png|docs/visual/[a-z-]+\.(pt|en)\.png", file):
+    elif re.fullmatch(r"review/screenshots/((before|previous)/)?[a-z-]+\.png|docs/visual/([a-z-]+\.(pt|en)|icon-(16|32|48|180|192|512))\.png", file):
+        if not path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
+            failures.append(file + ": invalid_png")
         if b"eXIf" in path.read_bytes() or b"iTXt" in path.read_bytes():
             failures.append(file + ": unexpected_metadata")
     elif path.suffix in {".md", ".js", ".mjs", ".jsx", ".ts", ".tsx", ".css", ".html", ".sql", ".py", ".json", ".yaml", ".yml", ".txt", ".svg"} or path.name in {
@@ -95,6 +114,10 @@ for name, entry in manifest["artifacts"].items():
     data = (DIST / name).read_bytes()
     if len(data) != entry["bytes"] or sha256(data).hexdigest() != entry["sha256"]:
         failures.append(name + ": digest_mismatch")
+    if name.endswith(".png"):
+        if not data.startswith(b"\x89PNG\r\n\x1a\n") or b"eXIf" in data or b"iTXt" in data:
+            failures.append(name + ": invalid_png_or_metadata")
+        continue
     if name.endswith(".zip"):
         with ZipFile(BytesIO(data)) as archive:
             for path in archive.namelist():
@@ -106,7 +129,7 @@ for name, entry in manifest["artifacts"].items():
                 if institutional.search(content.decode("utf-8")):
                     failures.append(path + ": institutional_marker_in_source_zip")
         continue
-    runtime = name in {"developer/index.html", "databuilder.html", "DEVELOPER-NOTICES.txt"}
+    runtime = name in {"developer/index.html", "databuilder.html", "hub.en.html", "DEVELOPER-NOTICES.txt"}
     failures.extend(scan("dist/" + name, data, hosts=not runtime))
     if runtime and institutional.search(data.decode("utf-8")):
         failures.append(name + ": institutional_marker_in_developer_artifact")
@@ -116,11 +139,16 @@ for name, entry in manifest["artifacts"].items():
         assets.feed(html)
         if assets.remote or "connect-src 'none'" not in html:
             failures.append(name + ": external_resource")
-        if name != "index.html":
+        if name in {"case.html","case.en.html"}:
+            target = "./dashboard.en.html" if name == "case.en.html" else "./agentic-marketing-data-hub.html"
+            if f'src="{target}"' not in html or "frame-src 'self'" not in html:
+                failures.append(name + ": invalid_frame")
+            continue
+        if name not in {"index.html","index.en.html"}:
             embedded = re.search(r'<script id="synthetic-data" type="application/json">(.*?)</script>', html)
             if not embedded or json.loads(embedded.group(1)) != dataset:
                 failures.append(name + ": snapshot_mismatch")
-        if not runtime and name != "index.html":
+        if not runtime and name not in {"index.html","index.en.html"}:
             if "Não oficial e não comercial" not in html or "Demonstração de portfólio · Dados fictícios*" not in html or 'type="password"' in html:
                 failures.append(name + ": demo_notice_or_access")
 

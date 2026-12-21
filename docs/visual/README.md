@@ -1,45 +1,60 @@
-# DataBuilder · Catálogo e entrega para produção
+# Dashboard Gerencial 2026 · Catálogo de imagens
 
-[Case em português](../../README.md) · [English case study](../../README.en.md) · [Manifesto / Manifest](manifest.json) · [Revisão visual / Visual review](../../review/G4.md)
+[Português](README.md) · [English](README.en.md) · [Início](../../README.md) · [Dimensões e SHA-256](manifest.json) · [Inspeção visual](../../review/RECYCLE.md)
+
+A tela do dashboard é a imagem principal. A capa do README mede 1600 × 600, a imagem para o GitHub mede 1280 × 640 e a miniatura para links mede 1200 × 630. Os 13 quadros restantes de cada idioma têm 1600 × 900. A marca visível no painel faz parte da captura da demonstração. As peças não levam assinatura nem retratos.
 
 | Peça · Asset | Português | English |
 | --- | --- | --- |
 | Capa · Cover | [cover.pt](cover.pt.png) | [cover.en](cover.en.png) |
-| Comparação · Editions | [editions.pt](editions.pt.png) | [editions.en](editions.en.png) |
-| CPR e CPL · Denominators | [measurement.pt](measurement.pt.png) | [measurement.en](measurement.en.png) |
+| Dashboard · Executive | [case.pt](case.pt.png) | [case.en](case.en.png) |
+| Da planilha ao painel · From spreadsheet to dashboard | [evolution.pt](evolution.pt.png) | [evolution.en](evolution.en.png) |
+| Custo por resultado e por lead · Cost per result and per lead | [measurement.pt](measurement.pt.png) | [measurement.en](measurement.en.png) |
 | Arquitetura · Architecture | [architecture.pt](architecture.pt.png) | [architecture.en](architecture.en.png) |
 | Camadas de dados · Data layers | [medallion.pt](medallion.pt.png) | [medallion.en](medallion.en.png) |
-| IA e cálculo · AI and computation | [engineering.pt](engineering.pt.png) | [engineering.en](engineering.en.png) |
-| Orquestração · Agent coordination | [agents.pt](agents.pt.png) | [agents.en](agents.en.png) |
-| Branch e aceite · Branch and approval | [git.pt](git.pt.png) | [git.en](git.en.png) |
-| Memória operacional · Context | [context.pt](context.pt.png) | [context.en](context.en.png) |
+| IA e cálculo · AI and calculation | [engineering.pt](engineering.pt.png) | [engineering.en](engineering.en.png) |
+| Orquestração · Coordination | [agents.pt](agents.pt.png) | [agents.en](agents.en.png) |
+| Memória operacional · Project memory | [context.pt](context.pt.png) | [context.en](context.en.png) |
+| Validação e aceite · Review and approval | [git.pt](git.pt.png) | [git.en](git.en.png) |
+| Engenharia reutilizável · Reusable Hub | [editions.pt](editions.pt.png) | [editions.en](editions.en.png) |
 | Tecnologias · Technology | [stack.pt](stack.pt.png) | [stack.en](stack.en.png) |
-| Proposta 2027 · 2027 proposal | [roadmap.pt](roadmap.pt.png) | [roadmap.en](roadmap.en.png) |
-| Prévia social GitHub · GitHub social card | [social.pt](social.pt.png) | [social.en](social.en.png) |
+| Tutoria · Adaptation | [adapt.pt](adapt.pt.png) | [adapt.en](adapt.en.png) |
+| Proposta para 2027 · 2027 proposal | [roadmap.pt](roadmap.pt.png) | [roadmap.en](roadmap.en.png) |
+| Imagem social · Social preview | [social.pt](social.pt.png) | [social.en](social.en.png) |
+| Miniatura · Link preview | [thumbnail.pt](thumbnail.pt.png) | [thumbnail.en](thumbnail.en.png) |
 
-## Reprodução
+**Capturas diretas** · [Executive](../../review/screenshots/executive.png) · [Movimento](../../review/screenshots/movimento.png) · [Atlântico](../../review/screenshots/atlantico.png) · [Celular](../../review/screenshots/atlantico-mobile.png) · [Hub](../../review/screenshots/databuilder-light.png)
 
-Com o projeto instalado, abra [index.html](index.html) em um navegador. Use `?asset=measurement&lang=pt` ou troque o nome pelo primeiro segmento de qualquer PNG e o idioma por `en`. O texto vem de [scenes.js](scenes.js), os estilos de [art.css](art.css) e a ilustração de [hub.svg](hub.svg). O portal incorpora o mesmo SVG. A marca do Playwright na peça de tecnologias vem do pacote instalado `playwright-core` e identifica o projeto usado nos testes.
+## Edição e exportação
+
+Abra [index.html](index.html) e use **Português** ou **English**, o seletor de peça e o link **Baixar PNG**. Para abrir diretamente uma peça, use `?asset=case&lang=pt` ou troque o nome pelo primeiro segmento de qualquer PNG da tabela e o idioma por `en`. Edite [texto e SVGs](scenes.js) e [composição e fontes](art.css). O [ícone de gráfico](dashboard.svg) tem versões em 16, 32, 48, 180, 192 e 512 px.
 
 ```sh
 npm ci
 npx playwright install chromium
+npm run build
+node tests/browser.mjs
+node scripts/build.mjs --previews
+node scripts/preview-languages.mjs
+npm run render:icons
 npm run render
+npm run render:icons -- --check
 npm run render -- --check
+npm run build
+npm test
+node tests/browser-editions.mjs
+node tests/languages.mjs
+node scripts/capture-dashboard.mjs ../capturas
+node scripts/capture-dashboard.mjs ../capturas-en --en
 ```
 
-O [renderizador](../../scripts/render.mjs) também aceita a variável de ambiente `BROWSER_PATH`. A primeira passagem grava a saída e o manifesto. A segunda compara os bytes sem sobrescrever arquivos. Use a mesma máquina, navegador e dependências para essa prova. A rasterização de texto pode variar entre sistemas.
+O [exportador do dashboard](../../scripts/capture-dashboard.mjs) abre o HTML aprovado sem rede e grava nove PNGs de cada idioma diretamente da interface. Para cada layout há uma vista 4K de 3840 × 2160, uma tela completa com 3840 px de largura e uma vista móvel de 1170 × 2532. A pasta de destino inclui dimensões e SHA-256. Use essas telas quando a montagem pedir somente o painel.
 
-Para renovar as capturas, execute o build, os dois testes de navegador do projeto e a renderização. Faça um novo build para incorporar as capturas atualizadas ao portal. As edições em inglês preservam os textos originais das telas em português.
+Execute na raiz do projeto. A variável `BROWSER_PATH` permite escolher um Chrome instalado. O primeiro build usa as capturas versionadas. O segundo incorpora os PNGs revisados. Compare bytes no mesmo sistema e navegador, pois a rasterização pode variar. Os [testes de composição](../../scripts/render.mjs) verificam carregamento das fontes, limites de texto e telas de 320 e 390 px.
 
-## Para montagem posterior
+## Orientação para montagem posterior
 
-- Use os dez quadros de 1600 × 900 em 16:9. A capa de 1600 × 600 foi desenhada para o README e a peça de 1280 × 640 para o compartilhamento no GitHub. A prévia social não foi aplicada às configurações do repositório.
-- Para ilustrar uma decisão de mídia, associe o quadro de denominadores ao recorte **Inscrições** de 2026. Mostre numerador, denominador e unidade juntos. A mesma pessoa em duas iniciativas gera dois pares.
-- A camada de texto é HTML. O desenho é vetorial e as telas são capturas reais. Para outra proporção, ajuste a composição e renderize novamente. Em telas estreitas, prefira o texto refluído do HTML e o guia à redução do PNG.
-- Preserve o rótulo de dados sintéticos e a distinção entre a entrega de 2026 e a hipótese de 2027. O traço descontínuo marca uma possibilidade ou uma etapa pendente.
-- As capturas da Portfolio Edition e as peças que as contêm são restritas ao [escopo demonstrativo](../../ASSET_NOTICE.md). Reveja direitos antes de qualquer outro uso. O ZIP reutilizável não inclui essas peças.
-
-## Production notes
-
-Render with the locked dependencies and the same Chrome build to compare bytes. Use the HTML for reflow and the PNGs for fixed layouts. The screenshots show the actual Portuguese interfaces. Keep synthetic results separate from organizational outcomes and label the 2027 idea as a proposal. The DataBuilder ZIP license excludes institutional artwork and screenshots. No article or video is included.
+1. Abra com a visão Executive. Alterne para Movimento e Atlântico para mostrar escolhas de leitura. Use a tela em resolução nativa ao destacar filtros ou valores.
+2. Em **Da planilha ao painel**, passe de 1.780 ocorrências por canal para 748 pares distintos. Em **Inscrições**, exiba R$ 65.599,13 com os dois denominadores, 13.796 resultados de plataforma ou 452 pares. Preserve a unidade e o aviso de simulação.
+3. Para explicar a engenharia, use as camadas de dados e a separação entre hipótese e cálculo. A passagem do azul para o verde identifica a mudança para o Hub. A consulta de 2027 é uma proposta.
+4. Para outro formato, recomponha o HTML antes de exportar. Use Campuni nos títulos do case, Figtree no texto e Alegreya Sans nas notas. Mantenha o [escopo dos ativos](../../ASSET_NOTICE.md). As referências institucionais originais, fotografias, artigo e vídeo final ficam fora desta entrega.

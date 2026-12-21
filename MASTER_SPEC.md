@@ -1,5 +1,7 @@
 # Especificação compartilhada
 
+[Português](MASTER_SPEC.md) · [English](MASTER_SPEC.en.md)
+
 ## Arquitetura de 2026
 
 ```mermaid
@@ -22,9 +24,9 @@ A entrega institucional usa SQL e Python determinísticos e mantém os detalhes 
 | --- | --- |
 | Gerador e motor analítico | Node.js. Motor em comum entre navegador e servidor |
 | Executive, Movimento e Atlântico | HTML, CSS, Web Animations API, SVG e preferências no armazenamento local |
-| Developer Edition | React, componentes shadcn/ui, Tailwind CSS, Inter, gráficos acessíveis e preferências locais |
-| GitHub Pages e HTML offline | Entrada com duas rotas estáticas e um arquivo HTML autocontido para cada edição |
-| Artefato reutilizável | ZIP DataBuilder com a interface genérica, fonte compartilhada, lockfile, testes, exemplos e licenças |
+| Agentic Marketing Data Hub | React, componentes shadcn/ui, Tailwind CSS, Inter, gráficos acessíveis e preferências locais |
+| GitHub Pages e HTML offline | Portal e moldura do case em português e inglês. Downloads de dashboards autocontidos |
+| Artefato reutilizável | ZIP do Hub com a interface genérica, fonte compartilhada, lockfile, testes, exemplos e licenças |
 | API e exportação | API HTTP local somente leitura. CSV sintético de investimento por mês no painel |
 | SQL | Replay independente em SQLite a partir do mesmo snapshot |
 | BigQuery, Cloud Run, Firestore, Cloud Storage e MCP | Templates de referência e fixture local do conector. Implantação depende de configuração própria |
@@ -33,12 +35,14 @@ O painel abre após uma ação de entrada sem credenciais. As etapas de consulta
 
 ## Continuidade · duas edições
 
+No candidato, o portal abre em `index.html` ou `index.en.html`. As molduras externas são `case.html` e `case.en.html`. O dashboard autocontido do case abre em `agentic-marketing-data-hub.html` ou `dashboard.en.html`. O Hub aceita `developer/?lang=en` no servidor e oferece `databuilder.html` e `hub.en.html` para uso offline. Consulte a [avaliação local](docs/guide.md#reprodução).
+
 - `/portfolio/` serve o frontend do checkpoint `eeba511`. As alterações visíveis acrescentam o aviso de finalidade, a explicação de direitos e os caminhos de navegação e download.
-- `/developer/` serve a DataBuilder. Seu adaptador organiza grupos, séries de mês, filtros dependentes e criativos em torno de `makeModel` e do mesmo catálogo. O modelo, o gerador, os schemas SQL e os endpoints de leitura permanecem compartilhados.
+- `/developer/` serve o Hub. Seu adaptador organiza grupos, séries de mês, filtros dependentes e criativos em torno de `makeModel` e do mesmo catálogo. O modelo, o gerador, os schemas SQL e os endpoints de leitura permanecem compartilhados.
 - `/agentic-marketing-data-hub.html` e `/databuilder.html` abrem em `file://` com seus dados, código e fontes incluídos. Ambos bloqueiam conexões externas por CSP.
-- O snapshot da seed 814713 conserva o SHA-256 histórico `76c1a60a4bdea865ad523e33163d6e738d25d30fa3e3900bc691427e4b7e83a9`. A auditoria compara os quatro HTMLs servidos e offline. Testes de navegador comparam valores brutos de ambas as edições com o contrato HTTP.
-- A DataBuilder partiu da hierarquia de `dashboard-01`. O G4 adiciona comparação visual dos canais, inspeção de meses por teclado e recuperação de estados vazios. Button, Card, Table, Dialog, Checkbox e Empty usam fontes ou adaptações de `new-york-v4`, com imports locais e aviso MIT. Os gráficos SVG e a navegação são próprios da DataBuilder.
-- O portal pré-calcula no build os sete subconjuntos não vazios dos três canais com `makeModel`. Para cada seleção, a soma dos grupos e a união recalculada vêm dos fatos do ano. A escolha de nenhum canal solicita uma seleção. O portal inclui capturas reais de revisão. Elas não entram no ZIP.
+- O snapshot da seed 814713 conserva o SHA-256 histórico `76c1a60a4bdea865ad523e33163d6e738d25d30fa3e3900bc691427e4b7e83a9`. A auditoria verifica os artefatos servidos e offline. Testes de navegador comparam valores brutos de ambas as edições com o contrato HTTP.
+- O Hub partiu da hierarquia de `dashboard-01`. A interface inclui atalhos trimestrais, minisséries nos indicadores, orientação de reúso, comparação visual dos canais, inspeção de meses por teclado e recuperação de estados vazios. Button, Card, Table, Dialog, Checkbox e Empty usam fontes ou adaptações de `new-york-v4`, com imports locais e aviso MIT. Os gráficos SVG e a navegação são próprios do Hub.
+- O portal pré-calcula no build os sete subconjuntos não vazios dos três canais com `makeModel`. Para cada seleção, a soma dos grupos e a união recalculada vêm dos fatos do ano. A escolha de nenhum canal solicita uma seleção. O portal inclui capturas reais de revisão. A moldura externa `case.html` carrega o HTML autocontido homologado, acrescentando uma barra de retorno e título do case. A rota direta original continua disponível. A moldura e as capturas ficam fora do ZIP. O portal e as peças editoriais apresentam a interface sem retratos ou assinatura pessoal. O [registro de validação](review/RECYCLE.md) apresenta as provas de identidade e de equivalência.
 
 ## Grão e regras
 

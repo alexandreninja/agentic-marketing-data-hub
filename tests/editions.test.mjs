@@ -9,12 +9,13 @@ import {queryApi} from '../scripts/server.mjs';
 const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root));
 const baseline = '76c1a60a4bdea865ad523e33163d6e738d25d30fa3e3900bc691427e4b7e83a9';
-const bundled = ['portfolio/index.html', 'agentic-marketing-data-hub.html', 'developer/index.html', 'databuilder.html'];
+const bundled = ['portfolio/index.html', 'agentic-marketing-data-hub.html', 'dashboard.en.html',
+  'developer/index.html', 'databuilder.html', 'hub.en.html'];
 const bytes = await read('dist/synthetic.json');
 const snapshot = JSON.parse(bytes);
 const html = await Promise.all(bundled.map(async name => (await read('dist/' + name)).toString()));
 
-test('both hosted editions and both offline editions embed the approved snapshot', () => {
+test('both languages and both delivery modes embed the approved snapshot', () => {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), baseline);
   for (const [index, artifact] of html.entries()) {
     const data = artifact.match(/<script id="synthetic-data" type="application\/json">([\s\S]*?)<\/script>/);
@@ -52,13 +53,18 @@ test('Developer view agrees with API for full, filtered, same-objective and empt
 
 test('Developer HTML and source zip exclude institutional assets and carry reuse notices', async () => {
   const forbidden = /sebrae|campuni|alegreyasans|figtree|cloudpages/i;
-  for (const source of html.slice(2)) assert.doesNotMatch(source, forbidden);
+  for (const source of html.slice(3)) assert.doesNotMatch(source, forbidden);
   for (const asset of ['sebrae.svg', 'Campuni-Bold.otf', 'Figtree-Regular.ttf', 'AlegreyaSans-Regular.ttf']) {
     const b64 = (await read('frontend/assets/' + asset)).toString('base64').slice(0, 200);
     assert.ok(b64.length >= 200);
-    assert.ok(html.slice(2).every(source => !source.includes(b64)), asset);
+    assert.ok(html.slice(3).every(source => !source.includes(b64)), asset);
   }
   const zip = unzipSync(await read('dist/databuilder-source.zip'));
+  for (const folder of ['','infra/','connectors/','docs/']) {
+    const stem=folder+(folder==='docs/'?'API':'README');
+    for(const lang of ['','.en']) assert.ok(zip[stem+lang+'.md'],stem+lang);
+  }
+  assert.match(strFromU8(zip['README.md']),/\(README\.en\.md\)/);
   assert.ok(Object.keys(zip).length > 20);
   for (const [path, contents] of Object.entries(zip)) {
     assert.doesNotMatch(path, /^(frontend|review)\/|portfolio\.html|\.(otf|ttf|jpeg|png|zip)$/i);

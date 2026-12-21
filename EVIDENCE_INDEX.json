@@ -1,25 +1,31 @@
 {
-  "version": 3,
+  "version": 4,
   "visibility": "portfolio",
   "historicalBasis": {
     "delivery": "2026-12-19",
-    "sessions": ["25", "25.1", "26", "27", "28"],
+    "sessions": [
+      "25",
+      "25.1",
+      "26",
+      "27",
+      "28"
+    ],
     "evidencePolicy": "Institutional operational evidence remains in private custody"
   },
   "candidate": {
     "preservedCheckpoint": "eeba5110287e2455a37a7cd0fd7c2753e11ebd96",
     "publishedBaseline": "986459c199fd7f84ba2857207f0f1fe657494a33",
     "integrationBranch": "codex/portfolio-experience",
-    "gate": "G4.5 awaiting visual approval",
+    "gate": "G4.5 RECYCLE awaiting human visual approval",
     "visualManifest": "docs/visual/manifest.json",
     "handoff": "docs/visual/README.md",
-    "previousScreenshots": "review/screenshots/before/",
+    "previousScreenshots": "review/screenshots/previous/",
     "experienceResults": "review/experience.json",
     "dataSeed": 814713,
     "buildManifest": "dist/manifest.json",
     "sanitizationManifest": "review/sanitization.json",
-    "review": "review/G4.md",
-    "previousReview": "review/REVIEW.md",
+    "review": "review/RECYCLE.md",
+    "previousReview": "review/G4.md",
     "browserResults": "review/browser-results.json",
     "integratedBrowserResults": "review/browser-editions.json",
     "distribution": {
@@ -28,7 +34,13 @@
       "developer": "dist/developer/index.html",
       "portfolioOffline": "dist/agentic-marketing-data-hub.html",
       "developerOffline": "dist/databuilder.html",
-      "developerSource": "dist/databuilder-source.zip"
+      "developerSource": "dist/databuilder-source.zip",
+      "case": "dist/case.html",
+      "entryEnglish": "dist/index.en.html",
+      "caseEnglish": "dist/case.en.html",
+      "portfolioOfflineEnglish": "dist/dashboard.en.html",
+      "developerOfflineEnglish": "dist/hub.en.html",
+      "developerEnglish": "dist/developer/index.html?lang=en"
     },
     "screenshots": {
       "Executive": "review/screenshots/executive.png",
@@ -38,10 +50,48 @@
       "Entrada": "review/screenshots/editions-portal.png",
       "Portal completo": "review/screenshots/portal-full.png",
       "Portal mobile": "review/screenshots/portal-mobile.png",
-      "DataBuilder claro": "review/screenshots/databuilder-light.png",
-      "DataBuilder escuro": "review/screenshots/databuilder-dark.png",
-      "DataBuilder mobile": "review/screenshots/databuilder-mobile.png"
+      "Hub claro": "review/screenshots/databuilder-light.png",
+      "Hub escuro": "review/screenshots/databuilder-dark.png",
+      "Hub mobile": "review/screenshots/databuilder-mobile.png",
+      "Case": "review/screenshots/case-frame.png",
+      "Portal tablet": "review/screenshots/portal-tablet.png"
     },
-    "tests": ["tests/model.test.mjs", "tests/editions.test.mjs", "tests/editorial.test.mjs", "tests/browser.mjs", "tests/browser-editions.mjs", "tests/experience.mjs", "scripts/audit.py", "scripts/check_links.py", "scripts/render.mjs"]
+    "tests": [
+      "tests/model.test.mjs",
+      "tests/editions.test.mjs",
+      "tests/editorial.test.mjs",
+      "tests/browser.mjs",
+      "tests/browser-editions.mjs",
+      "tests/experience.mjs",
+      "scripts/audit.py",
+      "scripts/check_links.py",
+      "scripts/render.mjs",
+      "tests/motion.mjs",
+      "scripts/icons.mjs",
+      "scripts/replay_sql.py",
+      "scripts/preview-languages.mjs",
+      "tests/languages.mjs"
+    ],
+    "previousCandidate": "a78e79609856218ac4737338f4703d2e45c84aff",
+    "publishedScreenshots": "review/screenshots/before/",
+    "publishedReview": "review/REVIEW.md",
+    "identity": {
+      "rawScreenshotExporter": "scripts/capture-dashboard.mjs",
+      "favicon": "docs/visual/dashboard.svg",
+      "social": "docs/visual/social.pt.png",
+      "thumbnail": "docs/visual/thumbnail.pt.png",
+      "focus": "Dashboard Gerencial 2026",
+      "socialEnglish": "docs/visual/social.en.png",
+      "thumbnailEnglish": "docs/visual/thumbnail.en.png"
+    },
+    "interactionResults": "review/interactions.json",
+    "defaultLocale": "pt-BR",
+    "supportedLocales": [
+      "pt-BR",
+      "en"
+    ],
+    "languageResults": "review/languages.json",
+    "reviewEnglish": "review/RECYCLE.en.md",
+    "handoffEnglish": "docs/visual/README.en.md"
   }
 }

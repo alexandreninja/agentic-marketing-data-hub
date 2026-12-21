@@ -3,7 +3,10 @@ node_modules
 dist
 review/**
 !review/screenshots/
+!review/screenshots/*-en.png
 !review/screenshots/executive.png
+!review/screenshots/atlantico.png
+!review/screenshots/movimento.png
 !review/screenshots/databuilder-light.png
 tests/*
 !tests/model.test.mjs

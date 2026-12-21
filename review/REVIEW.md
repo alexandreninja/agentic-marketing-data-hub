@@ -1,5 +1,7 @@
 # Revisão histórica do G3
 
+[Português](REVIEW.md) · [English](REVIEW.en.md)
+
 O Pages está ativo. Para o novo candidato, consulte a [revisão G4](G4.md).
 
 ## Continuidade · Portfolio e Developer

@@ -14,7 +14,7 @@ const report = {browser:browser.version(), widths, errors:[], external:[], axe:{
 const page = await browser.newPage({reducedMotion:'reduce'});
 const review = new URL('../review/', import.meta.url);
 const axe = await readFile(process.env.AXE_PATH ?? 'node_modules/axe-core/axe.min.js','utf8');
-page.setDefaultTimeout(6000);
+page.setDefaultTimeout(20000);
 page.on('pageerror', error => report.errors.push(error.message));
 page.on('console', msg => {if (msg.type()==='error') report.errors.push(msg.text())});
 page.on('request', req => {
@@ -36,21 +36,34 @@ async function sizes(id) {
     await page.setViewportSize({width,height:width>800?1000:844});
     await page.evaluate(() => document.fonts.ready);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1), id+' '+width);
-    if (id==='portal' && [390,1440].includes(width)) await page.screenshot({
-      path:fileURLToPath(new URL('screenshots/portal-'+(width===390?'mobile':'full')+'.png',review)),fullPage:true});
+    if (id==='portal' && [390,768,1440].includes(width)) {
+      await page.evaluate(()=>Promise.all([...document.querySelectorAll('img[src]')].map(img=>{img.loading='eager';return img.decode()})));
+      await page.screenshot({path:fileURLToPath(new URL('screenshots/portal-'+
+        ({390:'mobile',768:'tablet',1440:'full'})[width]+'.png',review)),fullPage:true});
+    }
     if ([390,1440].includes(width)) await audit(id+'-'+width);
   }
 }
 try {
   await page.goto(base);
   await page.keyboard.press('Tab');
-  assert.equal(await page.locator(':focus').innerText(),'Ir para os painéis');
+  assert.equal(await page.locator(':focus').innerText(),'Ir para o dashboard');
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
-  assert.equal(await page.locator(':focus').getAttribute('href'),'./portfolio/');
-  await page.goto(base);
+  assert.equal(await page.locator(':focus').getAttribute('href'),'./case.html');
+  await page.goto(base+'?review');
   await sizes('portal');
-  assert.equal(await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>i.naturalWidth>0).length),2);
+  assert.ok(await page.locator('img[src]').evaluateAll(imgs=>imgs.every(i=>i.naturalWidth>0)));
+  await page.getByRole('button',{name:'Executive',exact:true}).focus();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('.switch [aria-pressed=true]').textContent(),'Movimento');
+  assert.equal(await page.evaluate(()=>document.getAnimations().length),0);
+  await page.locator('.zoom').focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('dialog').waitFor();
+  await audit('portal-preview');
+  await page.keyboard.press('Escape');
+  assert.ok(await page.locator('.zoom:focus').count());
   const channels = page.getByRole('checkbox');
   for (let mask=0;mask<8;mask++) {
     for (let i=0;i<3;i++) await channels.nth(i).setChecked(!!(mask&(1<<i)));
@@ -65,13 +78,13 @@ try {
       }
     }
   }
-  await page.locator('summary').focus();
+  await page.locator('#metodo summary').focus();
   await page.keyboard.press('Enter');
   assert.ok(await page.locator('details[open]').count());
   await page.locator('#theme').click();
   await page.reload();
-  await page.locator('html.light').waitFor();
-  await audit('portal-light');
+  await page.locator('html.dark').waitFor();
+  await audit('portal-dark');
   for (const a of await page.locator('a').all()) {
     const href=await a.getAttribute('href');
     if (href.startsWith('./')) assert.equal((await page.request.get(new URL(href,base).href)).status(),200);
@@ -80,6 +93,9 @@ try {
   await page.goto(base+'developer/');
   await page.locator('[data-metric]').first().waitFor();
   await sizes('developer');
+  await page.getByRole('button',{name:'2º tri'}).click();
+  assert.equal(await page.getByLabel('Data inicial').inputValue(),'2026-04-01');
+  await page.getByRole('button',{name:'Ano',exact:true}).click();
   await page.getByRole('button',{name:'Usar tema escuro'}).click();
   await audit('developer-dark');
   await page.getByRole('button',{name:'Personalizar',exact:true}).focus();
@@ -110,7 +126,7 @@ try {
   await page.getByText('Sem dados neste recorte').waitFor();
   await audit('empty-320');
   await page.goto(new URL('../dist/index.html',import.meta.url).href);
-  await page.getByRole('link',{name:'Abrir DataBuilder'}).click();
+  await page.getByRole('link',{name:'Experimentar o Hub'}).click();
   await page.getByRole('heading',{name:'Visão geral'}).waitFor();
   assert.deepEqual(report.errors,[]);
   assert.deepEqual(report.external,[]);

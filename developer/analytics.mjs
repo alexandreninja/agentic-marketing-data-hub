@@ -1,8 +1,9 @@
+import {locale, t} from './locale.mjs';
 import {makeModel} from '../data/model.mjs';
 
 export const dimensions = {
-  platform: 'Plataforma', account: 'Conta', type: 'Tipo de iniciativa',
-  initiative: 'Iniciativa', objective: 'Objetivo', funding: 'Origem do recurso', campaign: 'Campanha',
+  platform: t('Plataforma', 'Platform'), account: t('Conta', 'Account'), type: t('Tipo de iniciativa', 'Initiative type'),
+  initiative: t('Iniciativa', 'Initiative'), objective: t('Objetivo', 'Objective'), funding: t('Origem do recurso', 'Funding source'), campaign: t('Campanha', 'Campaign'),
 };
 export const channels = ['Meta Ads', 'Google Ads', 'TikTok Ads'];
 export const dateRange = {start: '2026-01-01', end: '2026-12-31'};
@@ -10,32 +11,32 @@ const children = {platform: ['account', 'campaign'], account: ['campaign'],
   type: ['initiative', 'campaign'], initiative: ['campaign']};
 
 export const indicators = {
-  spend: ['Investimento', 'money', 'Gasto de mídia no período, em reais.'],
-  imp: ['Impressões', 'count', 'Impressões registradas nos fatos selecionados.'],
-  native: ['Cliques nativos', 'count', 'Cliques observados segundo a definição de cada plataforma.'],
-  nativeCpc: ['CPC nativo', 'money', 'Investimento dividido pelos cliques nativos.'],
-  nativeCtr: ['CTR nativo', 'percent', 'Cliques nativos por cem impressões.'],
-  clicks: ['Cliques no link', 'count', 'Exige cobertura integral no recorte. Disponível em Meta Ads.'],
-  ctr: ['CTR no link', 'percent', 'Cliques no link por cem impressões.'],
-  cpc: ['CPC no link', 'money', 'Investimento dividido pelos cliques no link observados.'],
-  cpm: ['CPM', 'money', 'Investimento por mil impressões.'],
-  engagement: ['Engajamentos', 'count', 'Interações registradas em cada anúncio.'],
-  video: ['Visualizações de vídeo', 'count', 'Disponível se todo o recorte mede vídeo.'],
-  reach: ['Alcance', 'count', 'Disponível para uma observação. O alcance não é somado entre anúncios.'],
-  frequency: ['Frequência', 'decimal', 'Impressões divididas pelo alcance da observação.'],
-  result: ['Resultados Ads', 'count', 'Exige resultados de um mesmo objetivo e cobertura no recorte.'],
-  cpr: ['CPR', 'money', 'Investimento dividido pelos resultados comparáveis do recorte.'],
-  leads: ['Leads únicos', 'count', 'União dos pares distintos de pessoa sintética e iniciativa no recorte.'],
-  leadsLinked: ['Leads vinculados', 'count', 'Pares distintos com pelo menos uma referência de campanha aceita.'],
-  leadsAdditional: ['Leads adicionais', 'count', 'Pares pagos da seleção fora da união vinculada.'],
-  cpl: ['CPL vinculado', 'money', 'Investimento dos fatos com vínculo aceito dividido pelos pares vinculados.'],
-  cplConsolidated: ['CPL consolidado', 'money', 'Investimento de inscrição e captação dividido pelos pares pagos distintos.'],
+  spend: [t('Investimento', 'Spend'), 'money', t('Gasto de mídia no período, em reais.', 'Media spend during the selected period, in Brazilian reais.')],
+  imp: [t('Impressões', 'Impressions'), 'count', t('Impressões registradas nos fatos selecionados.', 'Impressions recorded in the selected observations.')],
+  native: [t('Cliques nativos', 'Native clicks'), 'count', t('Cliques observados segundo a definição de cada plataforma.', 'Clicks according to each platform’s definition.')],
+  nativeCpc: [t('CPC nativo', 'Native CPC'), 'money', t('Investimento dividido pelos cliques nativos.', 'Spend divided by native clicks.')],
+  nativeCtr: [t('CTR nativo', 'Native CTR'), 'percent', t('Cliques nativos por cem impressões.', 'Native clicks per hundred impressions.')],
+  clicks: [t('Cliques no link', 'Link clicks'), 'count', t('Exige cobertura integral no recorte. Disponível em Meta Ads.', 'Requires complete coverage across the selection. Available for Meta Ads.')],
+  ctr: [t('CTR no link', 'Link CTR'), 'percent', t('Cliques no link por cem impressões.', 'Link clicks per hundred impressions.')],
+  cpc: [t('CPC no link', 'Link CPC'), 'money', t('Investimento dividido pelos cliques no link observados.', 'Spend divided by observed link clicks.')],
+  cpm: ['CPM', 'money', t('Investimento por mil impressões.', 'Spend per thousand impressions.')],
+  engagement: [t('Engajamentos', 'Engagements'), 'count', t('Interações registradas em cada anúncio.', 'Interactions recorded for each ad.')],
+  video: [t('Visualizações de vídeo', 'Video views'), 'count', t('Disponível se todo o recorte mede vídeo.', 'Available when video is measured throughout the selection.')],
+  reach: [t('Alcance', 'Reach'), 'count', t('Disponível para uma observação. O alcance não é somado entre anúncios.', 'Available for a single observation. Reach is not added across ads.')],
+  frequency: [t('Frequência', 'Frequency'), 'decimal', t('Impressões divididas pelo alcance da observação.', 'Impressions divided by reach for the observation.')],
+  result: [t('Resultados Ads', 'Ad results'), 'count', t('Exige resultados de um mesmo objetivo e cobertura no recorte.', 'Requires results for one objective and coverage across the selection.')],
+  cpr: ['CPR', 'money', t('Investimento dividido pelos resultados comparáveis do recorte.', 'Spend divided by comparable results for this selection.')],
+  leads: [t('Leads únicos', 'Unique leads'), 'count', t('União dos pares distintos de pessoa sintética e iniciativa no recorte.', 'Count of distinct synthetic person–initiative pairs in the selection.')],
+  leadsLinked: [t('Leads vinculados', 'Linked leads'), 'count', t('Pares distintos com pelo menos uma referência de campanha aceita.', 'Distinct pairs with at least one accepted campaign reference.')],
+  leadsAdditional: [t('Leads adicionais', 'Additional leads'), 'count', t('Pares pagos da seleção fora da união vinculada.', 'Paid pairs in the selection outside the set of linked pairs.')],
+  cpl: [t('CPL vinculado', 'Linked CPL'), 'money', t('Investimento dos fatos com vínculo aceito dividido pelos pares vinculados.', 'Spend from observations with an accepted link divided by the number of linked pairs.')],
+  cplConsolidated: [t('CPL consolidado', 'Consolidated CPL'), 'money', t('Investimento de inscrição e captação dividido pelos pares pagos distintos.', 'Spend on registration and lead generation divided by the number of distinct paid pairs.')],
 };
-const brl = new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'});
-const decimal = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 2});
-const compact = new Intl.NumberFormat('pt-BR', {notation: 'compact', maximumFractionDigits: 1});
-const percent = new Intl.NumberFormat('pt-BR', {style: 'percent', maximumFractionDigits: 1});
-const monthLabel = new Intl.DateTimeFormat('pt-BR', {month: 'short', timeZone: 'UTC'});
+const brl = new Intl.NumberFormat(locale, {style: 'currency', currency: 'BRL'});
+const decimal = new Intl.NumberFormat(locale, {maximumFractionDigits: 2});
+const compact = new Intl.NumberFormat(locale, {notation: 'compact', maximumFractionDigits: 1});
+const percent = new Intl.NumberFormat(locale, {style: 'percent', maximumFractionDigits: 1});
+const monthLabel = new Intl.DateTimeFormat(locale, {month: 'short', timeZone: 'UTC'});
 export const money = value => value == null ? '—' : brl.format(value / 100);
 export const portion = percent.format;
 export const shortNumber = compact.format;

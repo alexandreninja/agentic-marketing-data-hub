@@ -4,19 +4,19 @@ import {strToU8, zipSync} from 'fflate';
 const root = new URL('../', import.meta.url);
 const readText = async name => (await readFile(new URL(name, root), 'utf8')).replace(/\r\n/g, '\n');
 const archiveRoots = {
-  developer: ['analytics.mjs','index.html','main.jsx','style.css','visuals.jsx','vite.config.mjs',
+  developer: ['analytics.mjs','index.html','main.jsx','style.css','visuals.jsx','vite.config.mjs','locale.mjs',
     'ui/LICENSE.txt','ui/button.tsx','ui/card.tsx','ui/checkbox.tsx','ui/dialog.tsx','ui/empty.tsx','ui/table.tsx','ui/utils.ts'],
   data: ['generate.mjs','model.mjs','metrics.sql','schema.sql'],
-  connectors: ['README.md','dispatch.mjs','tools.json'],
-  infra: ['README.md','bigquery.sql','cloud-run.template.yaml','firestore.template.json','storage.template.json'],
+  connectors: ['README.md','README.en.md','dispatch.mjs','tools.json'],
+  infra: ['README.md','README.en.md','bigquery.sql','cloud-run.template.yaml','firestore.template.json','storage.template.json'],
   scripts: ['server.mjs','replay_sql.py'],
   tests: ['model.test.mjs'],
-  docs: ['API.md'],
+  docs: ['API.md','API.en.md'],
 };
 
 export async function thirdPartyNotices() {
   const lock = JSON.parse(await readText('package-lock.json'));
-  const licenses = ['# DataBuilder · Third-party notices\n', '## shadcn/ui\n' + await readText('developer/ui/LICENSE.txt')];
+  const licenses = ['# Agentic Marketing Data Hub · Third-party notices\n', '## shadcn/ui\n' + await readText('developer/ui/LICENSE.txt')];
   for (const [path, dependency] of Object.entries(lock.packages).sort(([a],[b]) => a.localeCompare(b,'en'))) {
     if (!path || dependency.dev || dependency.optional) continue;
     const directory = new URL(path + '/', root);
@@ -30,6 +30,7 @@ export async function thirdPartyNotices() {
 }
 
 export async function packageDeveloper(notices) {
+  const guide = async file => (await readText('developer/'+file)).replaceAll('REUSE.en.md','README.en.md').replaceAll('REUSE.md','README.md');
   const pkg = JSON.parse(await readText('package.json'));
   pkg.scripts = {
     build: 'vite build --config developer/vite.config.mjs',
@@ -38,7 +39,8 @@ export async function packageDeveloper(notices) {
     test: 'node --test tests/model.test.mjs',
   };
   const files = {
-    'README.md': await readText('developer/REUSE.md'),
+    'README.md': await guide('REUSE.md'),
+    'README.en.md': await guide('REUSE.en.md'),
     'LICENSE.txt': await readText('LICENSE-DEVELOPER.txt'),
     'THIRD-PARTY.txt': notices,
     'package.json': JSON.stringify(pkg, null, 2) + '\n',
