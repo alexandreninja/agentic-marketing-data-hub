@@ -5,7 +5,7 @@ const root = new URL('../', import.meta.url);
 const readText = async name => (await readFile(new URL(name, root), 'utf8')).replace(/\r\n/g, '\n');
 const archiveRoots = {
   developer: ['analytics.mjs','index.html','main.jsx','style.css','visuals.jsx','vite.config.mjs',
-    'ui/LICENSE.txt','ui/button.tsx','ui/card.tsx','ui/checkbox.tsx','ui/dialog.tsx','ui/table.tsx','ui/utils.ts'],
+    'ui/LICENSE.txt','ui/button.tsx','ui/card.tsx','ui/checkbox.tsx','ui/dialog.tsx','ui/empty.tsx','ui/table.tsx','ui/utils.ts'],
   data: ['generate.mjs','model.mjs','metrics.sql','schema.sql'],
   connectors: ['README.md','dispatch.mjs','tools.json'],
   infra: ['README.md','bigquery.sql','cloud-run.template.yaml','firestore.template.json','storage.template.json'],

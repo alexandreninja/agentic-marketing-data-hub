@@ -1,12 +1,12 @@
 {
-  "stagedPaths": 84,
-  "historyCommits": 4,
+  "stagedPaths": 129,
+  "historyCommits": 5,
   "generatedArtifacts": {
     "seed": 814713,
     "artifacts": {
       "index.html": {
-        "bytes": 70608,
-        "sha256": "ff31d99fd469a714f69d39cadec254a5335b9428fa56660d0cf72172cf3356bb"
+        "bytes": 778198,
+        "sha256": "6b339cd1e8e4b239bfc53846f3d76db17289b327da8f5c35ab77c1c1a5c3f0be"
       },
       "portfolio/index.html": {
         "bytes": 1853691,
@@ -17,16 +17,16 @@
         "sha256": "379572cb656492f2ec1dd189dd195bcd874047a90c1e28c7aad38f338d545ff4"
       },
       "developer/index.html": {
-        "bytes": 1659502,
-        "sha256": "f8115090a8f4f19fa2ff19345f95c21b4c864287ab42c6fb2082b7193314f3e4"
+        "bytes": 1672128,
+        "sha256": "ba4edad932a191276fc8aa66ec665cfba4b9f29891f34476c0eaee263bc58032"
       },
       "databuilder.html": {
-        "bytes": 1659453,
-        "sha256": "587f5934af0e78e328f92880a2c22ddb41cbe4f28e38a62fda52e2a00fb0b857"
+        "bytes": 1672079,
+        "sha256": "b9e988aa8dccb8797dce0b33da27a0c276ade3bc5daaecf2a3e88a7cde43717b"
       },
       "databuilder-source.zip": {
-        "bytes": 69894,
-        "sha256": "d244bc72c49a720e7c2e849086052f4ba869875d2a7793ee2a2fc95f5820cf36"
+        "bytes": 73551,
+        "sha256": "9065022510d29147f72c8a4d1d032268c1f0452fd82e0c9b2b048370829c1775"
       },
       "DEVELOPER-NOTICES.txt": {
         "bytes": 102367,

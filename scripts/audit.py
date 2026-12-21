@@ -77,7 +77,7 @@ for file in paths:
                 failures.append(file + ": unrecognized_font")
         elif "frontend/assets/" + family + "-OFL.txt" not in paths:
             failures.append(file + ": missing_license")
-    elif re.fullmatch(r"review/screenshots/[a-z-]+\.png", file):
+    elif re.fullmatch(r"review/screenshots/(before/)?[a-z-]+\.png|docs/visual/[a-z-]+\.(pt|en)\.png", file):
         if b"eXIf" in path.read_bytes() or b"iTXt" in path.read_bytes():
             failures.append(file + ": unexpected_metadata")
     elif path.suffix in {".md", ".js", ".mjs", ".jsx", ".ts", ".tsx", ".css", ".html", ".sql", ".py", ".json", ".yaml", ".yml", ".txt", ".svg"} or path.name in {

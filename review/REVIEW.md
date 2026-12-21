@@ -1,4 +1,6 @@
-# Revisão do candidato
+# Revisão histórica do G3
+
+O Pages está ativo. Para o novo candidato, consulte a [revisão G4](G4.md).
 
 ## Continuidade · Portfolio e Developer
 
@@ -6,10 +8,10 @@ O checkpoint `eeba5110287e2455a37a7cd0fd7c2753e11ebd96` permanece como referênc
 
 DataBuilder usa React, Tailwind, Inter, cinco componentes shadcn/ui e uma visualização própria. O MCP oficial confirmou `dashboard-01`, os componentes e os exemplos usando os certificados confiáveis do Windows. O layout implementado preserva a composição das referências visuais produzidas para esta revisão, com barra de navegação em azul-petróleo, faixa de indicadores, área de tendência, distribuição e tabela. A interface usa os dados e objetivos do snapshot homologado. O gráfico exibe valores efetivamente calculados e oferece valores acessíveis por mês.
 
-- [Entrada das duas edições](screenshots/editions-portal.png)
-- [DataBuilder claro](screenshots/databuilder-light.png)
-- [DataBuilder escuro](screenshots/databuilder-dark.png)
-- [DataBuilder móvel](screenshots/databuilder-mobile.png)
+- [Entrada das duas edições](screenshots/before/editions-portal.png)
+- [DataBuilder claro](screenshots/before/databuilder-light.png)
+- [DataBuilder escuro](screenshots/before/databuilder-dark.png)
+- [DataBuilder móvel](screenshots/before/databuilder-mobile.png)
 
 As oito verificações do navegador na Portfolio Edition passaram. O teste integrado acrescentou cinco verificações em Chromium e comparou investimento, impressões, leads, CPL consolidado, resultado e CPR no DOM das duas edições e na API em quatro recortes. A comparação inclui ausência de denominador. O teste integrado também percorreu as duas rotas locais, baixou o ZIP, aplicou filtros dependentes, abriu criativos e UTMs, persistiu um perfil, mudou o tema, exportou CSV e abriu o HTML DataBuilder com rede desativada. Não houve erros de página nem requisições externas. A interface foi inspecionada no navegador integrado e as regressões foram automatizadas em Playwright. As capturas desktop DataBuilder têm 1440 × 1000 e a captura móvel 390 × 844. A largura de 320 px foi verificada.
 
@@ -55,4 +57,4 @@ node tests/browser.mjs
 node tests/browser-editions.mjs
 ```
 
-É possível usar um Chrome compatível já instalado definindo `BROWSER_PATH`. O Docker Compose acompanha o pacote. O ambiente Windows de avaliação não tinha Docker disponível. Os manifestos Google Cloud são referências parametrizadas, sem implantação. A revisão de navegador usou Chromium. O deploy do Pages depende do aceite final e da configuração da origem GitHub Actions.
+É possível usar um Chrome compatível já instalado definindo `BROWSER_PATH`. O Docker Compose acompanha o pacote. O ambiente Windows de avaliação não tinha Docker disponível. Os manifestos Google Cloud são referências parametrizadas, sem implantação. A revisão de navegador usou Chromium.

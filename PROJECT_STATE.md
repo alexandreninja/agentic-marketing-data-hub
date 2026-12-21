@@ -5,8 +5,10 @@
 | G0 · Recuperação | Sessões 25, 25.1, 26, 27 e 28, entrega definitiva e checkpoints privados inventariados |
 | G1 · Especificação | Grão, contratos, componentes e critérios de publicação definidos |
 | G2 · Demonstração | Candidato verificado com três layouts, tipografia e marca autorizadas e base sintética |
-| G3 · Publicação | Portal de duas edições, HTMLs offline e pacote DataBuilder preparados. Publicação condicionada ao aceite e à confirmação dos direitos |
+| G3 · Publicação | [Portal ativo](https://alexandreninja.github.io/agentic-marketing-data-hub/) em `986459c199fd7f84ba2857207f0f1fe657494a33` |
+| G4.1–4.4 · Experiência de portfólio | [Candidato integrado e verificado](review/G4.md) em `codex/portfolio-experience` |
+| G4.5 · Aceite visual | Aguardando decisão humana. Sem integração em main ou atualização do Pages |
 
 A referência é a entrega gerencial de 19/12/2026. Os arquivos públicos de prova documentam o candidato de portfólio. A revisão de procedência mantém seus recibos em custódia privada.
 
-O checkpoint `eeba5110287e2455a37a7cd0fd7c2753e11ebd96` é a base da Portfolio Edition. A continuidade está em `codex/developer-edition`. O [relatório de revisão](review/REVIEW.md) reúne as capturas, os comandos de reprodução e os resultados do candidato integrado.
+O checkpoint `eeba5110287e2455a37a7cd0fd7c2753e11ebd96` é a base da Portfolio Edition. A [revisão anterior](review/REVIEW.md) documenta o G3. O [índice de evidências](EVIDENCE_INDEX.json) identifica o material de avaliação e o [catálogo bilíngue](docs/visual/README.md) orienta a produção posterior.

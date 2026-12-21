@@ -1,0 +1,79 @@
+{
+  "browser": "159.0.8154.113",
+  "widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "errors": [],
+  "external": [],
+  "axe": {
+    "portal-390": {
+      "version": "4.10.3",
+      "passes": 22,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    "portal-1440": {
+      "version": "4.10.3",
+      "passes": 22,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    "portal-light": {
+      "version": "4.10.3",
+      "passes": 21,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    "developer-390": {
+      "version": "4.10.3",
+      "passes": 31,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    "developer-1440": {
+      "version": "4.10.3",
+      "passes": 30,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    "developer-dark": {
+      "version": "4.10.3",
+      "passes": 30,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    "preferences": {
+      "version": "4.10.3",
+      "passes": 22,
+      "manual": [
+        "aria-hidden-focus",
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    "empty-320": {
+      "version": "4.10.3",
+      "passes": 23,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    }
+  }
+}

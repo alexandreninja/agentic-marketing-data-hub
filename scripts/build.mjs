@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {build} from 'vite';
 import {generate} from '../data/generate.mjs';
+import {makeModel} from '../data/model.mjs';
 import {packageDeveloper, thirdPartyNotices} from './package-developer.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -68,7 +69,24 @@ const developer = injectPolicy(await read('dist/developer/index.html')).replace(
   '<!--\n' + notices.replaceAll('--', '—') + '\n--></head>');
 const developerHosted = developer.replace('</head>', '<meta name="editions-portal" content="available"></head>');
 const inter = await readFile(new URL('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', root));
-const portal = injectPolicy(await read('developer/portal.html')).replace('/* PORTAL_FONT */', () =>
+// Calculate every channel union from the original facts. The portal only switches views.
+const model = makeModel(snapshot);
+const channels = ['Meta Ads', 'Google Ads', 'TikTok Ads'].map(platform =>
+  model.select({start:'2026-01-01', end:'2026-12-31', platform}).rows);
+const counts = Array.from({length:8}, (_, mask) => {
+  if (!mask) return null;
+  const selection = channels.filter((_, index) => mask & (1 << index));
+  return [selection.reduce((n, rows) => n + model.measure(rows).leads, 0),
+    model.measure(selection.flat()).leads];
+});
+const preview = async name => 'data:image/png;base64,' +
+  (await readFile(new URL('review/screenshots/' + name + '.png', root))).toString('base64');
+const portal = injectPolicy(await read('developer/portal.html'))
+  .replace('<!-- HUB -->', await read('docs/visual/hub.svg'))
+  .replace('/* CHANNEL_COUNTS */', JSON.stringify(counts))
+  .replace('PORTFOLIO_PREVIEW', await preview('executive'))
+  .replace('DEVELOPER_PREVIEW', await preview('databuilder-light'))
+  .replace('/* PORTAL_FONT */', () =>
   '@font-face{font-family:Inter;src:url(data:font/woff2;base64,' + inter.toString('base64') +
   ') format("woff2");font-weight:100 900;font-display:swap}');
 await mkdir(new URL('portfolio/', out), {recursive: true});

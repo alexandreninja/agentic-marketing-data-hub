@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "visibility": "portfolio",
   "historicalBasis": {
     "delivery": "2026-12-19",
@@ -8,11 +8,18 @@
   },
   "candidate": {
     "preservedCheckpoint": "eeba5110287e2455a37a7cd0fd7c2753e11ebd96",
-    "integrationBranch": "codex/developer-edition",
+    "publishedBaseline": "986459c199fd7f84ba2857207f0f1fe657494a33",
+    "integrationBranch": "codex/portfolio-experience",
+    "gate": "G4.5 awaiting visual approval",
+    "visualManifest": "docs/visual/manifest.json",
+    "handoff": "docs/visual/README.md",
+    "previousScreenshots": "review/screenshots/before/",
+    "experienceResults": "review/experience.json",
     "dataSeed": 814713,
     "buildManifest": "dist/manifest.json",
     "sanitizationManifest": "review/sanitization.json",
-    "review": "review/REVIEW.md",
+    "review": "review/G4.md",
+    "previousReview": "review/REVIEW.md",
     "browserResults": "review/browser-results.json",
     "integratedBrowserResults": "review/browser-editions.json",
     "distribution": {
@@ -29,10 +36,12 @@
       "Atlântico": "review/screenshots/atlantico.png",
       "Atlântico mobile": "review/screenshots/atlantico-mobile.png",
       "Entrada": "review/screenshots/editions-portal.png",
+      "Portal completo": "review/screenshots/portal-full.png",
+      "Portal mobile": "review/screenshots/portal-mobile.png",
       "DataBuilder claro": "review/screenshots/databuilder-light.png",
       "DataBuilder escuro": "review/screenshots/databuilder-dark.png",
       "DataBuilder mobile": "review/screenshots/databuilder-mobile.png"
     },
-    "tests": ["tests/model.test.mjs", "tests/editions.test.mjs", "tests/browser.mjs", "tests/browser-editions.mjs", "scripts/audit.py"]
+    "tests": ["tests/model.test.mjs", "tests/editions.test.mjs", "tests/editorial.test.mjs", "tests/browser.mjs", "tests/browser-editions.mjs", "tests/experience.mjs", "scripts/audit.py", "scripts/check_links.py", "scripts/render.mjs"]
   }
 }

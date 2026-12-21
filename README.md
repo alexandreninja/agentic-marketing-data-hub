@@ -1,35 +1,50 @@
 # Agentic Marketing Data Hub
 
-**[Abrir a demonstração](https://alexandreninja.github.io/agentic-marketing-data-hub/)** · [Portfolio Edition](https://alexandreninja.github.io/agentic-marketing-data-hub/portfolio/) · [Developer Edition](https://alexandreninja.github.io/agentic-marketing-data-hub/developer/) · [English](README.en.md)
+[English](README.en.md) · [Abrir o portal](https://alexandreninja.github.io/agentic-marketing-data-hub/) · [Guia do case](docs/guide.md) · [Testes e evidências](review/G4.md)
 
-Os links do GitHub Pages ficam disponíveis após o aceite de publicação. A revisão privada usa o build local ou o artefato do GitHub Actions.
+![Agentic Marketing Data Hub, um projeto de análise de mídia paga e conversões de Alexandre Carvalho Ribeiro Costa](docs/visual/cover.pt.png)
 
-Case de **Alexandre Carvalho Ribeiro Costa**, baseado na Plataforma de Gestão de Tráfego entregue ao Sebrae Rio em 19 de dezembro de 2026. O projeto reúne a análise de campanha, investimento, criativos e resultados de Meta Ads, Google Ads e TikTok Ads.
+**Como contar leads quando a mesma pessoa aparece em três canais?** Na demonstração, somar os totais de Meta Ads, Google Ads e TikTok Ads dá 1.780. Ao cruzar os registros por pessoa e iniciativa, o painel encontra **748 pares distintos**. Você pode [reproduzir a diferença](docs/guide.md#indicadores) sem criar uma conta.
 
-| Edição | Experiência | Distribuição |
+Sou **Alexandre Carvalho Ribeiro Costa**. Na Plataforma de Gestão de Tráfego entregue ao Sebrae Rio em dezembro de 2026, trabalhei na definição dos indicadores, na integração dos dados e na experiência de análise. Este case recria o percurso do investimento à conversão com **dados inteiramente sintéticos**. Os números ilustram o método e não medem o desempenho do Sebrae.
+
+## 🧭 Comece por aqui
+
+| Quero… | Caminho |
+| --- | --- |
+| Conhecer o case profissional | [Problema, decisões e entrega](docs/guide.md#case) |
+| Experimentar o dashboard | [Escolher uma edição](https://alexandreninja.github.io/agentic-marketing-data-hub/) |
+| Compreender os indicadores | [Comparar custo por resultado e custo por lead](docs/guide.md#indicadores) |
+| Explorar a arquitetura | [Do anúncio ao painel](docs/guide.md#arquitetura) |
+| Reproduzir a solução | [Rodar o projeto ou adaptar o ZIP](docs/guide.md#reprodução) |
+| Consultar testes e evidências | [Revisão visual](review/G4.md) · [Índice de evidências](EVIDENCE_INDEX.json) |
+
+## Duas edições, um cálculo
+
+![Portfolio Edition com a identidade Sebrae Rio e Developer Edition com a interface reutilizável DataBuilder](docs/visual/editions.pt.png)
+
+| Edição | O que experimentar | Para baixar |
 | --- | --- | --- |
-| **Portfolio · Sebrae Rio** | Executive, Movimento e Atlântico, com a identidade visual do case | [HTML offline](https://alexandreninja.github.io/agentic-marketing-data-hub/agentic-marketing-data-hub.html) para avaliação demonstrativa, não oficial e não comercial |
-| **Developer · DataBuilder** | React, shadcn/ui, Tailwind e temas claro e escuro, com filtros e módulos configuráveis | [HTML offline](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder.html) e [código reutilizável](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder-source.zip) |
+| [**Portfolio · Sebrae Rio**](https://alexandreninja.github.io/agentic-marketing-data-hub/portfolio/) | Explore uma iniciativa nos layouts Executive, Movimento e Atlântico. | [HTML offline](https://alexandreninja.github.io/agentic-marketing-data-hub/agentic-marketing-data-hub.html) |
+| [**Developer · DataBuilder**](https://alexandreninja.github.io/agentic-marketing-data-hub/developer/) | Escolha os indicadores, abra os criativos e exporte a série mensal. | [HTML offline](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder.html) · [Código em ZIP](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder-source.zip) |
 
-As duas interfaces e a API local usam o mesmo motor determinístico. Os eventos de conversão são deduplicados por pessoa fictícia e iniciativa no recorte. O CPR usa resultados comparáveis por objetivo. O CPL explicita o conjunto e o investimento usados no denominador. Um HTML autocontido incorpora o mesmo snapshot sintético gerado a partir da seed 814713 e roda sem credenciais ou backend.
+Os links abrem a versão publicada no GitHub Pages. Para avaliar as mudanças desta branch, consulte a [revisão do candidato](review/G4.md).
 
-## Executar e conferir
+## Quanto custa uma inscrição?
 
-Use Node.js 22.12 ou posterior e Python 3 para o replay SQL e a auditoria.
+Selecione **Inscrições** em 2026. Para o mesmo gasto de R$ 65.599,13, o **custo por resultado** é R$ 4,75 e o **custo por lead consolidado** é R$ 145,13. O primeiro usa 13.796 resultados reportados pelas plataformas. O segundo usa 452 pares distintos de pessoa e iniciativa com evidência de mídia paga. A escolha do denominador depende da pergunta de negócio.
 
-```sh
-npm ci
-npm run build
-npm test
-python scripts/replay_sql.py
-npm run audit
-npm start
-```
+## Da origem à decisão
 
-Abra a [entrada local](http://127.0.0.1:8787/agentic-marketing-data-hub/) ou os HTMLs em `dist/`. O backend de leitura continua em `/api/v1/`. A [especificação](MASTER_SPEC.md) descreve o grão, contratos e regras. O [relatório](review/REVIEW.md) reúne evidências dos dois builds, da equivalência e das verificações no navegador.
+![Fluxo de dados do case e da demonstração, com cálculo compartilhado entre as interfaces e a API local](docs/visual/architecture.pt.png)
 
-## Reutilização
+O [gerador](data/generate.mjs) cria a base sintética. O [motor em JavaScript](data/model.mjs) recalcula os indicadores a cada filtro no navegador e na [API local](docs/API.md). Uma [consulta SQL independente](data/metrics.sql) permite conferir os resultados. A IA pode apoiar o desenvolvimento e a interpretação. Os painéis funcionam offline sem um modelo de linguagem.
 
-O ZIP DataBuilder reúne código genérico, motor, gerador, API, esquemas e templates. A [licença MIT](LICENSE-DEVELOPER.txt) cobre o código original definido nesse pacote. shadcn/ui, Inter e demais dependências mantêm seus avisos próprios.
+- **Interface** · HTML, CSS e SVG na Portfolio. [React](https://github.com/facebook/react), [shadcn/ui](https://ui.shadcn.com/docs), [Tailwind CSS](https://tailwindcss.com/) e [Vite](https://github.com/vitejs/vite) na DataBuilder.
+- **Cálculo e verificação** · [Node.js](https://github.com/nodejs/node), [Python](https://github.com/python/cpython), [SQLite](https://github.com/sqlite/sqlite) e [Playwright](https://github.com/microsoft/playwright).
 
-O HTML Portfolio é destinado à demonstração do trabalho. A licença DataBuilder exclui nomes e marcas Sebrae, Campuni, grafismos, arquivos da interface institucional e suas capturas. Consulte o [escopo de direitos](ASSET_NOTICE.md).
+[Especificação](MASTER_SPEC.md) · [Glossário](docs/guide.md#glossário) · [Tutoria com IA](docs/guide.md#tutoria) · [Referências](docs/guide.md#referências)
+
+## Reutilização e direitos
+
+O [ZIP DataBuilder](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder-source.zip) delimita o código original sob [licença MIT](LICENSE-DEVELOPER.txt). Preserve os avisos das dependências. A Portfolio Edition é uma demonstração não oficial e não comercial. A marca Sebrae, a fonte Campuni, a interface institucional, os grafismos e as capturas dessa edição ficam fora da licença. Consulte os [direitos dos ativos](ASSET_NOTICE.md).

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" fill="none" aria-hidden="true">
+ <defs>
+  <pattern id="mesh" width="40" height="24" patternUnits="userSpaceOnUse">
+    <path d="m0 0 40 24m0-24L0 24" stroke="#74bcf7" stroke-width=".65" opacity=".28"/>
+    <circle cx="20" cy="12" r="1.4" fill="#b9e6ff" opacity=".7"/>
+  </pattern>
+  <radialGradient id="halo">
+   <stop stop-color="#2be6c7" stop-opacity=".38"/><stop offset=".62" stop-color="#0e8fff" stop-opacity=".11"/><stop offset="1" stop-color="#004cbb" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="ray"><stop stop-color="#47faca" stop-opacity="0"/><stop offset=".34" stop-color="#40f4d4"/><stop offset=".59" stop-color="#54beff"/><stop offset=".85" stop-color="#bc94ff"/><stop offset="1" stop-color="#9484fa" stop-opacity="0"/></linearGradient>
+  <linearGradient id="edge"><stop stop-color="#53ffdf"/><stop offset=".45" stop-color="#d3ffff"/><stop offset=".75" stop-color="#68b8ff"/><stop offset="1" stop-color="#cfabff"/></linearGradient>
+  <linearGradient id="side"><stop stop-color="#1cdbca"/><stop offset=".08" stop-color="#0e6e7f"/><stop offset=".46" stop-color="#129aaf"/><stop offset=".51" stop-color="#23477d"/><stop offset=".95" stop-color="#4747bb"/><stop offset="1" stop-color="#a38aff"/></linearGradient>
+  <linearGradient id="glass" x2="1" y2=".55"><stop stop-color="#06deb6"/><stop offset=".48" stop-color="#0e5777"/><stop offset="1" stop-color="#34368d"/></linearGradient>
+  <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  <path id="tile" d="M-143-11 -20-83 Q0-95 20-83 L143-11 Q162 0 143 11 L20 83 Q0 95-20 83 L-143 11 Q-162 0-143-11Z"/>
+  <g id="layer">
+   <use href="#tile" y="12" stroke="url(#edge)" stroke-width="5" filter="url(#bloom)" opacity=".65"/>
+   <path d="M-152.5 0v13q0 6 9.5 11L-20 96Q0 108 20 96L143 24q9.5-5 9.5-11V0Z" fill="url(#side)" stroke="url(#edge)"/>
+   <use href="#tile" fill="url(#glass)" fill-opacity=".9" stroke="url(#edge)" stroke-width="2"/>
+   <use href="#tile" transform="scale(.91)" stroke="url(#edge)" opacity=".48"/>
+  </g>
+  <path id="thread" d="M0 335C155 365 130 175 292 202S530 350 720 90"/>
+  <g id="ribbon" stroke="url(#ray)">
+   <use href="#thread"/><use href="#thread" y="6"/><use href="#thread" y="12"/><use href="#thread" y="18"/>
+  </g>
+  <g id="spark" fill="currentColor"><circle r="10" filter="url(#bloom)"/><circle r="4.5" stroke="white"/></g>
+ </defs>
+ <ellipse cx="386" cy="230" rx="320" ry="225" fill="url(#halo)"/>
+ <g opacity=".46"><use href="#ribbon" y="-48"/><use href="#ribbon" y="-24"/><use href="#ribbon"/><use href="#ribbon" y="24"/><use href="#ribbon" y="48"/></g>
+ <path d="M0 54c190 0 170 195 355 195S530 427 720 387M50 123c149 0 145 184 330 184S555 89 705 89" stroke="url(#ray)" stroke-width="1.5" stroke-dasharray="5 6"/>
+ <use href="#thread" stroke="url(#ray)" stroke-width="3"/>
+ <use href="#thread" stroke="url(#ray)" stroke-width="7" filter="url(#bloom)"/>
+ <g transform="translate(378 156)">
+   <use href="#tile" transform="translate(0 134) scale(1.48)" fill="url(#mesh)" stroke="url(#edge)" opacity=".35"/>
+   <use href="#tile" transform="translate(0 134) scale(1.22)" stroke="url(#edge)" stroke-dasharray="4 5" opacity=".6"/>
+   <use href="#layer" y="127"/>
+   <use href="#tile" y="127" fill="url(#mesh)"/>
+   <use href="#layer" y="64"/>
+   <use href="#tile" y="64" fill="url(#mesh)"/>
+   <use href="#layer"/>
+   <use href="#tile" fill="url(#mesh)" opacity=".42"/>
+   <g transform="matrix(1 .58 -1 .58 2 -7)" fill="#e2fffa">
+    <rect x="-37" y="2" width="19" height="35" rx="5"/><rect x="-8" y="-22" width="19" height="59" rx="5"/><rect x="21" y="-44" width="19" height="81" rx="5"/>
+   </g>
+ </g>
+ <g color="#44fbd5"><use href="#spark" x="120" y="286"/><use href="#spark" x="190" y="211"/><use href="#spark" x="378" y="258"/></g>
+ <g color="#a893ff"><use href="#spark" x="600" y="214"/><use href="#spark" x="644" y="175"/><use href="#spark" x="537" y="96"/></g>
+</svg>

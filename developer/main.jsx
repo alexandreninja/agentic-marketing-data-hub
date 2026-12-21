@@ -1,12 +1,12 @@
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowDown, ArrowLeft, ArrowUp, BarChart3, BookOpen, CalendarDays, ChevronRight,
-  Columns3, Download, Funnel, Image, LayoutDashboard, Layers3, Megaphone, Moon, Sun, X} from 'lucide-react';
+  Columns3, Download, Funnel, Image, LayoutDashboard, Layers3, Megaphone, Moon, Sun, X, SlidersHorizontal, CircleHelp, Search, ArrowUpDown} from 'lucide-react';
 import {Button} from './ui/button';
 import {Checkbox} from './ui/checkbox';
 import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from './ui/dialog';
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from './ui/table';
-import {Breakdown, CreativeArt, MetricBand, ResultGroups, Trend} from './visuals';
+import {Breakdown, CreativeArt, MetricBand, NoData, ResultGroups, Trend} from './visuals';
 import {createExplorer, dateRange, dimensions, exportMonthly, formatValue, indicators, setFacet}
   from './analytics.mjs';
 import './style.css';
@@ -14,10 +14,10 @@ import './style.css';
 const snapshot = JSON.parse(document.querySelector('#synthetic-data').textContent);
 const explorer = createExplorer(snapshot);
 const pages = [
-  ['overview', 'Visão geral', LayoutDashboard, 'Desempenho de mídia e conversões por recorte.'],
+  ['overview', 'Visão geral', LayoutDashboard, 'Investimento, entrega de mídia e conversões.'],
   ['media', 'Mídia', BarChart3, 'Explore a relação entre plataformas, contas e campanhas.'],
   ['initiatives', 'Iniciativas', Layers3, 'Navegue por tipo, iniciativa e campanha.'],
-  ['campaigns', 'Campanhas', Megaphone, 'Compare campanhas e inspecione os operandos do recorte.'],
+  ['campaigns', 'Campanhas', Megaphone, 'Ordene os resultados e abra uma campanha para ver como os custos foram calculados.'],
   ['creatives', 'Criativos', Image, 'Biblioteca de anúncios fictícios e seus parâmetros de origem.'],
 ];
 const columnTitles = {platform: 'Plataforma', initiative: 'Iniciativa', objective: 'Objetivo',
@@ -57,31 +57,36 @@ function loadPreferences() {
 }
 
 function Brand() {
-  return <div className="brand"><span className="brand-bars" aria-hidden="true"><i /><i /><i /></span>DataBuilder</div>;
+  return <div className="brand"><span className="brand-bars" aria-hidden="true"><i /><i /><i /></span><div>DataBuilder<small>Developer Edition</small></div></div>;
 }
 
 function Filters({scope, update, expanded, toggleExpanded, reset}) {
   const [dateError, setDateError] = useState('');
   const active = Object.keys(dimensions).filter(key => scope[key]);
   const keys = ['platform', 'initiative', 'objective'];
-  const field = key => <label className="field" key={key}>
-    <span>{dimensions[key]}</span>
-    <select className="input" aria-label={dimensions[key]} value={scope[key] ?? ''}
-      onChange={event => update(setFacet(scope, key, event.target.value))}>
-      <option value="">{['type', 'objective', 'funding'].includes(key) ? 'Todos' : 'Todas'}</option>
-      {explorer.options(scope, key).map(option => <option value={option.value} key={option.value}>{option.label}</option>)}
-    </select>
-  </label>;
+  function field(key) {
+    const options = explorer.options(scope, key);
+    return <label className="field" key={key}>
+      <span>{dimensions[key]}</span>
+      <select className="input" aria-label={dimensions[key]} value={scope[key] ?? ''}
+        onChange={event => update(setFacet(scope, key, event.target.value))}>
+        <option value="">{['type', 'objective', 'funding'].includes(key) ? 'Todos' : 'Todas'}</option>
+        {scope[key] && !options.some(option => option.value === scope[key]) &&
+          <option value={scope[key]}>{scope[key]} · sem dados</option>}
+        {options.map(option => <option value={option.value} key={option.value}>{option.label}</option>)}
+      </select>
+    </label>;
+  }
   function changeDate(key, value) {
     const next = {...scope, [key]: value};
     if (!value || next.start < dateRange.start || next.end > dateRange.end || next.start > next.end) {
-      setDateError('Escolha um intervalo válido em 2026.');
+      setDateError('Data inválida. Mantivemos o período anterior em 2026.');
       return;
     }
     setDateError('');
     update(next);
   }
-  return <section id="filters" className="filters" aria-label="Filtros dependentes">
+  return <section id="filters" tabIndex={-1} className="filters" aria-label="Filtros dependentes">
     <div className="filter-grid">
       <fieldset className="period-field">
         <legend>Período</legend>
@@ -95,12 +100,12 @@ function Filters({scope, update, expanded, toggleExpanded, reset}) {
         </div>
       </fieldset>
       {keys.map(field)}
+      <Button className="filters-button" size="sm" variant="outline" onClick={toggleExpanded} aria-expanded={expanded}>
+        <Funnel size={14} /> {expanded ? 'Menos filtros' : 'Mais filtros'}
+      </Button>
     </div>
     {expanded && <div className="filter-extra">{['type', 'account', 'funding', 'campaign'].map(field)}</div>}
     <div className="filter-actions">
-      <Button size="sm" variant="ghost" onClick={toggleExpanded} aria-expanded={expanded}>
-        <Funnel size={14} /> {expanded ? 'Menos filtros' : 'Mais filtros'}
-      </Button>
       {active.map(key => <Button size="sm" variant="secondary" key={key}
         onClick={() => update(setFacet(scope, key, ''))} aria-label={'Remover filtro de ' + dimensions[key]}>
         {key === 'campaign' ? 'Campanha selecionada' : scope[key]}<X size={13} />
@@ -113,9 +118,11 @@ function Filters({scope, update, expanded, toggleExpanded, reset}) {
 }
 
 function CampaignTable({campaigns, columns, open, configure}) {
-  const [sort, setSort] = useState({key: 'spend', desc: true});
+  const [orderBy, setSort] = useState({key: 'spend', desc: true});
+  const sort = orderBy.key === 'name' || columns.includes(orderBy.key) ? orderBy : {key:'name', desc:false};
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
+  const search = useRef(null);
   const normalized = query.trim().toLocaleLowerCase('pt-BR');
   const found = campaigns.filter(c => (c.name + ' ' + c.initiative + ' ' + c.platform).toLocaleLowerCase('pt-BR').includes(normalized));
   const columnValue = (campaign, key) => campaign.metrics[key] ?? campaign[key] ?? null;
@@ -130,7 +137,7 @@ function CampaignTable({campaigns, columns, open, configure}) {
   const current = Math.min(page, maxPage);
   function sortBy(key) {
     setPage(0);
-    setSort(old => ({key, desc: old.key === key ? !old.desc : typeof campaigns[0]?.metrics[key] === 'number'}));
+    setSort({key, desc: sort.key === key ? !sort.desc : Object.hasOwn(indicators, key)});
   }
   function cell(campaign, key) {
     if (Object.hasOwn(indicators, key)) return formatValue(key, campaign.metrics[key]);
@@ -140,22 +147,24 @@ function CampaignTable({campaigns, columns, open, configure}) {
   }
   return <section className="panel table-panel" aria-labelledby="campaign-table-title">
     <header className="panel-head table-heading">
-      <h2 id="campaign-table-title">Campanhas no recorte</h2>
+      <h2 id="campaign-table-title">Campanhas no recorte <span role="status">{visible.length}</span></h2>
       <div className="flex flex-wrap gap-2">
-        <input className="input search" type="search" placeholder="Buscar campanha" aria-label="Buscar campanha"
-          value={query} onChange={event => {setQuery(event.target.value); setPage(0);}} />
+        <label className="search-label"><Search size={15} aria-hidden="true" />
+          <input ref={search} className="input search" type="search" placeholder="Buscar campanha" aria-label="Buscar campanha"
+          value={query} onChange={event => {setQuery(event.target.value); setPage(0);}} /></label>
         <Button size="sm" variant="outline" onClick={configure}><Columns3 size={15} />Selecionar colunas</Button>
       </div>
     </header>
     <div className="table-scroll" role="region" aria-label="Tabela rolável de campanhas" tabIndex="0">
-      <Table>
+      <Table aria-labelledby="campaign-table-title">
         <TableHeader><TableRow>
           {['name', ...columns].map(key => <TableHead key={key} scope="col"
             aria-sort={sort.key === key ? (sort.desc ? 'descending' : 'ascending') : undefined}
             className={Object.hasOwn(indicators, key) ? 'numeric' : ''}>
             <button type="button" onClick={() => sortBy(key)}>
               {key === 'name' ? 'Campanha' : columnTitles[key]}
-              {sort.key === key && (sort.desc ? <ArrowDown size={12} /> : <ArrowUp size={12} />)}
+              {sort.key === key ? (sort.desc ? <ArrowDown size={13} /> : <ArrowUp size={13} />)
+                : <ArrowUpDown className="sort-hint" size={12} />}
             </button>
           </TableHead>)}
         </TableRow></TableHeader>
@@ -174,11 +183,14 @@ function CampaignTable({campaigns, columns, open, configure}) {
         <span>{current + 1} / {maxPage + 1}</span>
         <Button size="sm" variant="ghost" disabled={current >= maxPage} onClick={() => setPage(current + 1)}>Próxima</Button>
       </div>
-    </div> : <p className="empty">Nenhuma campanha no recorte.</p>}
+    </div> : <NoData title="Nenhuma campanha encontrada" description="Tente outro nome, iniciativa ou plataforma.">
+      <Button size="sm" variant="outline" onClick={() => {setQuery(''); search.current?.focus();}}>Limpar busca</Button>
+    </NoData>}
   </section>;
 }
 
-function ProfileEditor({profile, profiles, save, currentGroup, status}) {
+function ProfileEditor({profile, profiles, save, currentGroup}) {
+  const [message, status] = useState('');
   const [group, setGroup] = useState(currentGroup);
   const [name, setName] = useState('');
   const sets = {columns: columnTitles, metrics: Object.fromEntries(Object.entries(indicators)
@@ -196,11 +208,12 @@ function ProfileEditor({profile, profiles, save, currentGroup, status}) {
     status('Perfil salvo.');
   }
   return <>
-    <div className="profile-tabs" aria-label="Opções de personalização">
+    <div className="profile-tabs" role="group" aria-label="Opções de personalização">
       {Object.entries({modules:'Módulos', metrics:'Indicadores', columns:'Colunas'}).map(([key, label]) =>
         <Button key={key} size="sm" variant={group === key ? 'default' : 'outline'} aria-pressed={group === key}
           onClick={() => setGroup(key)}>{label}</Button>)}
     </div>
+    <p className="profile-count" role="status">{profile[group].length} de {{metrics:6, columns:14, modules:Object.keys(modules).length}[group]} selecionados · Alterações imediatas</p>
     <div className="checklist">{Object.entries(sets[group]).map(([key, label]) => <label key={key}>
       <Checkbox checked={profile[group].includes(key)} disabled={group === 'columns' && profile.columns.length >= 14 &&
         !profile.columns.includes(key) || group === 'metrics' && profile.metrics.length >= 6 && !profile.metrics.includes(key)}
@@ -211,12 +224,13 @@ function ProfileEditor({profile, profiles, save, currentGroup, status}) {
         onChange={event => setName(event.target.value)} placeholder="Ex. Acompanhamento mensal" /></label>
       <Button variant="outline" disabled={!name.trim()} onClick={storeProfile}>Salvar perfil</Button>
     </div>
+    <p className="profile-message" role="status">{message}</p>
     {profiles.length > 0 && <ul className="saved-profiles">{profiles.map(item => <li key={item.name}>
       <Button variant="secondary" size="sm" onClick={() => {save({profile: item.value}); status('Perfil aplicado.');}}>{item.name}</Button>
       <Button variant="ghost" size="icon" aria-label={'Excluir perfil ' + item.name}
         onClick={() => save({profiles: profiles.filter(profile => profile !== item)})}><X size={14} /></Button>
     </li>)}</ul>}
-    <Button variant="ghost" onClick={() => save({profile: defaultProfile})}>Restaurar padrão</Button>
+    <Button variant="ghost" onClick={() => {save({profile: defaultProfile}); status('Padrão restaurado.');}}>Restaurar padrão</Button>
   </>;
 }
 
@@ -242,7 +256,8 @@ function App() {
   const [advanced, setAdvanced] = useState(false);
   const [modal, setModal] = useState(null);
   const [guideStep, setGuideStep] = useState(0);
-  const [announcement, announce] = useState('');
+  const returnFocus = useRef(null);
+  const [storageFailed, setStorageFailed] = useState(false);
   const heading = useRef(null);
   const first = useRef(true);
   const hasPortal = location.protocol !== 'file:' && document.querySelector('meta[name="editions-portal"]') != null;
@@ -254,12 +269,17 @@ function App() {
   const configure = (group = 'modules') => setModal({kind:'profile', group});
   const apply = patch => savePreferences(previous => ({...previous, ...patch}));
   const nav = next => setSection(next);
-  const changeScope = next => {setScope(next); announce('Recorte atualizado.');};
+  const changeScope = next => setScope(next);
   const select = (key, value) => changeScope(setFacet(scope, key, value));
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    try {localStorage.setItem(storageKey, JSON.stringify(preferences));} catch {}
-  }, [preferences, theme]);
+  }, [theme]);
+  useEffect(() => {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(preferences));
+      setStorageFailed(false);
+    } catch {setStorageFailed(true);}
+  }, [preferences]);
   useEffect(() => {
     if (first.current) first.current = false;
     else heading.current?.focus();
@@ -284,10 +304,10 @@ function App() {
     nav(next);
   }
   function breakdown(dimension, title) {
-    return <Breakdown rows={view.breakdown(dimension)} total={view.total} title={title}
+    return <Breakdown rows={view.breakdown(dimension)} total={view.total} title={title} byChannel={dimension === 'platform'}
       onSelect={value => select(dimension, value)} />;
   }
-  const trend = <Trend series={view.series} metric={metric} onMetric={setMetric} onMonth={chooseMonth} />;
+  const trend = <Trend scope={scope} series={view.series} metric={metric} onMetric={setMetric} onMonth={chooseMonth} />;
   const campaign = modal?.kind === 'campaign' ? view.rows.find(row => row.id === modal.id) : null;
   const creative = modal?.kind === 'creative' ? view.ads.find(ad => ad.id === modal.id) : null;
   const table = <CampaignTable campaigns={view.rows} columns={profile.columns} open={openCampaign}
@@ -297,11 +317,15 @@ function App() {
   const sectionTitle = modal?.kind === 'profile' ? 'Minha experiência' : modal?.kind === 'metric'
     ? indicators[modal.name][0] : campaign ? campaign.name : creative ? 'Detalhes do criativo'
     : modal?.kind === 'guide' ? guide[guideStep][0] : 'Metodologia';
-  const visibleModules = profile.modules;
+  const visibleModules = profile.modules.filter(key => key !== 'indicators' || profile.metrics.length);
+  const counts = view.rows.length + (view.rows.length === 1 ? ' campanha' : ' campanhas')
+    + ' · ' + view.ads.length + (view.ads.length === 1 ? ' anúncio' : ' anúncios');
 
   return <>
     <a className="skip-link" href="#workspace">Pular para o painel</a>
-    <div className="app-shell">
+    <div className="app-shell" onClickCapture={event => {
+      if (!modal) returnFocus.current = event.target.closest('button');
+    }}>
       <aside className="rail">
         <Brand />
         <nav className="rail-nav" aria-label="Seções do painel">
@@ -310,6 +334,10 @@ function App() {
             <Icon size={19} aria-hidden="true" /><span>{label}</span>
           </button>)}
         </nav>
+        <svg className="signal" viewBox="0 0 220 160" aria-hidden="true">
+          {Array.from({length: 16}, (_, i) =>
+            <path key={i} d={'M-10 ' + (65 + i * 5) + ' C70 ' + (i * 6 - 60) + ' 120 ' + (220 - i * 7) + ' 230 ' + (48 - i * 3)} />)}
+        </svg>
         <footer className="rail-footer">
           <button type="button" onClick={() => setModal({kind:'methods'})}><BookOpen size={17} /> Metodologia</button>
           {hasPortal && <a href="../"><ArrowLeft size={17} /> Ver edições</a>}
@@ -321,28 +349,30 @@ function App() {
             <span aria-hidden="true" /> Dados sintéticos
           </button>
           <div className="top-actions">
-            <Button variant="ghost" size="sm" onClick={() => {setGuideStep(0); setModal({kind:'guide'});}}>Guia</Button>
+            <Button variant="ghost" size="sm" onClick={() => {setGuideStep(0); setModal({kind:'guide'});}}><CircleHelp />Guia</Button>
             <Button id="preferences" variant="outline" size="sm" aria-label="Personalizar" onClick={() => configure()}>
-              <Columns3 size={15} /> <span>Personalizar</span>
+              <SlidersHorizontal /> <span>Personalizar</span>
             </Button>
             <Button variant="outline" size="icon" aria-label={theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'}
               onClick={() => apply({theme: theme === 'dark' ? 'light' : 'dark'})}>
               {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
             </Button>
-            <Button size="sm" variant="outline" onClick={download} disabled={!view.total.observations}>
+            <Button size="sm" title="Exportar indicadores mensais em CSV" onClick={download} disabled={!view.total.observations}>
               <Download size={15} /> <span>CSV</span>
             </Button>
           </div>
         </header>
-        <main id="workspace" className="workspace">
+        <main id="workspace" className="workspace" tabIndex={-1}>
           <header className="page-heading">
             <div><h1 ref={heading} tabIndex="-1">{activePage[1]}</h1><p>{activePage[3]}</p></div>
-            <span className="edition-label">Developer Edition</span>
+            <span className="edition-label" role="status">{counts}</span>
           </header>
           <Filters scope={scope} update={changeScope} expanded={advanced} toggleExpanded={() => setAdvanced(!advanced)}
             reset={() => changeScope(dateRange)} />
-          <p className="sr-only" role="status">{announcement}</p>
-          <div className="view-content" key={section}>
+          {!view.total.observations ? <NoData title="Sem dados neste recorte"
+            description="O período e os filtros selecionados não têm observações em comum.">
+            <Button onClick={() => changeScope(dateRange)}>Mostrar todos os dados</Button>
+          </NoData> : <div className="view-content" key={section}>
             {section === 'overview' && <>
               {visibleModules.includes('indicators') && profile.metrics.length > 0 &&
                 <MetricBand keys={profile.metrics} total={view.total} onExplain={explain} />}
@@ -352,7 +382,10 @@ function App() {
               </div>
               {visibleModules.includes('results') && <ResultGroups groups={view.breakdown('objective')} onSelect={value => select('objective', value)} />}
               {visibleModules.includes('campaigns') && table}
-              {visibleModules.length === 0 && <p className="panel empty">Ative módulos em Personalizar para preencher esta visão.</p>}
+              {visibleModules.length === 0 && <NoData title="Visão geral sem módulos visíveis"
+                description="Escolha os módulos e indicadores que deseja acompanhar.">
+                <Button onClick={() => configure()}>Escolher módulos</Button>
+              </NoData>}
             </>}
             {['media', 'initiatives'].includes(section) && <>
               <div className="hierarchy"><button type="button" onClick={() => select(hierarchy[0], '')}>{activePage[1]}</button>
@@ -370,7 +403,7 @@ function App() {
                 <CreativeArt ad={ad} /><span className="creative-caption">{ad.campaign.name}<small>{ad.campaign.platform}</small></span>
               </button>) : <p className="panel empty">Nenhum criativo no recorte.</p>}
             </section>}
-          </div>
+          </div>}
           <footer className="workspace-footer">
             <span>Dados de demonstração · Motor analítico determinístico</span>
             {hasPortal && <a href="../databuilder.html" download>HTML offline</a>}
@@ -379,14 +412,18 @@ function App() {
       </div>
     </div>
     <Dialog open={modal != null} onOpenChange={open => {if (!open) setModal(null);}}>
-      {modal && <DialogContent className="app-dialog">
+      {modal && <DialogContent className="app-dialog" onCloseAutoFocus={event => {
+        event.preventDefault();
+        const target = returnFocus.current;
+        (target?.isConnected ? target : heading.current)?.focus();
+      }}>
         <DialogHeader><DialogTitle>{sectionTitle}</DialogTitle>
-          <DialogDescription>{modal.kind === 'profile' ? 'Preferências salvas neste navegador.'
+          <DialogDescription>{modal.kind === 'profile' ? (storageFailed ? 'Armazenamento indisponível. Ajustes válidos apenas nesta sessão.' : 'Preferências salvas neste navegador.')
             : modal.kind === 'guide' ? 'Passo ' + (guideStep + 1) + ' de ' + guide.length
             : 'DataBuilder · recorte sintético'}</DialogDescription>
         </DialogHeader>
         {modal.kind === 'profile' && <ProfileEditor key={modal.group} profile={profile} profiles={profiles}
-          currentGroup={modal.group} save={apply} status={announce} />}
+          currentGroup={modal.group} save={apply} />}
         {modal.kind === 'metric' && <MetricMethod name={modal.name} total={view.total} />}
         {modal.kind === 'methods' && <>
           <p>O painel usa dados integralmente sintéticos e calcula os indicadores no navegador, a partir do mesmo modelo da API local.</p>
@@ -394,11 +431,14 @@ function App() {
           <Metadata entries={Object.entries(indicators).map(([, [label, , description]]) => [label, description])} />
         </>}
         {modal.kind === 'guide' && <>
-          <p>{guide[guideStep][1]}</p>
+          <p aria-live="polite">{guide[guideStep][1]}</p>
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" disabled={guideStep === 0} onClick={() => setGuideStep(guideStep - 1)}>Anterior</Button>
             {guideStep < guide.length - 1 && <Button onClick={() => setGuideStep(guideStep + 1)}>Próximo</Button>}
-            <Button variant="secondary" asChild><a href={guide[guideStep][2]} onClick={() => setModal(null)}>Ir à seção</a></Button>
+            <Button variant="secondary" asChild><a href={guide[guideStep][2]} onClick={() => {
+              returnFocus.current = document.querySelector(guide[guideStep][2]);
+              setModal(null);
+            }}>Ir à seção</a></Button>
           </div>
         </>}
         {campaign && <>

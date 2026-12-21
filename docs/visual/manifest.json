@@ -1,0 +1,154 @@
+{
+  "browser": "159.0.8154.113",
+  "deviceScaleFactor": 1,
+  "mobile": [
+    320,
+    390
+  ],
+  "files": {
+    "cover.pt.png": {
+      "width": 1600,
+      "height": 600,
+      "bytes": 609155,
+      "sha256": "98a2a7fe3b68a0d1c19bf4b0bf045695bc0f9d928e20a61b21123b532229190e"
+    },
+    "cover.en.png": {
+      "width": 1600,
+      "height": 600,
+      "bytes": 609444,
+      "sha256": "e48503a6da8ff102ead6c3768b77f6d4ab7586195df5bab8e6d1091276e4df18"
+    },
+    "editions.pt.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 485975,
+      "sha256": "ab3e2913096b73e4b9b5806f3d074d677f4c3c7ade178307bd35749a8e00d21b"
+    },
+    "editions.en.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 485029,
+      "sha256": "c5b479c6cc15e2e0fb9819a4abf0dcc24a62238f2333ece097fca41a2644c092"
+    },
+    "architecture.pt.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 384551,
+      "sha256": "72e35815b487ebc63174848b130548d54424c243a3b34926113d8d5a8f38a0a2"
+    },
+    "architecture.en.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 373320,
+      "sha256": "4b17d090eca740276ca02d3e5f87271658e2fedc7db276a3d9764c862063a3dd"
+    },
+    "measurement.pt.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 521654,
+      "sha256": "3b225e2be8cf7ab6b69d5247f62e7ce1b6f78410f1cc6646e51da610c98d55eb"
+    },
+    "measurement.en.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 512165,
+      "sha256": "7a22fdf1ac7b08f83478a972039e3a7a3ffb8af7e817204016a2ac32c80ecbd4"
+    },
+    "medallion.pt.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 514410,
+      "sha256": "52dea4c91a83abdebc1cb5536293679f7cf744285edee9df0b751f05d1fa19f7"
+    },
+    "medallion.en.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 507696,
+      "sha256": "2281b11f5296dde672fad4c7789e19cadc48cf8ec544af942995fe68de15e761"
+    },
+    "engineering.pt.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 510177,
+      "sha256": "96f0a16a96f4e21a20d0ec1499eb1df1424dbaa7b9c9261b41f7a2c2b650d901"
+    },
+    "engineering.en.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 508805,
+      "sha256": "de4d31176e20565828920480bee1a0bb3b462d0e887ff8d66ccd4841de220cb4"
+    },
+    "stack.pt.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 527791,
+      "sha256": "cf11741f373c8f20d06207dc4a45e8c4a274aae74f504c23736bc389be3bcb1c"
+    },
+    "stack.en.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 527041,
+      "sha256": "cdf5943fd10fcb56c172aa3085312ae9574e800eda6ea048d0b632dff4abc1a3"
+    },
+    "agents.pt.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 374670,
+      "sha256": "807253a918a3c4e2e0ea226187bdcf215f42ff481af89ada04c737f2455394d3"
+    },
+    "agents.en.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 376417,
+      "sha256": "6a6e0db8c25b7c2378eba25caa0eb9ca98295c18676ae635b450e4b3668b1bd7"
+    },
+    "git.pt.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 419722,
+      "sha256": "e47b1af8919d42a951d14ca9d4796eb3e18a11328537e9dca881211eb3c5c31b"
+    },
+    "git.en.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 418263,
+      "sha256": "7c8f949004287b4e0b763ee9e90e625b0b8f00412b87ddee9f58fbab7f46b830"
+    },
+    "context.pt.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 519475,
+      "sha256": "7ee7e603100ce140e50c98d18dc9e6d2dd3b38d1979772f029dde77be6a28313"
+    },
+    "context.en.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 513507,
+      "sha256": "0435497776bc3bdcbf5c0a7a3dff2f862c7366f907d3ef6b4f55398bd520a77c"
+    },
+    "roadmap.pt.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 504194,
+      "sha256": "27bb99af3f2e61411fcda1901d32a4d08f0b590346013a2baf87ede23e8a5412"
+    },
+    "roadmap.en.png": {
+      "width": 1600,
+      "height": 900,
+      "bytes": 491428,
+      "sha256": "68b40fd7340a305b052662331d668d06fe08da556a5177ebed1229c2b6f4d450"
+    },
+    "social.pt.png": {
+      "width": 1280,
+      "height": 640,
+      "bytes": 474950,
+      "sha256": "870a7f2d43bd66617c6dc75a6207dd59060bf609cf3949f1833ff7c24870cb29"
+    },
+    "social.en.png": {
+      "width": 1280,
+      "height": 640,
+      "bytes": 474584,
+      "sha256": "58c07ea6b9ba36f9c7ec7fdcedef30b366c4f589e65fbdc753d1f52912d32bad"
+    }
+  }
+}

@@ -37,7 +37,8 @@ O painel abre após uma ação de entrada sem credenciais. As etapas de consulta
 - `/developer/` serve a DataBuilder. Seu adaptador organiza grupos, séries de mês, filtros dependentes e criativos em torno de `makeModel` e do mesmo catálogo. O modelo, o gerador, os schemas SQL e os endpoints de leitura permanecem compartilhados.
 - `/agentic-marketing-data-hub.html` e `/databuilder.html` abrem em `file://` com seus dados, código e fontes incluídos. Ambos bloqueiam conexões externas por CSP.
 - O snapshot da seed 814713 conserva o SHA-256 histórico `76c1a60a4bdea865ad523e33163d6e738d25d30fa3e3900bc691427e4b7e83a9`. A auditoria compara os quatro HTMLs servidos e offline. Testes de navegador comparam valores brutos de ambas as edições com o contrato HTTP.
-- O layout DataBuilder parte da hierarquia de `dashboard-01`. O MCP oficial confirmou o block e os componentes. Button, Card, Table, Dialog e Checkbox provêm de `new-york-v4`, com imports locais e aviso MIT. O gráfico e a navegação são próprios da DataBuilder.
+- A DataBuilder partiu da hierarquia de `dashboard-01`. O G4 adiciona comparação visual dos canais, inspeção de meses por teclado e recuperação de estados vazios. Button, Card, Table, Dialog, Checkbox e Empty usam fontes ou adaptações de `new-york-v4`, com imports locais e aviso MIT. Os gráficos SVG e a navegação são próprios da DataBuilder.
+- O portal pré-calcula no build os sete subconjuntos não vazios dos três canais com `makeModel`. Para cada seleção, a soma dos grupos e a união recalculada vêm dos fatos do ano. A escolha de nenhum canal solicita uma seleção. O portal inclui capturas reais de revisão. Elas não entram no ZIP.
 
 ## Grão e regras
 

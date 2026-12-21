@@ -6,7 +6,9 @@ COPY --chown=node:node frontend ./frontend
 COPY --chown=node:node developer ./developer
 COPY --chown=node:node connectors ./connectors
 COPY --chown=node:node infra ./infra
-COPY --chown=node:node docs ./docs
+COPY --chown=node:node docs/API.md ./docs/
+COPY --chown=node:node docs/visual/hub.svg ./docs/visual/
+COPY --chown=node:node review/screenshots/executive.png review/screenshots/databuilder-light.png ./review/screenshots/
 COPY --chown=node:node tests/model.test.mjs ./tests/model.test.mjs
 COPY --chown=node:node scripts ./scripts
 RUN chown node:node /app
