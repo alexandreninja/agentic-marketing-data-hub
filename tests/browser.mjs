@@ -149,7 +149,7 @@ try {
   const hosted = await browser.newPage({acceptDownloads: true, reducedMotion: 'reduce'});
   observe(hosted);
   await check('build servido no subcaminho do Pages, download offline e API HTTP', async () => {
-    await hosted.goto(origin + '/agentic-marketing-data-hub/');
+    await hosted.goto(origin + '/agentic-marketing-data-hub/portfolio/');
     await hosted.locator('#enter').click();
     await ready(hosted);
     const downloadEvent = hosted.waitForEvent('download');

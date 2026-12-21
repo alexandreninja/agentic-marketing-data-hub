@@ -95,6 +95,13 @@ export function queryApi(url) {
 const staticFiles = new Map([
   ['', ['index.html', 'text/html; charset=utf-8']],
   ['index.html', ['index.html', 'text/html; charset=utf-8']],
+  ['portfolio/', ['portfolio/index.html', 'text/html; charset=utf-8']],
+  ['portfolio/index.html', ['portfolio/index.html', 'text/html; charset=utf-8']],
+  ['developer/', ['developer/index.html', 'text/html; charset=utf-8']],
+  ['developer/index.html', ['developer/index.html', 'text/html; charset=utf-8']],
+  ['databuilder.html', ['databuilder.html', 'text/html; charset=utf-8']],
+  ['databuilder-source.zip', ['databuilder-source.zip', 'application/zip']],
+  ['DEVELOPER-NOTICES.txt', ['DEVELOPER-NOTICES.txt', 'text/plain; charset=utf-8']],
   ['agentic-marketing-data-hub.html', ['agentic-marketing-data-hub.html', 'text/html; charset=utf-8']],
   ['manifest.json', ['manifest.json', 'application/json']],
   ['synthetic.json', ['synthetic.json', 'application/json']],
@@ -114,8 +121,12 @@ export function makeServer() {
         .end(req.method === 'HEAD' ? undefined : JSON.stringify(body));
       return;
     }
-    const entry = staticFiles.get(url.pathname.startsWith(prefix) ? url.pathname.slice(prefix.length)
-      : url.pathname.slice(1));
+    const pathname = url.pathname.startsWith(prefix) ? url.pathname.slice(prefix.length) : url.pathname.slice(1);
+    if (pathname === 'developer' || pathname === 'portfolio') {
+      res.writeHead(308, {Location: url.pathname + '/' + url.search}).end();
+      return;
+    }
+    const entry = staticFiles.get(pathname);
     if (!entry) {
       res.writeHead(404).end();
       return;

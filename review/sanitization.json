@@ -1,16 +1,36 @@
 {
-  "stagedPaths": 58,
-  "historyCommits": 3,
+  "stagedPaths": 84,
+  "historyCommits": 4,
   "generatedArtifacts": {
     "seed": 814713,
     "artifacts": {
       "index.html": {
-        "bytes": 1853220,
-        "sha256": "e00ec4ec7b35492d31ee81ed88c6800d9589b1c1e6381d55477ca5c9041a6007"
+        "bytes": 70608,
+        "sha256": "ff31d99fd469a714f69d39cadec254a5335b9428fa56660d0cf72172cf3356bb"
+      },
+      "portfolio/index.html": {
+        "bytes": 1853691,
+        "sha256": "d4ded113871095ad83be86edbc9d60bdc76e5c98700fdf5268ba66ee8d34f252"
       },
       "agentic-marketing-data-hub.html": {
-        "bytes": 1853141,
-        "sha256": "84d197ab411960d258e9238d4e399ef5133e6268f69c5f9415176c3426e1d8d1"
+        "bytes": 1853580,
+        "sha256": "379572cb656492f2ec1dd189dd195bcd874047a90c1e28c7aad38f338d545ff4"
+      },
+      "developer/index.html": {
+        "bytes": 1659502,
+        "sha256": "f8115090a8f4f19fa2ff19345f95c21b4c864287ab42c6fb2082b7193314f3e4"
+      },
+      "databuilder.html": {
+        "bytes": 1659453,
+        "sha256": "587f5934af0e78e328f92880a2c22ddb41cbe4f28e38a62fda52e2a00fb0b857"
+      },
+      "databuilder-source.zip": {
+        "bytes": 69894,
+        "sha256": "d244bc72c49a720e7c2e849086052f4ba869875d2a7793ee2a2fc95f5820cf36"
+      },
+      "DEVELOPER-NOTICES.txt": {
+        "bytes": 102367,
+        "sha256": "572c788a7d61200ecc379947787e8c8507251a9781332962e9b7b4a7d3ed3f6e"
       },
       "synthetic.json": {
         "bytes": 1110898,

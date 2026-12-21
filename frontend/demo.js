@@ -44,7 +44,8 @@ async function fetchView(scope, progress, signal, first) {
   progress('Painel pronto', 3, 3);
   return {
     pieces, exportable: list.length > 0 && facts.length > 0,
-    sources: ['Dados integralmente sintéticos. Os números não representam resultados institucionais.',
+    sources: ['Demonstração pessoal, não oficial e não comercial. Dados integralmente sintéticos. Os números não representam resultados institucionais.',
+      'Os ativos da edição de portfólio não são licenciados para reutilização.',
       'As etapas de consulta simulam a comunicação com o backend. O cálculo acontece neste navegador.'],
   };
 }

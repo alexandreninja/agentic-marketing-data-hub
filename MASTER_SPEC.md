@@ -22,12 +22,22 @@ A entrega institucional usa SQL e Python determinísticos e mantém os detalhes 
 | --- | --- |
 | Gerador e motor analítico | Node.js. Motor em comum entre navegador e servidor |
 | Executive, Movimento e Atlântico | HTML, CSS, Web Animations API, SVG e preferências no armazenamento local |
-| GitHub Pages e HTML único | Build estático com fontes e marca autorizadas embutidas. Caminho relativo para download |
+| Developer Edition | React, componentes shadcn/ui, Tailwind CSS, Inter, gráficos acessíveis e preferências locais |
+| GitHub Pages e HTML offline | Entrada com duas rotas estáticas e um arquivo HTML autocontido para cada edição |
+| Artefato reutilizável | ZIP DataBuilder com a interface genérica, fonte compartilhada, lockfile, testes, exemplos e licenças |
 | API e exportação | API HTTP local somente leitura. CSV sintético de investimento por mês no painel |
 | SQL | Replay independente em SQLite a partir do mesmo snapshot |
 | BigQuery, Cloud Run, Firestore, Cloud Storage e MCP | Templates de referência e fixture local do conector. Implantação depende de configuração própria |
 
 O painel abre após uma ação de entrada sem credenciais. As etapas de consulta local simulam progresso do backend. `?scenario=slow` permite testar cancelamento e retomada offline. O selo de demonstração abre a metodologia em todos os layouts.
+
+## Continuidade · duas edições
+
+- `/portfolio/` serve o frontend do checkpoint `eeba511`. As alterações visíveis acrescentam o aviso de finalidade, a explicação de direitos e os caminhos de navegação e download.
+- `/developer/` serve a DataBuilder. Seu adaptador organiza grupos, séries de mês, filtros dependentes e criativos em torno de `makeModel` e do mesmo catálogo. O modelo, o gerador, os schemas SQL e os endpoints de leitura permanecem compartilhados.
+- `/agentic-marketing-data-hub.html` e `/databuilder.html` abrem em `file://` com seus dados, código e fontes incluídos. Ambos bloqueiam conexões externas por CSP.
+- O snapshot da seed 814713 conserva o SHA-256 histórico `76c1a60a4bdea865ad523e33163d6e738d25d30fa3e3900bc691427e4b7e83a9`. A auditoria compara os quatro HTMLs servidos e offline. Testes de navegador comparam valores brutos de ambas as edições com o contrato HTTP.
+- O layout DataBuilder parte da hierarquia de `dashboard-01`. O MCP oficial confirmou o block e os componentes. Button, Card, Table, Dialog e Checkbox provêm de `new-york-v4`, com imports locais e aviso MIT. O gráfico e a navegação são próprios da DataBuilder.
 
 ## Grão e regras
 

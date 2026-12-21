@@ -1,10 +1,14 @@
 """Audit the staged public candidate and generated distribution without logging matches."""
 from hashlib import sha256
+from html.parser import HTMLParser
+from io import BytesIO
 import json
 from pathlib import Path
 import re
 import subprocess
 import sys
+from urllib.parse import urlsplit
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
@@ -17,6 +21,7 @@ ALLOWED_BINARY = {
 ALLOWED_HOST = {
     "127.0.0.1", "localhost", "www.w3.org", "openfontlicense.org", "scripts.sil.org",
     "www.sil.org", "github.com", "docs.github.com", "alexandreninja.github.io",
+    "ui.shadcn.com", "registry.npmjs.org", "tailwindcss.com",
 }
 SIGNALS = {
     "private_key": r"-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----",
@@ -28,12 +33,31 @@ SIGNALS = {
 FIND_URL = re.compile(r"https?://([A-Za-z0-9.-]+)")
 
 
-def scan(name, content):
+def scan(name, content, hosts=True):
     text = content.decode("utf-8", errors="strict")
     results = [label for label, expression in SIGNALS.items() if re.search(expression, text, re.I)]
-    if any(m.group(1) not in ALLOWED_HOST for m in FIND_URL.finditer(text)):
+    if name.endswith("/package-lock.json") or name == "package-lock.json":
+        # Funding and homepage links are metadata. Installable tarballs must use the npm registry.
+        for package in json.loads(text)["packages"].values():
+            if "resolved" in package:
+                url = urlsplit(package["resolved"])
+                if url.scheme != "https" or url.netloc != "registry.npmjs.org":
+                    results.append("unexpected_package_origin")
+    elif hosts and any(m.group(1) not in ALLOWED_HOST for m in FIND_URL.finditer(text)):
         results.append("undeclared_url_host")
     return [f"{name}: {label}" for label in results]
+
+
+class Assets(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.remote = []
+
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            if value and (key in {"src","srcset","poster"} or tag == "link" and key == "href"):
+                if not value.startswith("data:"):
+                    self.remote.append(tag + ":" + key)
 
 
 def git(*args):
@@ -56,7 +80,7 @@ for file in paths:
     elif re.fullmatch(r"review/screenshots/[a-z-]+\.png", file):
         if b"eXIf" in path.read_bytes() or b"iTXt" in path.read_bytes():
             failures.append(file + ": unexpected_metadata")
-    elif path.suffix in {".md", ".js", ".mjs", ".css", ".html", ".sql", ".py", ".json", ".yaml", ".yml", ".txt", ".svg"} or path.name in {
+    elif path.suffix in {".md", ".js", ".mjs", ".jsx", ".ts", ".tsx", ".css", ".html", ".sql", ".py", ".json", ".yaml", ".yml", ".txt", ".svg"} or path.name in {
         ".gitignore", ".dockerignore", ".gitattributes", "Dockerfile",
     }:
         failures.extend(scan(file, path.read_bytes()))
@@ -64,21 +88,44 @@ for file in paths:
         failures.append(file + ": unexpected_file_type")
 
 manifest = json.loads((DIST / "manifest.json").read_text(encoding="utf-8"))
+dataset = json.loads((DIST / "synthetic.json").read_text(encoding="utf-8"))
+institutional = re.compile(r"sebrae|campuni|figtree|alegreyasans|cloudpages", re.I)
+forbidden_files = re.compile(r"^(frontend|review)/|portfolio\.html|\.(otf|ttf|woff2|jpeg|png|zip)$", re.I)
 for name, entry in manifest["artifacts"].items():
     data = (DIST / name).read_bytes()
     if len(data) != entry["bytes"] or sha256(data).hexdigest() != entry["sha256"]:
         failures.append(name + ": digest_mismatch")
-    failures.extend(scan("dist/" + name, data))
+    if name.endswith(".zip"):
+        with ZipFile(BytesIO(data)) as archive:
+            for path in archive.namelist():
+                if forbidden_files.search(path) or ".." in path.split("/") or path.startswith("/"):
+                    failures.append(path + ": unexpected_archive_path")
+                    continue
+                content = archive.read(path)
+                failures.extend(scan("zip/" + path, content, hosts=path != "THIRD-PARTY.txt"))
+                if institutional.search(content.decode("utf-8")):
+                    failures.append(path + ": institutional_marker_in_source_zip")
+        continue
+    runtime = name in {"developer/index.html", "databuilder.html", "DEVELOPER-NOTICES.txt"}
+    failures.extend(scan("dist/" + name, data, hosts=not runtime))
+    if runtime and institutional.search(data.decode("utf-8")):
+        failures.append(name + ": institutional_marker_in_developer_artifact")
     if name.endswith(".html"):
         html = data.decode()
-        if re.search(r'(?:src|href)=["\']https?://', html, re.I) or "connect-src 'none'" not in html:
+        assets = Assets()
+        assets.feed(html)
+        if assets.remote or "connect-src 'none'" not in html:
             failures.append(name + ": external_resource")
-        embedded = re.search(r'<script id="synthetic-data" type="application/json">(.*?)</script>', html)
-        dataset = json.loads((DIST / "synthetic.json").read_text(encoding="utf-8"))
-        if not embedded or json.loads(embedded.group(1)) != dataset:
-            failures.append(name + ": snapshot_mismatch")
-        if "Demonstração de portfólio · Dados fictícios*" not in html or 'type="password"' in html:
-            failures.append(name + ": demo_notice_or_access")
+        if name != "index.html":
+            embedded = re.search(r'<script id="synthetic-data" type="application/json">(.*?)</script>', html)
+            if not embedded or json.loads(embedded.group(1)) != dataset:
+                failures.append(name + ": snapshot_mismatch")
+        if not runtime and name != "index.html":
+            if "Não oficial e não comercial" not in html or "Demonstração de portfólio · Dados fictícios*" not in html or 'type="password"' in html:
+                failures.append(name + ": demo_notice_or_access")
+
+if sha256((DIST / "synthetic.json").read_bytes()).hexdigest() != "76c1a60a4bdea865ad523e33163d6e738d25d30fa3e3900bc691427e4b7e83a9":
+    failures.append("synthetic.json: approved_snapshot_changed")
 
 # Check every text version in the release lineage, including versions removed later.
 history = subprocess.run(["git", "rev-list", "HEAD"], cwd=ROOT, capture_output=True)

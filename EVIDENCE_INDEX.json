@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "visibility": "portfolio",
   "historicalBasis": {
     "delivery": "2026-12-19",
@@ -7,17 +7,32 @@
     "evidencePolicy": "Institutional operational evidence remains in private custody"
   },
   "candidate": {
+    "preservedCheckpoint": "eeba5110287e2455a37a7cd0fd7c2753e11ebd96",
+    "integrationBranch": "codex/developer-edition",
     "dataSeed": 814713,
     "buildManifest": "dist/manifest.json",
     "sanitizationManifest": "review/sanitization.json",
     "review": "review/REVIEW.md",
     "browserResults": "review/browser-results.json",
+    "integratedBrowserResults": "review/browser-editions.json",
+    "distribution": {
+      "entry": "dist/index.html",
+      "portfolio": "dist/portfolio/index.html",
+      "developer": "dist/developer/index.html",
+      "portfolioOffline": "dist/agentic-marketing-data-hub.html",
+      "developerOffline": "dist/databuilder.html",
+      "developerSource": "dist/databuilder-source.zip"
+    },
     "screenshots": {
       "Executive": "review/screenshots/executive.png",
       "Movimento": "review/screenshots/movimento.png",
       "Atlântico": "review/screenshots/atlantico.png",
-      "Atlântico mobile": "review/screenshots/atlantico-mobile.png"
+      "Atlântico mobile": "review/screenshots/atlantico-mobile.png",
+      "Entrada": "review/screenshots/editions-portal.png",
+      "DataBuilder claro": "review/screenshots/databuilder-light.png",
+      "DataBuilder escuro": "review/screenshots/databuilder-dark.png",
+      "DataBuilder mobile": "review/screenshots/databuilder-mobile.png"
     },
-    "tests": ["tests/model.test.mjs", "tests/browser.mjs", "scripts/audit.py"]
+    "tests": ["tests/model.test.mjs", "tests/editions.test.mjs", "tests/browser.mjs", "tests/browser-editions.mjs", "scripts/audit.py"]
   }
 }

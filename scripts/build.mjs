@@ -1,6 +1,9 @@
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {build} from 'vite';
 import {generate} from '../data/generate.mjs';
+import {packageDeveloper, thirdPartyNotices} from './package-developer.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = async file => (await readFile(new URL(file, root), 'utf8')).replace(/\r\n/g, '\n');
@@ -42,6 +45,7 @@ const policy = '<meta http-equiv="Content-Security-Policy" content="' +
   "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; " +
   "img-src data:; font-src data:; media-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'" +
   '">';
+const injectPolicy = markup => markup.replace(/<meta charset="utf-8"\s*\/?>/i, meta => meta + policy);
 html = html
   .replace('/*ASSETS*/', () => fonts.join('\n'))
   .replaceAll('/*SEBRAE_MARK*/', () => asset)
@@ -55,9 +59,26 @@ if (!html.includes(policy)) throw new Error('Required content security policy mi
 new Function(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
 
 const offlineName = 'agentic-marketing-data-hub.html';
-const online = html.replace('</footer>', '<a href="./' + offlineName +
+const online = html.replace('</footer>', '<a href="../">Ver edições</a><a href="../' + offlineName +
   '" download>Baixar versão offline</a></footer>');
-const artifacts = {'index.html': online, [offlineName]: html, 'synthetic.json': snapshotJson + '\n'};
+const configFile = new URL('developer/vite.config.mjs', root);
+await build({configFile: fileURLToPath(configFile)});
+const notices = await thirdPartyNotices();
+const developer = injectPolicy(await read('dist/developer/index.html')).replace('</head>', () =>
+  '<!--\n' + notices.replaceAll('--', '—') + '\n--></head>');
+const developerHosted = developer.replace('</head>', '<meta name="editions-portal" content="available"></head>');
+const inter = await readFile(new URL('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', root));
+const portal = injectPolicy(await read('developer/portal.html')).replace('/* PORTAL_FONT */', () =>
+  '@font-face{font-family:Inter;src:url(data:font/woff2;base64,' + inter.toString('base64') +
+  ') format("woff2");font-weight:100 900;font-display:swap}');
+await mkdir(new URL('portfolio/', out), {recursive: true});
+const artifacts = {
+  'index.html': portal, 'portfolio/index.html': online, [offlineName]: html,
+  'developer/index.html': developerHosted, 'databuilder.html': developer,
+  'databuilder-source.zip': await packageDeveloper(notices),
+  'DEVELOPER-NOTICES.txt': notices,
+  'synthetic.json': snapshotJson + '\n',
+};
 const manifest = {};
 for (const [name, content] of Object.entries(artifacts)) {
   await writeFile(new URL(name, out), content);
@@ -67,5 +88,6 @@ await writeFile(new URL('.nojekyll', out), '');
 await writeFile(new URL('manifest.json', out), JSON.stringify({seed: snapshot.seed, artifacts: manifest}, null, 2) + '\n');
 console.log(manifest);
 function digest(content) {
-  return {bytes: Buffer.byteLength(content), sha256: createHash('sha256').update(content).digest('hex')};
+  return {bytes: typeof content === 'string' ? Buffer.byteLength(content) : content.byteLength,
+    sha256: createHash('sha256').update(content).digest('hex')};
 }
