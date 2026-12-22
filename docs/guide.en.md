@@ -16,7 +16,7 @@ Three management decisions shaped the dashboard delivered on **December 19, 2026
 | Keep the unit of measurement for each objective | Compare costs across campaigns pursuing the same kind of result. |
 | Reconcile conversion records using source evidence | Check how many person–initiative pairs have a direct link and how many qualify through paid traffic tags. |
 
-The deliverable was a management dashboard covering metrics, campaigns, creatives and methodology. The [three-screen guide](tour.en.md) shows how to compare the results. [Agentic Marketing Data Hub](#reproduction) lets developers explore and adapt the generic solution. The [case brief](../CASE_BRIEF.en.md) defines the scope. All examples below use simulated 2026 data. Choose English in the candidate. The published site may show the original Portuguese labels.
+The deliverable was a management dashboard covering metrics, campaigns, creatives and methodology. The [three-screen guide](tour.en.md) shows how to compare the results. [Agentic Marketing Data Hub](#reproduction) lets developers explore and adapt the generic solution. The [case brief](../CASE_BRIEF.en.md) defines the scope. All examples below use simulated 2026 data. [Open the English portal](https://alexandreninja.github.io/agentic-marketing-data-hub/index.en.html).
 
 ## Metrics
 
@@ -111,7 +111,7 @@ The 2027 direction is a proposal. A first test of an AI-assisted integration cou
 
 ## Reproduction
 
-To review this branch, open the [candidate workflow](https://github.com/alexandreninja/agentic-marketing-data-hub/actions/workflows/verify.yml?query=branch%3Acodex%2Fportfolio-experience), select a successful run for the exact commit and download **portfolio-and-developer-candidate** under **Artifacts**. Sign in to GitHub if prompted. Extract the download, keeping its directory structure. The artifact contains the contents of `dist/`. If the artifact has expired or your revision is newer than the run, build the candidate locally using the commands below.
+Explore the [published portfolio](https://alexandreninja.github.io/agentic-marketing-data-hub/index.en.html) or download the [standalone Hub source ZIP](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder-source.zip). To reproduce all the routes below, build the repository locally and use the generated `dist/` directory.
 
 | Experience | Português (default) | English |
 | --- | --- | --- |
@@ -121,7 +121,7 @@ To review this branch, open the [candidate workflow](https://github.com/alexandr
 | Served Hub | `developer/` | `developer/?lang=en` |
 | Self-contained Hub | `databuilder.html` | `hub.en.html` |
 
-Open a self-contained file directly for offline use. To navigate all static routes, run `python -m http.server 8080 --bind 127.0.0.1` from the extracted folder and visit the [local portal](http://127.0.0.1:8080/). This static server does not implement the analytics API. The source build below includes the API. The reusable source archive inside the candidate is `databuilder-source.zip`.
+Open a self-contained file directly for offline use. To navigate all static routes, run `python -m http.server 8080 --bind 127.0.0.1` from `dist/` and visit the [local portal](http://127.0.0.1:8080/). This static server does not implement the analytics API. The source build below includes the API. The reusable source archive in `dist/` is `databuilder-source.zip`.
 
 **To verify the repository**, use Node.js 22.12 or later, npm, Git and Python 3 with SQLite. Run these commands at the root of a clone with your chosen revision checked out.
 
@@ -158,7 +158,7 @@ These tests write screenshots and results to `review/`. Set `BROWSER_PATH` to us
 
 ### Adapt Hub on its own
 
-Extract `databuilder-source.zip` from the downloaded candidate, then open its README. In the extracted folder, run `npm ci`, `npm run build`, `npm test` and `npm start`. Open [Hub locally](http://127.0.0.1:8787/developer/?lang=en). The package has its own README, commands and [license scope](../LICENSE-DEVELOPER.txt). [Institutional assets](../ASSET_NOTICE.en.md) remain separate.
+Extract [`databuilder-source.zip`](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder-source.zip) into an empty folder, then open its README. In the extracted folder, run `npm ci`, `npm run build`, `npm test` and `npm start`. Open [Hub locally](http://127.0.0.1:8787/developer/?lang=en). The package has its own README, commands and [license scope](../LICENSE-DEVELOPER.txt). [Institutional assets](../ASSET_NOTICE.en.md) remain separate.
 
 ## Glossary
 

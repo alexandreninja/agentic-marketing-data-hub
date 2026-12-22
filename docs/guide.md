@@ -111,7 +111,7 @@ A evolução para 2027 é uma proposta. Para avaliar uma integração assistida 
 
 ## Reprodução
 
-Para avaliar esta branch, abra o [workflow do candidato](https://github.com/alexandreninja/agentic-marketing-data-hub/actions/workflows/verify.yml?query=branch%3Acodex%2Fportfolio-experience), escolha uma execução concluída com sucesso para o commit exato e baixe **portfolio-and-developer-candidate** em **Artifacts**. Entre no GitHub se solicitado. Extraia o download preservando as pastas. O artefato contém o conteúdo de `dist/`. Se ele expirou ou a revisão é posterior à execução, faça o build local pelos comandos abaixo.
+Explore o [portfólio publicado](https://alexandreninja.github.io/agentic-marketing-data-hub/) ou baixe o [ZIP do Hub](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder-source.zip). Para reproduzir todas as rotas abaixo, compile o repositório localmente e use a pasta `dist/` gerada.
 
 | Experiência | Português (padrão) | English |
 | --- | --- | --- |
@@ -121,7 +121,7 @@ Para avaliar esta branch, abra o [workflow do candidato](https://github.com/alex
 | Hub servido | `developer/` | `developer/?lang=en` |
 | Hub autocontido | `databuilder.html` | `hub.en.html` |
 
-Abra o HTML autocontido diretamente para uso offline. Para navegar por todas as rotas estáticas, rode `python -m http.server 8080 --bind 127.0.0.1` na pasta extraída e visite o [portal local](http://127.0.0.1:8080/). O servidor estático atende os arquivos. Para consultar também a API analítica, use o build de código abaixo. O arquivo `databuilder-source.zip` dentro do candidato contém o código reutilizável.
+Abra o HTML autocontido diretamente para uso offline. Para navegar por todas as rotas estáticas, rode `python -m http.server 8080 --bind 127.0.0.1` na pasta `dist/` e visite o [portal local](http://127.0.0.1:8080/). O servidor estático atende os arquivos. Para consultar também a API analítica, use o build de código abaixo. O arquivo `databuilder-source.zip` em `dist/` contém o código reutilizável.
 
 **Para verificar o repositório**, use Node.js 22.12 ou superior, npm, Git e Python 3 com SQLite. Execute na raiz do clone, na revisão que pretende avaliar.
 
@@ -158,7 +158,7 @@ Esses testes geram capturas e resultados em `review/`. É possível apontar `BRO
 
 ### Adaptar somente o Hub
 
-Extraia o arquivo `databuilder-source.zip` do candidato baixado e abra seu README. Na pasta extraída, rode `npm ci`, `npm run build`, `npm test` e `npm start`. Abra o [Hub local](http://127.0.0.1:8787/developer/). O pacote tem seu próprio README, comandos e [escopo de licença](../LICENSE-DEVELOPER.txt). Os [ativos institucionais](../ASSET_NOTICE.md) permanecem separados.
+Extraia [`databuilder-source.zip`](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder-source.zip) em uma pasta vazia e abra seu README. Na pasta extraída, rode `npm ci`, `npm run build`, `npm test` e `npm start`. Abra o [Hub local](http://127.0.0.1:8787/developer/). O pacote tem seu próprio README, comandos e [escopo de licença](../LICENSE-DEVELOPER.txt). Os [ativos institucionais](../ASSET_NOTICE.md) permanecem separados.
 
 ## Glossário
 

@@ -21,7 +21,6 @@ function render(lang) {
   const suffix = t('.md', '.en.md');
   const tour = 'docs/tour' + suffix;
   const guide = 'docs/guide' + suffix;
-  const reproduction = guide + t('#reprodução', '#reproduction');
   const reuse = 'developer/REUSE' + suffix;
   const image = (name, alt) => '!' + link(alt, 'docs/visual/' + name + '.' + lang + (name === 'tour' ? '.gif' : '.png'));
   const hero = t('Da planilha à plataforma', 'From spreadsheet to platform');
@@ -61,7 +60,7 @@ ${tagline}
 
 ${t('Se uma pessoa chega por dois anúncios e preenche uma ficha, quantas inscrições entram na conta? Ao desenvolver a **Plataforma de Gestão de Tráfego do Sebrae Rio · Dashboard Gerencial 2026**, precisei conciliar o que os canais de mídia informavam com o que o Sebrae Rio registrava.', 'If someone follows two ads and fills out one form, how many registrations count? To build the **Sebrae Rio Paid Media Management Platform · 2026 Management Dashboard**, I had to reconcile what the ad platforms reported with what Sebrae Rio recorded.')}
 
-**[${t('Abrir demonstração publicada', 'Open the published demo in Portuguese')}](${live})** · [${t('Ver a candidata local em português', 'Try the English candidate locally')}](${reproduction}) · [${t('Percorrer três telas', 'Walk through three screens')}](${tour})
+**[${t('Abrir demonstração publicada', 'Open the published demo')}](${t(live, portal + 'case.en.html')})** · [${t('Explorar o portfólio', 'Explore the portfolio')}](${portal}${t('', 'index.en.html')}) · [${t('Percorrer três telas', 'Walk through three screens')}](${tour})
 
 ${link(image('cover', t('Dashboard Gerencial 2026 do Sebrae Rio com a visão de investimento em mídia e conversões simuladas.', 'Sebrae Rio’s 2026 Management Dashboard with simulated media spend and conversions.')), tour)}
 
@@ -185,7 +184,7 @@ ${details(discovery.label, discovery.paragraphs.map(p => '> ' + p).join('\n>\n')
 
 ${link(image('editions', t('Painel independente do Agentic Marketing Data Hub com indicadores sintéticos.', 'The standalone Agentic Marketing Data Hub with synthetic metrics.')),reuse)}
 
-${t('Para testar a implementação, extraia **apenas** `databuilder-source.zip` do [artefato da candidata]', 'To test the implementation, extract **only** `databuilder-source.zip` from the [candidate artifact]')}(${reproduction})${t(' em uma pasta vazia. Comece pelo README do pacote e pelo [pedido para o agente]', ' into an empty folder. Start with the package README and its [prompt for your agent]')}(${reuse}${t('#pedido-para-o-seu-agente', '#prompt-for-your-agent')}).
+${t('Para testar a implementação, baixe e extraia [`databuilder-source.zip`]', 'To test the implementation, download and extract [`databuilder-source.zip`]')}(${portal}databuilder-source.zip)${t(' em uma pasta vazia. Comece pelo README do pacote e pelo [pedido para o agente]', ' into an empty folder. Start with the package README and its [prompt for your agent]')}(${reuse}${t('#pedido-para-o-seu-agente', '#prompt-for-your-agent')}).
 
 ${t(`1. [Estudar](${reuse}#estudar) — confira o mesmo indicador no navegador, na API e no replay SQL.
 2. [Adaptar](${reuse}#adaptar) — acrescente o formulário fictício e teste uma inscrição repetida.

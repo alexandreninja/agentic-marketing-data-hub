@@ -2,6 +2,10 @@
 
 [Português](PROJECT_STATE.md) · [English](PROJECT_STATE.en.md)
 
+Alexandre homologou o [refinamento editorial](https://github.com/alexandreninja/agentic-marketing-data-hub/commit/d7005a2a1933e5e32f49d03a70cad61ed81d1e0b) para publicação. [Portfólio público](https://alexandreninja.github.io/agentic-marketing-data-hub/) · [Manifesto da distribuição](https://alexandreninja.github.io/agentic-marketing-data-hub/manifest.json)
+
+## Histórico das avaliações anteriores ao aceite
+
 | Gate | Estado |
 | --- | --- |
 | G0 · Recuperação | Sessões 25, 25.1, 26, 27 e 28, entrega definitiva e checkpoints privados inventariados |

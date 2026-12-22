@@ -498,7 +498,7 @@ function App() {
           ]} />
           <div className="reuse-links">
             {hasPortal && <a download="agentic-marketing-data-hub-source.zip" href="../databuilder-source.zip"><Download size={16}/> {t('Código reutilizável', 'Reusable code')}</a>}
-            <a href={`https://github.com/alexandreninja/agentic-marketing-data-hub/blob/codex/portfolio-experience/developer/REUSE${english ? '.en' : ''}.md`}><Code2 size={16}/> {t('Guia do Hub', 'Hub guide')}</a>
+            <a href={`https://github.com/alexandreninja/agentic-marketing-data-hub/blob/main/developer/REUSE${english ? '.en' : ''}.md`}><Code2 size={16}/> {t('Guia do Hub', 'Hub guide')}</a>
           </div>
         </>}
         {modal.kind === 'methods' && <>

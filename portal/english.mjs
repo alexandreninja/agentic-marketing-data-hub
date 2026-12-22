@@ -55,7 +55,7 @@ const copy = {
   './developer/':'./developer/?lang=en',
   'docs/guide.md#indicadores':'docs/guide.en.md#metrics',
   'docs/guide.md#tutoria':'docs/guide.en.md#tutoring',
-  'tree/codex/hub-reader#readme':'blob/codex/hub-reader/README.en.md'
+  'tree/main#readme':'blob/main/README.en.md'
 };
 const frame = {
   'Demonstração da Plataforma de Gestão de Tráfego do Sebrae Rio':'Sebrae Rio paid media management dashboard demo',

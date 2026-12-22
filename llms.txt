@@ -7,7 +7,7 @@
 O painel relaciona investimento em mídia e conversões por iniciativa. Os exemplos públicos utilizam dados sintéticos. O Agentic Marketing Data Hub disponibiliza a engenharia independente para adaptação.
 
 - Conheça o [case](CASE_BRIEF.md), o [portal e o dashboard](README.md) e os [indicadores](docs/guide.md#indicadores).
-- Avalie o [candidato no GitHub Actions](https://github.com/alexandreninja/agentic-marketing-data-hub/actions/workflows/verify.yml?query=branch%3Acodex%2Fportfolio-experience) seguindo o [roteiro de reprodução](docs/guide.md#reprodução).
+- Explore o [portfólio publicado](https://alexandreninja.github.io/agentic-marketing-data-hub/) seguindo o [roteiro de reprodução](docs/guide.md#reprodução).
 - Leia as [instruções para agentes](AGENTS.md), a [especificação](MASTER_SPEC.md), a [tutoria](docs/guide.md#tutoria) e o [guia do pacote](developer/REUSE.md).
 - Consulte a [API](docs/API.md), as [ferramentas](connectors/tools.json), o [motor](data/model.mjs) e os [testes](tests/model.test.mjs).
 - Verifique o [manifesto de evidências](EVIDENCE_INDEX.json), a [revisão](review/RECYCLE.md), a [licença original](LICENSE-DEVELOPER.txt), os [direitos dos ativos](ASSET_NOTICE.md) e a [política de publicação](PUBLICATION_POLICY.md).
@@ -17,7 +17,7 @@ O painel relaciona investimento em mídia e conversões por iniciativa. Os exemp
 The dashboard connects paid media spend to conversions by initiative. Public examples use synthetic data. Agentic Marketing Data Hub makes the independent engineering available for adaptation.
 
 - Explore the [case study](CASE_BRIEF.en.md), [dashboard overview](README.en.md) and [metrics](docs/guide.en.md#metrics).
-- Evaluate the [GitHub Actions candidate](https://github.com/alexandreninja/agentic-marketing-data-hub/actions/workflows/verify.yml?query=branch%3Acodex%2Fportfolio-experience) using the [reproduction guide](docs/guide.en.md#reproduction).
+- Explore the [published portfolio](https://alexandreninja.github.io/agentic-marketing-data-hub/index.en.html) using the [reproduction guide](docs/guide.en.md#reproduction).
 - Read the [agent instructions](AGENTS.en.md), [specification](MASTER_SPEC.en.md), [tutoring prompt](docs/guide.en.md#tutoring) and [package guide](developer/REUSE.en.md).
 - Inspect the [API](docs/API.en.md), [tool declarations](connectors/tools.json), [model](data/model.mjs) and [regression tests](tests/model.test.mjs).
 - Check the [evidence manifest](EVIDENCE_INDEX.json), [review](review/RECYCLE.en.md), [original license](LICENSE-DEVELOPER.txt), [asset terms](ASSET_NOTICE.en.md) and [publication policy](PUBLICATION_POLICY.en.md).

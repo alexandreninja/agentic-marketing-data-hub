@@ -2,6 +2,10 @@
 
 [Português](PROJECT_STATE.md) · [English](PROJECT_STATE.en.md)
 
+Alexandre approved the [editorial update](https://github.com/alexandreninja/agentic-marketing-data-hub/commit/d7005a2a1933e5e32f49d03a70cad61ed81d1e0b) for publication. [Public portfolio](https://alexandreninja.github.io/agentic-marketing-data-hub/index.en.html) · [Distribution manifest](https://alexandreninja.github.io/agentic-marketing-data-hub/manifest.json)
+
+## Review history before approval
+
 | Gate | Status |
 | --- | --- |
 | G0 · Recovery | Sessions 25, 25.1, 26, 27 and 28, final delivery and private checkpoints inventoried |

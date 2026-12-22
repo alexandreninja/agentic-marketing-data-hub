@@ -14,7 +14,7 @@ Marketing Analytics • Digital Analytics • MarTech • AI & Automation
 
 If someone follows two ads and fills out one form, how many registrations count? To build the **Sebrae Rio Paid Media Management Platform · 2026 Management Dashboard**, I had to reconcile what the ad platforms reported with what Sebrae Rio recorded.
 
-**[Open the published demo in Portuguese](https://alexandreninja.github.io/agentic-marketing-data-hub/portfolio/)** · [Try the English candidate locally](docs/guide.en.md#reproduction) · [Walk through three screens](docs/tour.en.md)
+**[Open the published demo](https://alexandreninja.github.io/agentic-marketing-data-hub/case.en.html)** · [Explore the portfolio](https://alexandreninja.github.io/agentic-marketing-data-hub/index.en.html) · [Walk through three screens](docs/tour.en.md)
 
 [![Sebrae Rio’s 2026 Management Dashboard with simulated media spend and conversions.](docs/visual/cover.en.png)](docs/tour.en.md)
 
@@ -271,7 +271,7 @@ Share this prompt with your agent. Use fictional examples to explain where the r
 
 [![The standalone Agentic Marketing Data Hub with synthetic metrics.](docs/visual/editions.en.png)](developer/REUSE.en.md)
 
-To test the implementation, extract **only** `databuilder-source.zip` from the [candidate artifact](docs/guide.en.md#reproduction) into an empty folder. Start with the package README and its [prompt for your agent](developer/REUSE.en.md#prompt-for-your-agent).
+To test the implementation, download and extract [`databuilder-source.zip`](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder-source.zip) into an empty folder. Start with the package README and its [prompt for your agent](developer/REUSE.en.md#prompt-for-your-agent).
 
 1. [Study](developer/REUSE.en.md#study) — check the same metric in the browser, API and SQL replay.
 2. [Adapt](developer/REUSE.en.md#adapt) — add the fictional form and test a repeated registration.

@@ -14,7 +14,7 @@ Marketing Analytics • Digital Analytics • MarTech • AI & Automation
 
 Se uma pessoa chega por dois anúncios e preenche uma ficha, quantas inscrições entram na conta? Ao desenvolver a **Plataforma de Gestão de Tráfego do Sebrae Rio · Dashboard Gerencial 2026**, precisei conciliar o que os canais de mídia informavam com o que o Sebrae Rio registrava.
 
-**[Abrir demonstração publicada](https://alexandreninja.github.io/agentic-marketing-data-hub/portfolio/)** · [Ver a candidata local em português](docs/guide.md#reprodução) · [Percorrer três telas](docs/tour.md)
+**[Abrir demonstração publicada](https://alexandreninja.github.io/agentic-marketing-data-hub/portfolio/)** · [Explorar o portfólio](https://alexandreninja.github.io/agentic-marketing-data-hub/) · [Percorrer três telas](docs/tour.md)
 
 [![Dashboard Gerencial 2026 do Sebrae Rio com a visão de investimento em mídia e conversões simuladas.](docs/visual/cover.pt.png)](docs/tour.md)
 
@@ -271,7 +271,7 @@ Envie este pedido ao seu agente. Use exemplos fictícios para explicar onde os r
 
 [![Painel independente do Agentic Marketing Data Hub com indicadores sintéticos.](docs/visual/editions.pt.png)](developer/REUSE.md)
 
-Para testar a implementação, extraia **apenas** `databuilder-source.zip` do [artefato da candidata](docs/guide.md#reprodução) em uma pasta vazia. Comece pelo README do pacote e pelo [pedido para o agente](developer/REUSE.md#pedido-para-o-seu-agente).
+Para testar a implementação, baixe e extraia [`databuilder-source.zip`](https://alexandreninja.github.io/agentic-marketing-data-hub/databuilder-source.zip) em uma pasta vazia. Comece pelo README do pacote e pelo [pedido para o agente](developer/REUSE.md#pedido-para-o-seu-agente).
 
 1. [Estudar](developer/REUSE.md#estudar) — confira o mesmo indicador no navegador, na API e no replay SQL.
 2. [Adaptar](developer/REUSE.md#adaptar) — acrescente o formulário fictício e teste uma inscrição repetida.
