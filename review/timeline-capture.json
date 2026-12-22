@@ -1,0 +1,35 @@
+{
+  "reference": "daf82d17255ad27a932167ee85e8f878e801a412",
+  "changed": [
+    "index.en.html",
+    "index.html"
+  ],
+  "matching": 23,
+  "shots": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "tablet",
+      "width": 820,
+      "height": 1100
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "narrow",
+      "width": 320,
+      "height": 720
+    }
+  ],
+  "video": {
+    "width": 1280,
+    "height": 800,
+    "sha256": "886c6f98f034d77663d3fd70615117701c0a128eda0d9868097ca3da44f490a3"
+  }
+}

@@ -27,7 +27,9 @@ test('dashboard previews, social cards, icons and reusable package are distinct'
     if (route !== 'developer/') {
       const footer = page.match(/<footer\b[^>]*>[\s\S]+?<\/footer>/)[0];
       const rest = page.replace(footer,'');
-      assert.ok(footer.includes(author) && rest.split('<main>')[0].includes(author));
+      assert.ok(footer.includes(author) && rest.split('</head>')[0].includes(author));
+      assert.ok(!rest.match(/<header class="mast">[\s\S]*?<\/header>/)[0].includes(author));
+      assert.ok(rest.split('<main>')[1].includes(author));
       assert.ok(footer.includes('data:image/webp;base64,'+photo.toString('base64')));
       assert.ok(!rest.includes(photo.toString('base64')));
       const tagline = 'Marketing Analytics • Digital Analytics • MarTech • AI & Automation';
@@ -123,10 +125,10 @@ test('Shared story, disclosures and original portrait stay in their authorized p
     assert.ok(article.indexOf(warning)<article.indexOf('!['));
     assert.ok(plain(portal.split('<figure')[0]).includes(warning));
     assert.equal(portal.split(photo).length,2);
-    assert.equal((portal.match(/<article id=/g)||[]).length,8);
+    assert.equal((portal.match(/<article [^>]*id="chapter-/g)||[]).length,8);
     let offset=0;
     for(const [i,c] of chapters.entries()) {
-      const next=portal.indexOf('<article id="chapter-'+(i+1)+'">');
+      const next=portal.indexOf('id="chapter-'+(i+1)+'">');
       assert.ok(next>offset && plain(portal.slice(next).split('</article>')[0]).includes(c.title));
       assert.ok(article.includes(c.title));
       for(const id of c.terms) assert.ok(glossary[id].definition && portal.includes('popovertarget="term-'+i+'-'+id+'"'));

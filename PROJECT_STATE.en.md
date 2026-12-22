@@ -10,7 +10,8 @@
 | G3 · Publication | [Live portal](https://alexandreninja.github.io/agentic-marketing-data-hub/) at `986459c199fd7f84ba2857207f0f1fe657494a33` |
 | G4.1–4.4 · Portfolio experience | [Previous candidate a78e796](review/G4.md) on `codex/portfolio-experience` |
 | G4.5 · Visual acceptance | [Dashboard redesign and evidence](review/RECYCLE.en.md). Human review pending. The published site remains at G3. |
-| Goal 03 · Portfolio | [Visual review and handoff](review/PORTFOLIO.en.md). Awaiting editorial and visual sign-off. Pages unchanged. |
+| Goal 03 · Portfolio | [Baseline daf82d1](review/PORTFOLIO.en.md). Positive review. |
+| Editorial navigation | [Timeline, footer and recording](review/TIMELINE.en.md). Awaiting visual review. Pages unchanged. |
 
 The reference is the management platform delivered on December 19, 2026. Public evidence documents the portfolio candidate. Provenance receipts remain in private custody.
 

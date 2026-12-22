@@ -33,7 +33,7 @@ async function sizes(id) {
 try{
   await page.goto(base);
   await lang('pt-BR');
-  assert.deepEqual(await page.locator('.languages a').allTextContents(),['Português','English']);
+  assert.deepEqual(await page.locator('.languages a').allTextContents(),['PT','EN']);
   await link('English').click();
   await lang('en');
   await sizes('portal');

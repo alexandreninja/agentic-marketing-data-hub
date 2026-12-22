@@ -73,6 +73,7 @@ export async function renderPortal(counts,en=false) {
   const [first,last] = localize(await read('developer/portal.html'),en).split('<!-- READING -->');
   const [experiment,hubSection] = last.split('<!-- CONTINUE -->');
   return (first+await reading(story,lang,experiment)+hubSection)
+    .replace('<!-- TIMELINE -->',timeline(story,en))
     .replace('WARNING_TEXT',notice(story))
     .replace('STORY_TITLE',en?'From spreadsheet to platform':'Da planilha à plataforma')
     .replace('STORY_HEADLINE',en?'From spreadsheet <em>to platform</em>':'Da planilha <em>à plataforma</em>')
@@ -112,7 +113,7 @@ export function withWarning(html,en=false) {
 
 async function reading({chapters,glossary},lang,experiment) {
   const en=lang==='en';
-  const acts=en?['The need','Building the platform','The transformation']:['A necessidade','A construção','A transformação'];
+  const acts=actNames(en);
   const art = [
     ['sheet','A mesma inscrição em duas fontes e a participação em outra iniciativa','One registration in two sources and participation in another initiative'],
     ['stack','O que cada fonte permite conferir','What each source can verify'],
@@ -127,7 +128,7 @@ async function reading({chapters,glossary},lang,experiment) {
   const index=chapters.map((c,i)=>'<a href="#chapter-'+(i+1)+'"><span>'+num(i)+'</span>'+escape(c.title)+'</a>').join('');
 
   const blocks=await Promise.all(chapters.map(async(c,i)=>{
-    const act=i<3?0:i<6?1:2;
+    const act=actOf(i);
     const terms=c.terms.map(id=>{
       const {term,definition}=glossary[id];
       const key='term-'+i+'-'+id;
@@ -143,8 +144,8 @@ async function reading({chapters,glossary},lang,experiment) {
     }
     if(i===2) media=experiment;
     if(i===6) media='<div class="actions"><a class="cta" href="./case'+(en?'.en':'')+'.html">'+(en?'Open the demo':'Abrir a demonstração')+' {{ArrowUpRight}}</a><a class="quiet" href="#case">'+(en?'Compare layouts':'Comparar layouts')+' {{ArrowUp}}</a></div>';
-    return '<article id="chapter-'+(i+1)+'"><div class="chapter-label">'+num(i)+' &nbsp; / &nbsp; '+acts[act]+'</div>'+
-      '<h2>'+escape(c.title)+'</h2>'+c.paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')+
+    return '<article tabindex="-1" aria-labelledby="heading-'+(i+1)+'" id="chapter-'+(i+1)+'"><div class="chapter-label">'+num(i)+' &nbsp; / &nbsp; '+acts[act]+'</div>'+
+      '<h2 id="heading-'+(i+1)+'">'+escape(c.title)+'</h2>'+c.paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')+
       '<div class="notes" role="group" aria-label="'+(en?'Concept notes':'Notas conceituais')+'">'+terms+'</div>'+media+'</article>';
   }));
   return '<section id="story" class="frame"><aside class="contents"><h2>'+(en?'In this story':'Neste case')+'</h2>'+index+'</aside><div class="chapters">'+blocks.join('')+
@@ -163,4 +164,25 @@ function journeys(en) {
     ['Construir','Defina as regras de conversão, evidência e acesso. Revise com seu agente a arquitetura proposta antes de implementá-la.']
   ];
   return '<dl class="routes">'+items.map(([name,text])=>'<dt>'+name+'</dt><dd>'+text+'</dd>').join('')+'</dl>';
+}
+
+function actNames(en) {
+  return en?['The need','Building the platform','The transformation']:['A necessidade','A construção','A transformação'];
+}
+const actOf = index => index<3 ? 0 : index<6 ? 1 : 2;
+
+function timeline({chapters},en) {
+  const acts=actNames(en);
+  const links=chapters.map(({title},i)=>{
+    const act=actOf(i);
+    const roman=['I','II','III'][act];
+    const label=(en?'Act ':'Ato ')+roman;
+    const chapter=(en?'Chapter ':'Capítulo ')+(i+1)+' · '+escape(title);
+    const start=act!==actOf(i-1) || i===0;
+    const heading=start?'<span class="act-title" aria-hidden="true">'+label+'<span> · '+acts[act]+'</span></span>':'';
+    return '<a class="point" data-act="'+roman+'" href="#chapter-'+(i+1)+'" aria-label="'+label+' · '+acts[act]+' · '+chapter+'">'+
+      heading+'<span class="pin" aria-hidden="true">'+(i+1)+'</span><span class="chapter-tip" aria-hidden="true">'+escape(title)+'</span></a>';
+  });
+  return '<div class="timeline frame" role="navigation" aria-label="'+(en?'Chapters':'Capítulos')+'">'+
+    '<span class="track" aria-hidden="true"><span class="progress"></span></span>'+links.join('')+'</div>';
 }

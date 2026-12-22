@@ -87,6 +87,11 @@ for file in paths:
     path = ROOT / file
     if path.is_symlink() or not path.is_file():
         failures.append(file + ": link_or_missing")
+    elif file == "review/timeline.webm":
+        expected = json.loads((ROOT / "review/timeline-capture.json").read_text(encoding="utf-8"))["video"]
+        data = path.read_bytes()
+        if not data.startswith(bytes.fromhex("1a45dfa3")) or sha256(data).hexdigest() != expected["sha256"]:
+            failures.append(file + ": unexpected_recording")
     elif file == "portal/perfil-2026.png.webp":
         if sha256(path.read_bytes()).hexdigest() != "2c74e58dafa06be8aecea2bd4a9183c748eac7da8b6233272366f47c929abc4a":
             failures.append(file + ": portrait_changed")
@@ -117,7 +122,7 @@ for file in paths:
 manifest = json.loads((DIST / "manifest.json").read_text(encoding="utf-8"))
 dataset = json.loads((DIST / "synthetic.json").read_text(encoding="utf-8"))
 institutional = re.compile(r"sebrae|campuni|figtree|alegreyasans|cloudpages", re.I)
-forbidden_files = re.compile(r"^(frontend|review)/|portfolio\.html|\.(otf|ttf|woff2|jpe?g|webp|png|zip)$", re.I)
+forbidden_files = re.compile(r"^(frontend|review)/|portfolio\.html|\.(otf|ttf|woff2|jpe?g|webp|webm|png|zip)$", re.I)
 declared = set(manifest["artifacts"]) | {"manifest.json", ".nojekyll"}
 for path in DIST.rglob("*"):
     if path.is_file() and path.relative_to(DIST).as_posix() not in declared:
@@ -177,9 +182,9 @@ for revision in history.stdout.decode().splitlines():
         if mode == "120000" or kind != "blob":
             failures.append(revision[:7] + "/" + file + ": unexpected_git_mode")
             continue
-        if file == "portal/perfil-2026.png.webp":
+        if file in {"portal/perfil-2026.png.webp", "review/timeline.webm"}:
             if object_id != git("hash-object", file).decode().strip():
-                failures.append(file + ": unexpected_historical_portrait")
+                failures.append(file + ": unexpected_historical_asset")
             continue
         if file not in ALLOWED_BINARY and not file.endswith(".png") and not re.fullmatch(r"docs/visual/tour[.](pt|en)[.]gif", file):
             objects.setdefault(object_id, revision[:7] + "/" + file)

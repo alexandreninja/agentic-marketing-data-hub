@@ -1,6 +1,6 @@
 {
-  "stagedPaths": 237,
-  "historyCommits": 12,
+  "stagedPaths": 260,
+  "historyCommits": 13,
   "generatedArtifacts": {
     "seed": 814713,
     "artifacts": {
@@ -61,12 +61,12 @@
         "sha256": "8e1dc30a5b1b2ded3137a5345b8e621e9f7979c0ea2797e673f41e8346afad24"
       },
       "index.html": {
-        "bytes": 2928452,
-        "sha256": "0f0fe7141dc2955f1a4580fc6430e80a67dd4c87e46880d7821af5b5c1f906e7"
+        "bytes": 2940865,
+        "sha256": "f4bc86f58b0576778675a72e59828ea9cccf559482e12414ac36106984461fc4"
       },
       "index.en.html": {
-        "bytes": 2885392,
-        "sha256": "c7537c916134b74023fcd462a740ba9995b04f4778845e7d093021e0636f0382"
+        "bytes": 2897760,
+        "sha256": "f241c7d042192d008753015db44f291a277c22e05daeed3dd734698e068ac9d4"
       },
       "portfolio/index.html": {
         "bytes": 1854284,

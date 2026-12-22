@@ -37,8 +37,7 @@ try {
     await go(page.locator('.diagram').first());
     await page.locator('dialog[open]').waitFor();
     await page.keyboard.press('Escape');
-    await go(page.locator('.project'));
-    await page.waitForURL('**#author');
+    await page.goto(new URL('#author',page.url()).href);
     const img=page.locator('footer .avatar img');
     await img.evaluate(i=>i.decode());
     assert.deepEqual(await img.evaluate(i=>[i.naturalWidth,i.naturalHeight,getComputedStyle(i.parentElement).borderRadius,getComputedStyle(i).objectFit]),[800,800,'50%','cover']);

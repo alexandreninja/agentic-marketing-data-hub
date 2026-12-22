@@ -3,6 +3,8 @@ const copy = {
   'Explore campanhas, investimentos e conversões por iniciativa na Plataforma de Gestão de Tráfego do Sebrae Rio. Demonstração com dados sintéticos.':'Explore spend, campaigns and conversions by initiative in the Sebrae Rio paid media dashboard. Demo with synthetic data.',
   'Ir para o dashboard':'Skip to dashboard',
   'Principal':'Main',
+  'Por Alexandre Carvalho Ribeiro Costa':'By Alexandre Carvalho Ribeiro Costa',
+  'Progresso de navegação':'Navigation progress',
   'Metodologia':'Methodology',
   'Criar meu painel':'Build my dashboard',
   'Usar tema escuro':'Use dark theme',
@@ -73,8 +75,8 @@ export function localize(template,english,isFrame=false) {
     }
   }
   const name=isFrame?'case':'index';
-  const link=(lang,text,file,current)=>'<a lang="'+lang+'" hreflang="'+lang+'" href="./'+file+'.html"'+
-    (current?' aria-current="page"':'')+'>'+text+'</a>';
+  const link=(lang,text,file,current)=>'<a '+(isFrame?'':'aria-label="'+text+'" ')+'lang="'+lang+'" hreflang="'+lang+'" href="./'+file+'.html"'+
+    (current?' aria-current="page"':'')+'>'+(isFrame?text:lang==='en'?'EN':'PT')+'</a>';
   return template.replace('<!-- LANGUAGES -->','<div class="languages" role="group" aria-label="'+(english?'Language':'Idioma')+'">'+
     link('pt-BR','Português',name,!english)+link('en','English',name+'.en',english)+'</div>');
 }

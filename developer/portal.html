@@ -14,7 +14,10 @@
 <a class="skip" href="#case">Ir para o dashboard</a>
 <header class="mast">
   <div class="frame line">
-    <a class="project" href="#author"><span>Alexandre Carvalho Ribeiro Costa<small lang="en">Marketing Analytics • Digital Analytics • MarTech • AI &amp; Automation</small></span></a>
+    <div class="reading">
+      <strong class="percent" role="progressbar" aria-label="Progresso de navegação" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</strong>
+      <span class="estimate">{{Clock3}} <span class="total"></span><span class="remaining"></span></span>
+    </div>
     <span class="data-tag">DEMO_TAG</span>
     <!-- LANGUAGES -->
     <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">{{Menu}}{{X}}</button>
@@ -28,13 +31,14 @@
       </span>
     </nav>
   </div>
-  <span class="progress" aria-hidden="true"></span>
+  <!-- TIMELINE -->
 </header>
 <main>
   <section id="case" aria-labelledby="title">
     <div class="frame caution">WARNING_TEXT</div>
     <div class="frame hero">
       <div class="lead">
+        <div class="byline">Por Alexandre Carvalho Ribeiro Costa</div>
         <h1 id="title">STORY_HEADLINE</h1>
         <p class="subtitle">STORY_SUBTITLE</p>
         <p>STORY_QUESTION</p>
@@ -124,9 +128,9 @@
 <footer class="frame" id="autor">
   <div class="author" id="author">
     <span class="avatar"><img src="AUTHOR_PHOTO" width="800" height="800" alt=""></span>
-    <div>
+    <div class="signature">
       <strong>Alexandre Carvalho Ribeiro Costa</strong>
-      <p lang="en"><span>Marketing Analytics • Digital Analytics •</span> <span>MarTech • AI &amp; Automation</span></p>
+      <p lang="en" class="tagline"><span class="pair"><span>Marketing Analytics</span><span class="dot"> • </span><span>Digital Analytics</span></span><span class="dot"> • </span><span class="pair"><span>MarTech</span><span class="dot"> • </span><span>AI &amp; Automation</span></span></p>
     </div>
   </div>
   <div class="resources">
