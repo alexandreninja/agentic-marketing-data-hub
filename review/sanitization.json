@@ -1,6 +1,6 @@
 {
-  "stagedPaths": 189,
-  "historyCommits": 7,
+  "stagedPaths": 190,
+  "historyCommits": 8,
   "generatedArtifacts": {
     "seed": 814713,
     "artifacts": {
@@ -41,24 +41,24 @@
         "sha256": "37b7bc152a42f0adedbefcbfe5a352cfc7deef644c03498b7c00d76e85fb7666"
       },
       "thumbnail.png": {
-        "bytes": 374853,
-        "sha256": "70794d973fe2e2eb0382bf40763ab116dd2659aee945c3818ffbe61ce4b1b58c"
+        "bytes": 373976,
+        "sha256": "d0725f4c07513ff07317c4023f5424c6a90794827fad6a2c1ba271edc4cc9a18"
       },
       "thumbnail-en.png": {
-        "bytes": 370303,
-        "sha256": "c7f6551417bec785f00636f00bd5b6494a3b451d95ee7a4c2ca925970a6851b4"
+        "bytes": 369700,
+        "sha256": "03e7baf881971ae2c8355d79b592212b35c1f61efff5ea290451dd386fba77ec"
       },
       "hub-preview.png": {
         "bytes": 320282,
         "sha256": "8e1dc30a5b1b2ded3137a5345b8e621e9f7979c0ea2797e673f41e8346afad24"
       },
       "index.html": {
-        "bytes": 1992384,
-        "sha256": "e9468e83b5853c6abec1bb1a2215d7041d1b2f904a6f1a9ccf0c0b66d8381ef7"
+        "bytes": 2796906,
+        "sha256": "ee38f453bcf63625f46ba3006b53473ddd39f465b0b63d570fe007559b90d3ad"
       },
       "index.en.html": {
-        "bytes": 1966150,
-        "sha256": "954939a1e53c3044e19d7a223eb0c10bda07210d348424276b2cb2f544e49951"
+        "bytes": 2770680,
+        "sha256": "47e3e4d159e682dc6605e53cb1c98c4c12143cabdd47dfb0fc9961b559da10b0"
       },
       "portfolio/index.html": {
         "bytes": 1853691,

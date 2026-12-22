@@ -10,7 +10,7 @@ The recorded permission covers unofficial, non-commercial demonstration of this 
 
 ## Dashboard presentation
 
-The presentation uses screenshots of the synthetic demo, the dashboard’s three font families and HTML/SVG graphics. The original video and guide served as visual references. The presentation, distribution and reuse package exclude personal portraits and signatures.
+The presentation uses screenshots of the synthetic demo, the dashboard’s three font families and HTML/SVG graphics. The original video and guide served as visual references. The dashboard logo also appears in the header and on the covers. The author authorized the personal photo in a blue jacket for the portal and README footers. The HTML embeds the original PNG unchanged. CSS handles framing. The dashboards, artwork and reusable package license exclude the photograph.
 
 ## Agentic Marketing Data Hub
 

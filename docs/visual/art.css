@@ -200,7 +200,11 @@ header::after {
 }
 .cover-copy h1,.thumbnail .cover-copy h1 { font-size: clamp(65px,5.6vw,94px); line-height: 1.02; margin: 23px 0; }
 .cover-copy em { display: inline; }
-.cover-copy .eyebrow { color: #fff; }
+.case-brand { display:flex; align-items:center; gap:20px; }
+.case-brand img { width:clamp(66px,6.1vw,98px); }
+.cover-copy .eyebrow { color:#fff; font-size:clamp(12px,1.07vw,17px); }
+.cover-copy .case-brand .eyebrow::before { content:none; }
+@media(max-width:480px) { .case-brand { gap:12px; } }
 .cover-copy .eyebrow::before,.statement .eyebrow::before {
   width: 25px; height: 9px; background: #6bbdfe; box-shadow: -3px 5px 0 #9482f7; transform: skew(-13deg);
 }

@@ -94,7 +94,7 @@ for file in paths:
                 failures.append(file + ": unrecognized_font")
         elif "frontend/assets/" + family + "-OFL.txt" not in paths:
             failures.append(file + ": missing_license")
-    elif re.fullmatch(r"review/screenshots/((before|previous)/)?[a-z-]+\.png|docs/visual/([a-z-]+\.(pt|en)|icon-(16|32|48|180|192|512))\.png", file):
+    elif re.fullmatch(r"portal/avatar\.png|review/screenshots/((before|previous)/)?[a-z-]+\.png|docs/visual/([a-z-]+\.(pt|en)|icon-(16|32|48|180|192|512))\.png", file):
         if not path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
             failures.append(file + ": invalid_png")
         if b"eXIf" in path.read_bytes() or b"iTXt" in path.read_bytes():

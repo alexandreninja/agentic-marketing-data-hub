@@ -21,7 +21,22 @@ test('dashboard previews, social cards, icons and reusable package are distinct'
     assert.ok(image.equals(await read(source)));
     assert.ok(page.includes('href="'+base+route+'"'));
     assert.ok(page.includes('data:image/svg+xml;base64,'+mark));
-    if (route!=='developer/') assert.ok(!/Alexandre Carvalho|portrait|monogram/i.test(page));
+    const photo = await read('portal/avatar.png');
+    assert.equal(digest(photo),'7378531534ec4ee0f57e70789e3e6567b31056a3d3b32ac71e57d19cfb6613fa');
+    const author = 'Alexandre Carvalho Ribeiro Costa';
+    if (route !== 'developer/') {
+      const footer = page.match(/<footer\b[^>]*>[\s\S]+?<\/footer>/)[0];
+      const rest = page.replace(footer,'');
+      assert.ok(footer.includes(author) && !rest.includes(author));
+      assert.ok(footer.includes('data:image/png;base64,'+photo.toString('base64')));
+      assert.ok(!rest.includes(photo.toString('base64')));
+      assert.ok(footer.includes('Marketing Analytics · Digital Analytics · MarTech'));
+      assert.deepEqual([...footer.matchAll(/<\/svg> ([^<]+)<\/a>/g)].map(m=>m[1]),['GitHub','LinkedIn']);
+      const svg = (await read('frontend/assets/sebrae.svg')).toString().replaceAll('\r\n','\n');
+      assert.ok(page.includes(Buffer.from(svg).toString('base64')));
+    } else {
+      assert.ok(!page.includes(photo.toString('base64')));
+    }
     assert.ok(page.includes('hreflang="x-default"'));
     for (const [key,value] of Object.entries({'og:url':base+route,'og:image':base+card,
       'og:image:width':image.readUInt32BE(16),'og:image:height':image.readUInt32BE(20),
@@ -35,7 +50,7 @@ test('dashboard previews, social cards, icons and reusable package are distinct'
     assert.deepEqual([icon.readUInt32BE(16),icon.readUInt32BE(20)],[size,size]);
   }
   for (const [name,bytes] of Object.entries(unzipSync(await read('dist/databuilder-source.zip')))) {
-    assert.doesNotMatch(name,/portrait|monogram|thumbnail|portal/);
+    assert.doesNotMatch(name,/avatar|portrait|monogram|thumbnail|portal/);
     const text = Buffer.from(bytes).toString();
     assert.ok(!text.includes(mark),name);
   }

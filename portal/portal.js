@@ -117,6 +117,13 @@ const observer=new IntersectionObserver(entries=>{
   }
 },{rootMargin:'0px 0px -15% 0px'});
 sections.forEach(a=>observer.observe($(a.hash)));
+const footerObserver=new IntersectionObserver(([entry])=>{
+  if (!entry.isIntersecting) return;
+  footerObserver.disconnect();
+  enter($('.author'),{opacity:.35,transform:'translateY(14px)'},540);
+  enter($('footer .resources'),{opacity:.45,transform:'translateY(9px)'},680);
+},{threshold:.25});
+footerObserver.observe($('footer'));
 function markSection() {
   const active=sections.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.35).at(-1) || sections[0];
   for (const a of sections) {

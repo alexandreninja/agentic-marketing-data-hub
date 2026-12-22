@@ -43,7 +43,6 @@ const copy = {
   'Código reutilizável · ZIP':'Source code · ZIP',
   'Tutoria com IA':'AI-assisted guide',
   'Visão geral do Agentic Marketing Data Hub com dados sintéticos':'Agentic Marketing Data Hub overview with synthetic data',
-  'GitHub do autor':"Author’s GitHub",
   'Documentação':'Documentation',
   'Topo':'Back to top',
   'Fechar prévia':'Close preview',

@@ -38,4 +38,8 @@ Guias complementares · [Google Analytics MCP](https://github.com/alexandreninja
 
 ---
 
-[GitHub do autor](https://github.com/alexandreninja) · [LinkedIn do autor](https://www.linkedin.com/in/alexandrecarvalhoribeirocosta/)
+<img src="portal/avatar.png" width="72" height="72" align="left" alt="">
+
+**Alexandre Carvalho Ribeiro Costa**<br>
+Marketing Analytics · Digital Analytics · MarTech<br>
+[GitHub](https://github.com/alexandreninja) · [LinkedIn](https://www.linkedin.com/in/alexandrecarvalhoribeirocosta/)

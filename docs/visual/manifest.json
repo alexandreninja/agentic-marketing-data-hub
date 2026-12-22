@@ -9,14 +9,14 @@
     "cover.pt.png": {
       "width": 1600,
       "height": 600,
-      "bytes": 456350,
-      "sha256": "78a74074320e362180ff9ce46922f24e30862582704ee63d99b01c2c0f98bd10"
+      "bytes": 457670,
+      "sha256": "ed881ea6fe9ab2bb4c3d68c93cd65ae2a1400ff739aaa7637e870fd4051b8116"
     },
     "cover.en.png": {
       "width": 1600,
       "height": 600,
-      "bytes": 448086,
-      "sha256": "81df31106db04a0d29393303f4145f02645cb818315d6f2abfe213e017ca01bc"
+      "bytes": 450580,
+      "sha256": "ebfd88c131ca331985182c8637a5fd9bbdc1ef91c25bc1547a1f8c6ea8112693"
     },
     "editions.pt.png": {
       "width": 1600,
@@ -141,26 +141,26 @@
     "social.pt.png": {
       "width": 1280,
       "height": 640,
-      "bytes": 401748,
-      "sha256": "dbebd458652c13fa0566fe2e36b5f8d551dcc807a36aa3bac404b7abd4b3e69a"
+      "bytes": 402362,
+      "sha256": "7cf4219d132ce342f2a907182c280065d41c1ccd9dcc02b08d6d9ff2ecf7063b"
     },
     "social.en.png": {
       "width": 1280,
       "height": 640,
-      "bytes": 396322,
-      "sha256": "7fd4cdcc7627de80c61266e892cc934b0e16324f6c3c7323f794347b755204fe"
+      "bytes": 396472,
+      "sha256": "fca1db4c3640f2cdfc6a472b6c21779c51e6f9743eb404cc8a312112c00a640d"
     },
     "thumbnail.pt.png": {
       "width": 1200,
       "height": 630,
-      "bytes": 374853,
-      "sha256": "70794d973fe2e2eb0382bf40763ab116dd2659aee945c3818ffbe61ce4b1b58c"
+      "bytes": 373976,
+      "sha256": "d0725f4c07513ff07317c4023f5424c6a90794827fad6a2c1ba271edc4cc9a18"
     },
     "thumbnail.en.png": {
       "width": 1200,
       "height": 630,
-      "bytes": 370303,
-      "sha256": "c7f6551417bec785f00636f00bd5b6494a3b451d95ee7a4c2ca925970a6851b4"
+      "bytes": 369700,
+      "sha256": "03e7baf881971ae2c8355d79b592212b35c1f61efff5ea290451dd386fba77ec"
     },
     "case.pt.png": {
       "width": 1600,

@@ -72,6 +72,8 @@ export async function renderPortal(counts,en=false) {
     .replace('/* PORTAL_CSS */',()=>css)
     .replace('/* PORTAL_JS */',()=>script)
     .replace('/* CHANNEL_COUNTS */',JSON.stringify(counts))
+    .replace('SEBRAE_LOGO',inline('image/svg+xml',await read('frontend/assets/sebrae.svg')))
+    .replace('AUTHOR_PHOTO',inline('image/png',await bytes('portal/avatar.png')))
     .replace('PORTFOLIO_PREVIEW',await preview('executive'))
     .replace('MOVIMENTO_PREVIEW',await preview('movimento'))
     .replace('ATLANTICO_PREVIEW',await preview('atlantico'))

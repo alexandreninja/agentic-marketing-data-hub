@@ -14,7 +14,7 @@
 <a class="skip" href="#case">Ir para o dashboard</a>
 <header class="mast">
   <div class="frame line">
-    <a class="project" href="#topo">Sebrae Rio <span>Marketing e Comunicação</span></a>
+    <a class="project" href="#topo" aria-label="Sebrae Rio · Marketing e Comunicação"><span class="logo" aria-hidden="true"></span><span class="unit">Sebrae Rio<small>Marketing e Comunicação</small></span></a>
     <!-- LANGUAGES -->
     <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">{{Menu}}{{X}}</button>
     <nav id="nav" aria-label="Principal">
@@ -102,6 +102,7 @@
           <div class="resources">
             <a href="./databuilder-source.zip" download="agentic-marketing-data-hub-source.zip">{{FileArchive}} Código reutilizável · ZIP</a>
             <a href="https://github.com/alexandreninja/agentic-marketing-data-hub/blob/codex/portfolio-experience/docs/guide.md#tutoria">Tutoria com IA {{ArrowUpRight}}</a>
+            <a href="https://github.com/alexandreninja/agentic-marketing-data-hub/tree/codex/portfolio-experience#readme">Documentação {{BookOpen}}</a>
           </div>
         </div>
         <button class="hub-preview" aria-haspopup="dialog" aria-label="Ampliar prévia do Hub">
@@ -112,14 +113,18 @@
     </div>
   </section>
 </main>
-<footer class="frame">
-  <div class="resources">
-    <a href="https://github.com/alexandreninja">{{Github}} GitHub do autor</a>
-    <a href="https://www.linkedin.com/in/alexandrecarvalhoribeirocosta/">{{Linkedin}} LinkedIn</a>
+<footer class="frame" id="autor">
+  <div class="author">
+    <span class="avatar"><img src="AUTHOR_PHOTO" width="800" height="800" alt=""></span>
+    <div>
+      <strong>Alexandre Carvalho Ribeiro Costa</strong>
+      <p lang="en">Marketing Analytics · Digital Analytics · MarTech</p>
+    </div>
   </div>
   <div class="resources">
-    <a href="https://github.com/alexandreninja/agentic-marketing-data-hub/tree/codex/portfolio-experience#readme">Documentação {{BookOpen}}</a>
-    <a href="#topo">Topo {{ArrowUp}}</a>
+    <a href="https://github.com/alexandreninja">{{Github}} GitHub</a>
+    <a href="https://www.linkedin.com/in/alexandrecarvalhoribeirocosta/">{{Linkedin}} LinkedIn</a>
+    <a class="to-top" href="#topo" aria-label="Topo" title="Topo">{{ArrowUp}}</a>
   </div>
 </footer>
 <dialog aria-labelledby="zoom-title">

@@ -115,6 +115,11 @@ try {
       await pause(1100);
     }
   }
+  await page.locator('footer').evaluate(el=>el.scrollIntoView({behavior:'smooth'}));
+  await pause(1650);
+  assert.deepEqual(await page.locator('footer a:not(.to-top)').allInnerTexts(),['GitHub','LinkedIn']);
+  await page.locator('footer a').first().hover();
+  await pause(650);
   await page.locator('#hub .cta').click();
   await page.getByRole('heading',{name:'Visão geral'}).waitFor();
   await pause(1450);
@@ -125,7 +130,7 @@ try {
   await pause(2100);
   await page.keyboard.press('Escape');
   await pause(800);
-  report.transitions=['Executive','Movimento','Atlântico','zoom','canais','Hub','2º tri','Reutilizar'];
+  report.transitions=['Executive','Movimento','Atlântico','zoom','canais','rodapé','Hub','2º tri','Reutilizar'];
   const video=page.video();
   await page.close();
   if(video) {

@@ -2,7 +2,7 @@
 
 [Português](AGENTS.md) · [English](AGENTS.en.md)
 
-Apresente a Plataforma de Gestão de Tráfego do Sebrae Rio · Dashboard Gerencial 2026 pelo próprio painel. Use uma captura real e tipografia institucional na capa. Reserve os links de perfis profissionais para o rodapé. Apresente português primeiro, mantenha os pares de páginas em inglês e verifique a alternância no candidato. O Agentic Marketing Data Hub é a arquitetura independente derivada do case.
+Apresente a Plataforma de Gestão de Tráfego do Sebrae Rio · Dashboard Gerencial 2026 pelo próprio painel. Use uma captura real e tipografia institucional na capa. Reserve a foto pessoal de jaqueta azul e os links profissionais para o rodapé do portal e dos READMEs. Apresente português primeiro, mantenha os pares de páginas em inglês e verifique a alternância no candidato. O Agentic Marketing Data Hub é a arquitetura independente derivada do case.
 
 1. Antes de alterar o escopo, leia [case](CASE_BRIEF.md), [especificação](MASTER_SPEC.md), [estado](PROJECT_STATE.md) e [política de publicação](PUBLICATION_POLICY.md). Identifique o consumidor da mudança, os arquivos envolvidos e um resultado observável. No ZIP extraído, comece pelo README que acompanha o pacote.
 2. Use dados fictícios gerados em código. Preserve a seed 814713, o fato por anúncio e dia, o centavo de BRL, a unidade de cada objetivo, a evidência de origem, a cobertura e a distinção entre zero e indisponível. Mantenha o snapshot de referência para regressão.

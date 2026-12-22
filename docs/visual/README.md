@@ -2,7 +2,7 @@
 
 [Português](README.md) · [English](README.en.md) · [Início](../../README.md) · [Dimensões e SHA-256](manifest.json) · [Inspeção visual](../../review/RECYCLE.md)
 
-A tela do dashboard é a imagem principal. A capa do README mede 1600 × 600, a imagem para o GitHub mede 1280 × 640 e a miniatura para links mede 1200 × 630. Os 13 quadros restantes de cada idioma têm 1600 × 900. A marca visível no painel faz parte da captura da demonstração. As peças não levam assinatura nem retratos.
+A tela do dashboard é a imagem principal. A capa do README mede 1600 × 600, a imagem para o GitHub mede 1280 × 640 e a miniatura para links mede 1200 × 630. Os 13 quadros restantes de cada idioma têm 1600 × 900. A capa, a imagem social e a miniatura usam o mesmo SVG da marca que aparece no painel. As peças não levam assinatura nem retratos.
 
 | Peça · Asset | Português | English |
 | --- | --- | --- |
@@ -57,4 +57,4 @@ Execute na raiz do projeto. A variável `BROWSER_PATH` permite escolher um Chrom
 1. Abra com a visão Executive. Alterne para Movimento e Atlântico para mostrar escolhas de leitura. Use a tela em resolução nativa ao destacar filtros ou valores.
 2. Em **Da planilha ao painel**, passe de 1.780 ocorrências por canal para 748 pares distintos. Em **Inscrições**, exiba R$ 65.599,13 com os dois denominadores, 13.796 resultados de plataforma ou 452 pares. Preserve a unidade e o aviso de simulação.
 3. Para explicar a engenharia, use as camadas de dados e a separação entre hipótese e cálculo. A passagem do azul para o verde identifica a mudança para o Hub. A consulta de 2027 é uma proposta.
-4. Para outro formato, recomponha o HTML antes de exportar. Use Campuni nos títulos do case, Figtree no texto e Alegreya Sans nas notas. Mantenha o [escopo dos ativos](../../ASSET_NOTICE.md). As referências institucionais originais, fotografias, artigo e vídeo final ficam fora desta entrega.
+4. Para outro formato, recomponha o HTML antes de exportar. Use Campuni nos títulos do case, Figtree no texto e Alegreya Sans nas notas. Mantenha o [escopo dos ativos](../../ASSET_NOTICE.md). As referências institucionais originais, fotografias, artigo e vídeo final ficam fora da biblioteca gráfica.

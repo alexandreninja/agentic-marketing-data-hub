@@ -28,9 +28,10 @@ function showcase(image) {
 const intro = t('Case profissional','Professional case study');
 function cover() {
   const heading = t('Plataforma de<br><em>Gestão de Tráfego</em>', 'Traffic Management<br><em>Platform</em>');
-  const byline = t('Sebrae Rio  /  Marketing e Comunicação','Sebrae Rio  /  Marketing and Communications');
+  const byline = '<div class="case-brand"><img src="../../frontend/assets/sebrae.svg" alt="">'+
+    eyebrow(t('Sebrae Rio · Marketing e Comunicação','Sebrae Rio · Marketing and Communications'))+'</div>';
   const sub = t('Investimentos, campanhas e conversões em um painel gerencial.', 'Spend, campaigns and conversions in one management dashboard.');
-  return '<div class="cover-spread"><div class="cover-copy">'+eyebrow(byline)+'<h1>'+heading+'</h1><p>'+sub+'</p></div>'+
+  return '<div class="cover-spread"><div class="cover-copy">'+byline+'<h1>'+heading+'</h1><p>'+sub+'</p></div>'+
     showcase(dashboard)+'</div>'+ribbons+foot(t('Portfolio Edition  /  Dados sintéticos de 2026','Portfolio Edition  /  Synthetic 2026 data'));
 }
 const statement = (label, head, desc) => '<div class="statement">'+eyebrow(label)+'<h1>'+head+'</h1><p>'+desc+'</p></div>';
