@@ -30,7 +30,9 @@ test('dashboard previews, social cards, icons and reusable package are distinct'
       assert.ok(footer.includes(author) && !rest.includes(author));
       assert.ok(footer.includes('data:image/png;base64,'+photo.toString('base64')));
       assert.ok(!rest.includes(photo.toString('base64')));
-      assert.ok(footer.includes('Marketing Analytics · Digital Analytics · MarTech'));
+      const tagline = 'Marketing Analytics • Digital Analytics • MarTech • AI & Automation';
+      assert.ok(footer.replace(/<[^>]+>/g,'').replaceAll('&amp;', '&').includes(tagline));
+      assert.ok((await read(route ? 'README.en.md' : 'README.md')).toString().includes(tagline));
       assert.deepEqual([...footer.matchAll(/<\/svg> ([^<]+)<\/a>/g)].map(m=>m[1]),['GitHub','LinkedIn']);
       const svg = (await read('frontend/assets/sebrae.svg')).toString().replaceAll('\r\n','\n');
       assert.ok(page.includes(Buffer.from(svg).toString('base64')));
