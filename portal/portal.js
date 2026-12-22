@@ -79,10 +79,24 @@ screen.onpointerup = e=>{
 };
 screen.onclick = e=>{if(!swiped || !e.detail) enlarge(images[selected]); swiped=false};
 const dialog = $('dialog');
-function enlarge(img) {
-  $('#zoom-title').textContent=img.alt;
-  $('dialog img').alt=img.alt;
-  $('dialog img').src=img.src;
+const zoomImage=dialog.querySelector('img');
+const zoomPlate=dialog.querySelector('.plate');
+function drawPlate(button,host) {
+  // Isolate the original catalogue selectors and SVG IDs from the story.
+  const tree=host.shadowRoot || host.attachShadow({mode:'open'});
+  tree.replaceChildren($('#plate-styles').content.cloneNode(true),button.querySelector('template').content.cloneNode(true));
+}
+function enlarge(source) {
+  const diagram=source.hasAttribute('data-plate');
+  $('#zoom-title').textContent=diagram?source.getAttribute('aria-label'):source.alt;
+  zoomImage.hidden=diagram;
+  zoomPlate.hidden=!diagram;
+  if(diagram) drawPlate(source,zoomPlate);
+  else {
+    zoomImage.alt=source.alt;
+    // Always open the full dashboard, even when picture selected a mobile detail.
+    zoomImage.src=source.src;
+  }
   dialog.showModal();
   $('dialog div').scrollTo(0,0);
 }
@@ -111,7 +125,8 @@ function compare() {
 lab.onchange=compare;
 compare();
 for (const button of document.querySelectorAll('.diagram')) {
-  button.onclick=()=>enlarge(button.querySelector('img'));
+  drawPlate(button,button.querySelector('.plate'));
+  button.onclick=()=>enlarge(button);
 }
 for (const note of document.querySelectorAll('.definition')) {
   const origin=note.previousElementSibling;

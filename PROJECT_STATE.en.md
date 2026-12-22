@@ -12,7 +12,8 @@
 | G4.5 · Visual acceptance | [Dashboard redesign and evidence](review/RECYCLE.en.md). Human review pending. The published site remains at G3. |
 | Goal 03 · Portfolio | [Baseline daf82d1](review/PORTFOLIO.en.md). Positive review. |
 | Editorial navigation | [Timeline, footer and recording](review/TIMELINE.en.md). Awaiting visual review. Pages unchanged. |
-| Synthetic data | [Notices in the three experiences](review/NOTICES.en.md). Awaiting visual review. |
+| Synthetic data | [Notices in the three experiences](review/NOTICES.en.md). Visually approved at `138c213`. |
+| Visual assets | [Responsive diagrams and dashboard previews](review/FOCUS.en.md). Awaiting final portfolio review. |
 
 The reference is the management platform delivered on December 19, 2026. Public evidence documents the portfolio candidate. Provenance receipts remain in private custody.
 

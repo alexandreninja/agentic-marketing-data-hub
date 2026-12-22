@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
@@ -8,6 +9,12 @@ import {localize} from '../portal/english.mjs';
 const root = new URL('../', import.meta.url);
 const bytes = name => readFile(new URL(name,root));
 const read = async name => (await bytes(name)).toString('utf8').replaceAll('\r\n','\n');
+const plates=JSON.parse(await read('portal/plates.json'));
+for(const [file,hash] of Object.entries(plates.sources)){
+  if(createHash('sha256').update(await read('docs/visual/'+file)).digest('hex')!==hash)
+    throw Error('Visual source changed. Run node scripts/portal-figures.mjs');
+}
+const plateStyles=plates.css+'\n'+await read('portal/plates.css');
 const inline = (type, data) => 'data:'+type+';base64,'+Buffer.from(data).toString('base64');
 const base = 'https://alexandreninja.github.io/agentic-marketing-data-hub/';
 const icon = await read('docs/visual/dashboard.svg');
@@ -70,6 +77,12 @@ export async function renderPortal(counts,en=false) {
   const css = await read('portal/portal.css');
   const script = await read('portal/portal.js');
   const lang = en?'en':'pt';
+  const compact = async name => {
+    const png=await bytes('review/screenshots/compact-'+name+'-'+lang+'.png');
+    const w=png.readUInt32BE(16),h=png.readUInt32BE(20);
+    return '<source media="(max-width: 570px)" sizes="91vw" width="'+w+'" height="'+h+
+      '" srcset="'+inline('image/png',png)+' '+w+'w">';
+  };
   const story = stories[lang];
   const [first,last] = localize(await read('developer/portal.html'),en).split('<!-- READING -->');
   const [experiment,hubSection] = last.split('<!-- CONTINUE -->');
@@ -87,6 +100,11 @@ export async function renderPortal(counts,en=false) {
     .replace('</head>',tabIcon+sharing(false,en)+'</head>')
     .replace(/\{\{(\w+)\}\}/g,glyph)
     .replace('/* PORTAL_CSS */',()=>css+'\n'+noticeStyles)
+    .replace('/* PLATE_CSS */',()=>plateStyles)
+    .replace('<!-- COMPACT_PORTFOLIO -->',await compact('executive'))
+    .replace('<!-- COMPACT_MOVIMENTO -->',await compact('movimento'))
+    .replace('<!-- COMPACT_ATLANTICO -->',await compact('atlantico'))
+    .replace('<!-- COMPACT_DEVELOPER -->',await compact('hub'))
     .replace('/* PORTAL_JS */',()=>script)
     .replace('/* CHANNEL_COUNTS */',JSON.stringify(counts))
     .replace('SEBRAE_LOGO',inline('image/svg+xml',await read('frontend/assets/sebrae.svg')))
@@ -168,8 +186,9 @@ async function reading({chapters,glossary},lang,experiment) {
     let media='';
     if(art[i]) {
       const [name,pt,english]=art[i];
-      const src=await bytes('docs/visual/'+name+'.'+lang+'.png');
-      media='<button class="diagram" aria-haspopup="dialog"><img loading="lazy" width="'+src.readUInt32BE(16)+'" height="'+src.readUInt32BE(20)+'" alt="'+(en?english:pt)+'" src="'+inline('image/png',src)+'"><span>{{Maximize2}}</span></button>';
+      media='<button type="button" class="diagram" aria-haspopup="dialog" aria-label="'+escape(en?english:pt)+'" data-plate="'+name+'">'+
+        '<span class="plate" aria-hidden="true"></span><template>'+plates[lang][name]+'</template>'+
+        '<span class="plate-mark">{{Maximize2}}</span></button>';
     }
     if(i===2) media=experiment;
     if(i===6) media='<div class="actions"><a class="cta" href="./case'+(en?'.en':'')+'.html">'+(en?'Open the demo':'Abrir a demonstração')+' {{ArrowUpRight}}</a><a class="quiet" href="#case">'+(en?'Compare layouts':'Comparar layouts')+' {{ArrowUp}}</a></div>';

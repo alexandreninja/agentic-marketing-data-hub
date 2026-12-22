@@ -38,7 +38,7 @@ try {
       await page.screenshot({path:join(dir,'timeline-'+name+'.png')});
       await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
       await frames(page);
-      const y=Math.floor(await page.locator('footer').evaluate(el=>el.getBoundingClientRect().top));
+      const y=Math.floor(await page.locator('footer#autor').evaluate(el=>el.getBoundingClientRect().top));
       await page.screenshot({path:join(dir,'signature-'+name+'.png'),clip:{x:0,y,width,height:height-y}});
       await page.close();
     }

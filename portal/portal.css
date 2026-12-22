@@ -51,6 +51,12 @@ nav>a[aria-current] {color:var(--blue)}
 .quiet svg {color:var(--blue)}
 .showcase {width:100%;position:relative;isolation:isolate}
 .expand {display:grid;width:100%;gap:0;overflow:hidden;padding:0;border-radius:10px;box-shadow:0 16px 42px #06134655,0 0 0 1px #accdff77;touch-action:pan-y pinch-zoom;cursor:zoom-in}
+.expand picture {display:contents}
+.hub-preview picture {display:block}
+@media(max-width:570px) {
+  .expand {aspect-ratio:520/342;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+  .expand img {height:100%;min-height:0;object-fit:contain}
+}
 .expand img {grid-area:1/1;width:100%;border-radius:3px;pointer-events:none}
 figcaption {justify-content:center;display:flex;margin-top:27px;gap:8px}
 .switch,.zoom {background:var(--bg);border:1px solid var(--edge);box-shadow:0 2px 5px #28437008}
@@ -138,7 +144,10 @@ dialog div {overflow:auto;overscroll-behavior:contain}
   .pan-hint {display:flex;align-items:center;gap:8px;padding:0 18px 12px;color:var(--text);font-size:.91rem}
 }
 dialog div:focus-visible {outline-offset:-3px}
-dialog img {width:100%;min-width:940px}
+@media(max-width:570px) {
+  .hub-preview span {bottom:4px;right:4px;width:28px;height:28px;font-size:.75rem}
+}
+dialog img,dialog .plate {display:block;width:100%;min-width:940px}
 @media(max-width:400px){
   .actions {font-size:.88rem;gap:4px 14px}
   .cta {padding:11px 14px}
@@ -231,8 +240,8 @@ article>p{font-size:clamp(1.06rem,1.38vw,1.23rem);max-width:68ch;margin-top:1em}
 .definition strong{display:block;padding-right:32px;font-size:1.2rem;margin-bottom:10px}
 .definition button{position:absolute;right:10px;top:10px;width:44px;justify-content:center;font-size:1.3rem}
 .diagram{width:100%;display:block;position:relative;cursor:zoom-in;margin:24px 0 0}
-.diagram img{width:100%;border-radius:12px;box-shadow:0 0 0 1px var(--edge)}
-.diagram span{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#07293c;color:white}
+.diagram .plate{display:block;overflow:hidden;width:100%;border-radius:12px;box-shadow:0 0 0 1px var(--edge)}
+.diagram .plate-mark{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#07293c;color:white}
 #metodo{width:100%;grid-template-columns:1fr;gap:28px;padding:34px 0 0}
 #problem{font-size:clamp(1.6rem,2.3vw,2.1rem)}
 .glossary{margin-top:42px}
@@ -258,7 +267,7 @@ dd{margin:0 0 18px;color:var(--text);max-width:62ch}
   #case{padding-top:14px}
   figcaption{margin-top:16px}
   .switch button{padding-inline:7px}
-  .diagram span{top:4px;right:4px;width:28px;height:28px;font-size:.75rem}
+  .diagram .plate-mark{top:4px;right:4px;width:28px;height:28px;font-size:.75rem}
 }
 @media(prefers-reduced-motion:no-preference){
   .definition:popover-open{animation:rise .22s var(--ease)}

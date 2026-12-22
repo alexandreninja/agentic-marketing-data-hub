@@ -51,9 +51,9 @@
         <div class="client"><span class="logo" aria-hidden="true"></span><span>Plataforma de Gestão de Tráfego <b>· PANEL_NAME</b></span></div>
         <div class="laptop">
           <button class="expand" aria-label="Ampliar painel do Sebrae Rio" aria-haspopup="dialog">
-            <img width="1440" height="960" src="PORTFOLIO_PREVIEW" alt="Painel gerencial no layout Executive">
-            <img width="1440" height="960" src="MOVIMENTO_PREVIEW" alt="Painel gerencial no layout Movimento" hidden>
-            <img width="1440" height="960" src="ATLANTICO_PREVIEW" alt="Painel gerencial no layout Atlântico" hidden>
+            <picture><!-- COMPACT_PORTFOLIO --><img width="1440" height="960" src="PORTFOLIO_PREVIEW" alt="Painel gerencial no layout Executive"></picture>
+            <picture><!-- COMPACT_MOVIMENTO --><img width="1440" height="960" src="MOVIMENTO_PREVIEW" alt="Painel gerencial no layout Movimento" hidden></picture>
+            <picture><!-- COMPACT_ATLANTICO --><img width="1440" height="960" src="ATLANTICO_PREVIEW" alt="Painel gerencial no layout Atlântico" hidden></picture>
           </button>
         </div>
         <figcaption>
@@ -117,7 +117,7 @@
           </div>
         </div>
         <button class="hub-preview" aria-haspopup="dialog" aria-label="Ampliar prévia do Hub">
-          <img width="1440" height="1000" loading="lazy" src="DEVELOPER_PREVIEW" alt="Visão geral do Agentic Marketing Data Hub com dados sintéticos">
+          <picture><!-- COMPACT_DEVELOPER --><img width="1440" height="1000" loading="lazy" src="DEVELOPER_PREVIEW" alt="Visão geral do Agentic Marketing Data Hub com dados sintéticos"></picture>
           <span>{{Maximize2}}</span>
         </button>
       </div>
@@ -138,10 +138,11 @@
     <a class="to-top" href="#topo" aria-label="Topo" title="Topo">{{ArrowUp}}</a>
   </div>
 </footer>
+<template id="plate-styles"><style>/* PLATE_CSS */</style></template>
 <dialog aria-labelledby="zoom-title">
   <header><h2 id="zoom-title"></h2><button aria-label="Fechar prévia" autofocus>{{X}}</button></header>
   <p class="pan-hint" id="pan-hint">{{MoveHorizontal}} Arraste para os lados ou use as setas para ver o painel.</p>
-  <div tabindex="0" role="region" aria-label="Imagem ampliada com rolagem" aria-describedby="pan-hint"><img alt=""></div>
+  <div tabindex="0" role="region" aria-label="Imagem ampliada com rolagem" aria-describedby="pan-hint"><img alt=""><span class="plate" hidden></span></div>
 </dialog>
 <script>
 const counts = /* CHANNEL_COUNTS */;

@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "visibility": "portfolio",
   "historicalBasis": {
     "delivery": "2026-12-19",
@@ -16,8 +16,8 @@
     "preservedCheckpoint": "eeba5110287e2455a37a7cd0fd7c2753e11ebd96",
     "publishedBaseline": "986459c199fd7f84ba2857207f0f1fe657494a33",
     "integrationBranch": "codex/portfolio-experience",
-    "gate": "Synthetic data notices awaiting visual approval",
-    "previousCandidate": "7057dad8273c0e3d319cc2641230824343687811",
+    "gate": "Responsive figures awaiting visual approval",
+    "previousCandidate": "138c2139294f3ca439e42b1029114bf7cf466f07",
     "timeline": "review/timeline.json",
     "timelineCapture": "review/timeline-capture.json",
     "recording": "review/timeline.webm",
@@ -32,8 +32,8 @@
     "dataSeed": 814713,
     "buildManifest": "dist/manifest.json",
     "sanitizationManifest": "review/sanitization.json",
-    "review": "review/NOTICES.md",
-    "previousReview": "review/TIMELINE.md",
+    "review": "review/FOCUS.md",
+    "previousReview": "review/NOTICES.md",
     "browserResults": "review/browser-results.json",
     "integratedBrowserResults": "review/browser-editions.json",
     "distribution": {
@@ -69,6 +69,9 @@
       "tests/archive.test.mjs",
       "tests/reuse.test.mjs",
       "tests/reading.mjs",
+      "tests/visual-render.mjs",
+      "scripts/portal-figures.mjs",
+      "scripts/portal-previews.mjs",
       "tests/notices.mjs",
       "tests/timeline.mjs",
       "tests/timeline-evidence.mjs",
@@ -106,7 +109,7 @@
       "en"
     ],
     "languageResults": "review/languages.json",
-    "reviewEnglish": "review/RECYCLE.en.md",
+    "reviewEnglish": "review/FOCUS.en.md",
     "handoffEnglish": "docs/visual/README.en.md"
   }
 }

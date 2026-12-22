@@ -25,7 +25,7 @@ test('dashboard previews, social cards, icons and reusable package are distinct'
     assert.equal(digest(photo),'2c74e58dafa06be8aecea2bd4a9183c748eac7da8b6233272366f47c929abc4a');
     const author = 'Alexandre Carvalho Ribeiro Costa';
     if (route !== 'developer/') {
-      const footer = page.match(/<footer\b[^>]*>[\s\S]+?<\/footer>/)[0];
+      const footer = page.match(/<footer\b[^>]*id="autor"[^>]*>[\s\S]+?<\/footer>/)[0];
       const rest = page.replace(footer,'');
       assert.ok(footer.includes(author) && rest.split('</head>')[0].includes(author));
       assert.ok(!rest.match(/<header class="mast">[\s\S]*?<\/header>/)[0].includes(author));
@@ -57,6 +57,26 @@ test('dashboard previews, social cards, icons and reusable package are distinct'
     assert.doesNotMatch(name,/avatar|portrait|monogram|thumbnail|portal/);
     const text = Buffer.from(bytes).toString();
     assert.ok(!text.includes(mark),name);
+  }
+});
+
+test('both offline stories include six native scenes and four mobile dashboard details', async () => {
+  const scenes=JSON.parse(await read('portal/plates.json'));
+  for(const lang of ['pt','en']){
+    const html=(await read(lang==='pt'?'dist/index.html':'dist/index.en.html')).toString();
+    assert.equal((html.match(/data-plate=/g)||[]).length,6);
+    for(const name of ['sheet','stack','architecture','engineering','agents','adapt']){
+      const scene=scenes[lang][name];
+      assert.ok(html.includes('<template>'+scene+'</template>'));
+      assert.match(scene,/<h1>/);
+      assert.doesNotMatch(scene,/<(img|script|iframe|canvas|image)\b|data:image/i);
+      assert.ok(!html.includes((await read('docs/visual/'+name+'.'+lang+'.png')).toString('base64')));
+    }
+    assert.match(scenes[lang].engineering,/<svg\b/);
+    for(const name of ['executive','movimento','atlantico','hub']){
+      const png=await read('review/screenshots/compact-'+name+'-'+lang+'.png');
+      assert.ok(html.includes('srcset="data:image/png;base64,'+png.toString('base64')+' 1040w"'));
+    }
   }
 });
 

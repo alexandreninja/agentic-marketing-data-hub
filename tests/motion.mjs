@@ -49,6 +49,8 @@ try {
     const box=await page.locator('.expand').boundingBox();
     const session=await page.context().newCDPSession(page);
     for (const [type,x] of [['touchStart',.8],['touchMove',.45],['touchMove',.2],['touchEnd',0]]) {
+      // A zero-duration CDP fling can suppress the next tap's click in Chrome.
+      if(type!=='touchStart') await page.waitForTimeout(type==='touchEnd'?150:90);
       await session.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x:box.x+box.width*x,y:box.y+box.height/2}]:[]});
     }
     assert.equal(await page.locator('.switch [aria-pressed=true]').innerText(),'Atlântico');
@@ -125,7 +127,7 @@ try {
       await pause(1100);
     }
   }
-  await page.locator('footer').evaluate(el=>el.scrollIntoView({behavior:'smooth'}));
+  await page.locator('footer#autor').evaluate(el=>el.scrollIntoView({behavior:'smooth'}));
   await pause(1650);
   assert.deepEqual(await page.locator('footer a:not(.to-top)').allInnerTexts(),['GitHub','LinkedIn']);
   await page.locator('footer a').first().hover();
