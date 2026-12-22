@@ -5,7 +5,9 @@
 > [!WARNING]
 > **Dados integralmente fictícios.** Todos os investimentos, campanhas, conversões e indicadores são sintéticos. Use este exemplo para estudar e testar a metodologia. O HTML incorpora a base inteira e permite sua leitura offline.
 
-Baixe o **Código reutilizável** no menu **Reutilizar** do Hub e extraia o ZIP em uma pasta vazia. Execute os comandos nessa pasta. O pacote contém o painel genérico, o código e as instruções necessárias. Você pode trabalhar com ou sem um agente de IA.
+Se duas fontes contam a mesma venda, que registro deve orientar a sua decisão? Antes de escolher uma tecnologia, descreva um caso fictício ao seu agente. Peça que compare as regras das fontes e avalie se vale usar o Hub inteiro, adaptar um componente ou seguir outro caminho. Aprove a proposta antes de implementar.
+
+Para testar a referência, baixe o **Código reutilizável** no menu **Reutilizar** do Hub e extraia o ZIP em uma pasta vazia. Execute os comandos nessa pasta. O pacote contém o painel genérico, o código e as instruções necessárias. Você pode trabalhar com ou sem um agente de IA.
 
 ## Estudar
 

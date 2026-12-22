@@ -225,14 +225,14 @@
     "adapt.pt.png": {
       "width": 1600,
       "height": 900,
-      "bytes": 111360,
-      "sha256": "384d373fc225c6b1fe27dd47c9ac4db1f4ae7deb32ec3db4f292d43da4218f06"
+      "bytes": 121908,
+      "sha256": "0a4bb5e77dbb43535c0bd2e9c3dfb082a90148b7865e5dbfc070291f5a0cd13b"
     },
     "adapt.en.png": {
       "width": 1600,
       "height": 900,
-      "bytes": 114437,
-      "sha256": "23c0542497b416d397ed3cfff68f293464d21b0690a9d84b0e9e4ae9d205672c"
+      "bytes": 115689,
+      "sha256": "72565cff6404b9daaf9a6aea20787c40f1ac68dde587d35cf66cb441079c908c"
     },
     "evolution.pt.png": {
       "width": 1600,

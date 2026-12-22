@@ -96,13 +96,24 @@
         "title": "Do case ao conhecimento compartilhado",
         "paragraphs": [
           "Hoje, quando volto à pergunta da planilha, consigo mostrar o investimento de um evento e explicar quais inscrições entraram na conta. Para saber quanto custou trazer cada participante, ainda preciso conferir a presença.",
-          "Foi desse trabalho que extraí o Agentic Marketing Data Hub. Na edição genérica, você pode estudar os cálculos, adaptar uma fonte ou construir sua própria plataforma com a ajuda do seu agente de IA. A primeira decisão continua sendo sua. O que conta como resultado no seu negócio?",
-          "Para 2027, minha proposta é atualizar os dados todos os dias. Antes, preciso validar se as mesmas regras funcionam à medida que chegam novos registros."
+          "Para 2027, minha proposta é atualizar os dados todos os dias. Antes, preciso validar se as mesmas regras funcionam à medida que chegam novos registros.",
+          "Se duas plataformas atribuem a si a mesma venda e seu CRM registra um único pedido, qual número orienta o investimento? Ao integrar sistemas no Sebrae Rio, aprendi a conferir primeiro o que cada fonte contava."
         ],
         "terms": [
           "independence",
           "spec"
-        ]
+        ],
+        "discovery": {
+          "heading": "Antes de baixar o ZIP",
+          "label": "Investigue seu problema com seu agente de IA",
+          "bridge": "No Agentic Marketing Data Hub, compartilho meus aprendizados, o passo a passo e o código genérico para você investigar seu caso com seu agente de IA. O Hub pode atender à sua necessidade por inteiro, resolver uma parte ou servir de referência para outra solução.",
+          "intro": "Envie este pedido ao seu agente. Use exemplos fictícios para explicar onde os registros divergem.",
+          "paragraphs": [
+            "Estude o Agentic Marketing Data Hub em https://github.com/alexandreninja/agentic-marketing-data-hub. Leia o README, a especificação (MASTER_SPEC.md), o passo a passo (docs/tour.md) e a tutoria (docs/guide.md). Examine o código genérico e seus testes. Explique o que aprendeu sobre conciliação e contagem. Avise se algum material estiver inacessível.",
+            "Pergunte qual decisão preciso tomar, que sistemas uso, onde os dados divergem e quais regras, permissões e restrições se aplicam. Use só exemplos fictícios. Não solicite dados pessoais ou credenciais.",
+            "Compare alternativas tecnológicas. Explique o que posso reutilizar ou adaptar, o que exige outra abordagem e por quê. Apresente um plano com cálculos determinísticos, testes, critérios de aceite, rastreabilidade e controles de acesso e retenção. Aguarde minha aprovação antes de implementar."
+          ]
+        }
       }
     ],
     "glossary": {
@@ -297,13 +308,24 @@
         "title": "Sharing what I learned",
         "paragraphs": [
           "When I return to the question behind the spreadsheet, I can now trace spending on an event and explain which registrations count. To work out the cost per attendee, I still need to check attendance.",
-          "I drew on that work to build the Agentic Marketing Data Hub. In the standalone edition, you can study the calculations, adapt a source or build your own platform with your AI agent. The first decision is yours. What counts as a result in your business?",
-          "For 2027, I’m proposing daily updates. I first need to verify that the same rules hold as new records arrive."
+          "For 2027, I’m proposing daily updates. I first need to verify that the same rules hold as new records arrive.",
+          "If two ad platforms claim the same sale and your CRM shows one order, which number should guide your spending? When I brought data from different systems together at Sebrae Rio, I learned to check what each source counted first."
         ],
         "terms": [
           "independence",
           "spec"
-        ]
+        ],
+        "discovery": {
+          "heading": "Before downloading the ZIP",
+          "label": "Explore your problem with your AI agent",
+          "bridge": "In the Agentic Marketing Data Hub, I share what I learned, the walkthrough and the generic code so you can explore your own problem with your AI agent. The Hub might meet all your needs, address one part of the problem or guide you toward a different solution.",
+          "intro": "Share this prompt with your agent. Use fictional examples to explain where the records differ.",
+          "paragraphs": [
+            "Study the Agentic Marketing Data Hub at https://github.com/alexandreninja/agentic-marketing-data-hub. Read the README, the specification (MASTER_SPEC.en.md), the walkthrough (docs/tour.en.md) and the tutorial (docs/guide.en.md). Examine the generic code and tests. Explain what you learned about reconciliation and counting. Tell me if you cannot access a source.",
+            "Ask what decision I need to make, which systems I use, where the data diverges and what rules, permissions and constraints apply. Use fictional examples only. Never request personal data or credentials.",
+            "Compare technology options. Explain what I could reuse or adapt, what needs a different approach and why. Propose a plan with deterministic calculations, tests, acceptance criteria, traceability, access controls and retention rules. Wait for my approval before implementing anything."
+          ]
+        }
       }
     ],
     "glossary": {

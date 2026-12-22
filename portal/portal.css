@@ -244,6 +244,7 @@ article>p{font-size:clamp(1.06rem,1.38vw,1.23rem);max-width:68ch;margin-top:1em}
 .diagram .plate-mark{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#07293c;color:white}
 #metodo{width:100%;grid-template-columns:1fr;gap:28px;padding:34px 0 0}
 #problem{font-size:clamp(1.6rem,2.3vw,2.1rem)}
+.agent-prompt{overflow-wrap:anywhere;user-select:all;border-left:3px solid var(--blue);padding-left:1em}
 .glossary{margin-top:42px}
 .glossary summary{font-size:1.3rem}
 dt{font-weight:700}

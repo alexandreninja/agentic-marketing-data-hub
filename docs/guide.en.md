@@ -174,13 +174,15 @@ Extract `databuilder-source.zip` from the downloaded candidate, then open its RE
 
 ## Tutoring
 
+If you are still investigating why two systems disagree, try the [discovery prompt](../README.en.md#before-downloading-the-zip) before choosing a technology or downloading code.
+
 Share only the public files with an AI assistant. Try this prompt.
 
 > Read this guide, `data/model.mjs` and `tests/model.test.mjs`. Tell me if you cannot access a file. Walk me through the registrations example one filter at a time. Ask me to identify the numerator, denominator and unit before showing the answer. Check the result against the synthetic API or show me how to verify it myself. Finish with the example of zero versus unavailable values. Distinguish verified facts from hypotheses and never request credentials or real data.
 
 ### From the demo to your first adapter
 
-![Hub tutoring workflow for mapping a source, adapting components and verifying the results](visual/adapt.en.png)
+![Two channels claim one sale. Compare rules and options before proposing a test.](visual/adapt.en.png)
 
 Start with the question your new source must answer. Monthly campaign totals can support spend analysis. Counting distinct leads across channels requires evidence at the person–initiative level.
 

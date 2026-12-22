@@ -33,7 +33,8 @@ const copy = {
   'Base sintética de 2026 · Uma pessoa pode participar de várias iniciativas.':'Synthetic 2026 data · One person can participate in several initiatives.',
   'Engenharia compartilhada':'Shared engineering',
   'Quer construir sua própria solução de <em>Marketing Intelligence?</em>':'Want to build your own <em>marketing intelligence solution?</em>',
-  'O Hub é a versão independente da engenharia de mensuração desenvolvida para o Sebrae Rio. O pacote reúne um painel em React, o motor de cálculo e uma API local de leitura.':'The Hub is a standalone version of the measurement system developed for Sebrae Rio. The package includes a React dashboard, the calculation engine and a local read-only API.',
+  'Quando os números dos seus sistemas divergem, que decisão fica em dúvida? Comece por ela. Na edição genérica, compartilho o painel em React, o motor de cálculo e a API local para você avaliar o que faz sentido aproveitar.':'When your systems disagree, what decision becomes harder to make? Start there. I share a React dashboard, the calculation engine and a local API in the generic edition so you can assess what fits.',
+  'Pedido para seu agente antes do download':'Prompt for your agent before downloading',
   'Experimentar o Hub':'Try the Hub',
   'Como adaptar para minha equipe?':'How can I adapt it for my team?',
   'Comece pela base sintética e rode os testes do ZIP. Personalize cores e componentes. Para conectar outra fonte, implemente um adaptador e valide unidades, cobertura e deduplicação. Os modelos de infraestrutura exigem configuração própria.':'Start with the synthetic data and run the tests in the ZIP. Customize colors and components. To connect another source, implement an adapter and check units, coverage and deduplication. The infrastructure templates require configuration.',
@@ -54,7 +55,7 @@ const copy = {
   './developer/':'./developer/?lang=en',
   'docs/guide.md#indicadores':'docs/guide.en.md#metrics',
   'docs/guide.md#tutoria':'docs/guide.en.md#tutoring',
-  'tree/codex/portfolio-experience#readme':'blob/codex/portfolio-experience/README.en.md'
+  'tree/codex/hub-reader#readme':'blob/codex/hub-reader/README.en.md'
 };
 const frame = {
   'Demonstração da Plataforma de Gestão de Tráfego do Sebrae Rio':'Sebrae Rio paid media management dashboard demo',

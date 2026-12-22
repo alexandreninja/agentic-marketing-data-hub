@@ -34,7 +34,16 @@ test('dashboard previews, social cards, icons and reusable package are distinct'
       assert.ok(!rest.includes(photo.toString('base64')));
       const tagline = 'Marketing Analytics • Digital Analytics • MarTech • AI & Automation';
       assert.ok(footer.replace(/<[^>]+>/g,'').replaceAll('&amp;', '&').includes(tagline));
-      assert.ok((await read(route ? 'README.en.md' : 'README.md')).toString().includes(tagline));
+      const readme = (await read(route ? 'README.en.md' : 'README.md')).toString();
+      assert.ok(readme.includes(tagline));
+      assert.ok(readme.includes(']('+base+route+'#author)') && footer.includes('id="author"'));
+      assert.doesNotMatch(readme, /\]\(https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/[^)]*#author\)/);
+      const {discovery} = JSON.parse(await read('portal/story.json'))[route?'en':'pt'].chapters[7];
+      assert.ok(page.includes('href="#discovery"') && page.includes('id="discovery"'));
+      for (const text of [discovery.bridge, ...discovery.paragraphs]) {
+        assert.ok(readme.includes(text) && readme.indexOf(text) < readme.indexOf('databuilder-source.zip'));
+        assert.ok(page.includes(text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')));
+      }
       assert.deepEqual([...footer.matchAll(/<\/svg> ([^<]+)<\/a>/g)].map(m=>m[1]),['GitHub','LinkedIn']);
       const svg = (await read('frontend/assets/sebrae.svg')).toString().replaceAll('\r\n','\n');
       assert.ok(page.includes(Buffer.from(svg).toString('base64')));

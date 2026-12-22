@@ -6,7 +6,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 const file = name => new URL('../' + name, import.meta.url);
 const story = JSON.parse(await readFile(file('portal/story.json'), 'utf8'));
 const live = 'https://alexandreninja.github.io/agentic-marketing-data-hub/portfolio/';
-const local = 'http://127.0.0.1:8787/agentic-marketing-data-hub/';
+const portal = new URL('../', live).href;
 const author = 'Alexandre Carvalho Ribeiro Costa';
 const tagline = 'Marketing Analytics • Digital Analytics • MarTech • AI & Automation';
 const slug = text => '#' + text.toLowerCase().replace(/[^\p{L}\p{N} -]/gu, '').replaceAll(' ', '-');
@@ -15,6 +15,7 @@ const details = (title, body) => `<details>\n<summary><strong>${title}</strong><
 
 function render(lang) {
   const {warning, chapters, glossary} = story[lang];
+  const {discovery} = chapters[7];
   const en = lang === 'en';
   const t = (pt, english) => en ? english : pt;
   const suffix = t('.md', '.en.md');
@@ -172,11 +173,19 @@ ${notes(7)}
 
 ${chapter(8)}
 
+${discovery.bridge}
+
+### ${discovery.heading}
+
+${discovery.intro}
+
+${details(discovery.label, discovery.paragraphs.map(p => '> ' + p).join('\n>\n'))}
+
 ### ${t('Como reutilizar', 'Reuse the dashboard')}
 
 ${link(image('editions', t('Painel independente do Agentic Marketing Data Hub com indicadores sintéticos.', 'The standalone Agentic Marketing Data Hub with synthetic metrics.')),reuse)}
 
-${t('Para trabalhar com seu agente, extraia **apenas** `databuilder-source.zip` do [artefato da candidata]', 'To work with your agent, extract **only** `databuilder-source.zip` from the [candidate artifact]')}(${reproduction})${t(' em uma pasta vazia. Comece pelo README do pacote e pelo [pedido para o agente]', ' into an empty folder. Start with the package README and its [prompt for your agent]')}(${reuse}${t('#pedido-para-o-seu-agente', '#prompt-for-your-agent')}).
+${t('Para testar a implementação, extraia **apenas** `databuilder-source.zip` do [artefato da candidata]', 'To test the implementation, extract **only** `databuilder-source.zip` from the [candidate artifact]')}(${reproduction})${t(' em uma pasta vazia. Comece pelo README do pacote e pelo [pedido para o agente]', ' into an empty folder. Start with the package README and its [prompt for your agent]')}(${reuse}${t('#pedido-para-o-seu-agente', '#prompt-for-your-agent')}).
 
 ${t(`1. [Estudar](${reuse}#estudar) — confira o mesmo indicador no navegador, na API e no replay SQL.
 2. [Adaptar](${reuse}#adaptar) — acrescente o formulário fictício e teste uma inscrição repetida.
@@ -202,7 +211,7 @@ ${chapters.map(({title, terms}, i) => '- ' + link(String(i + 1) + '. ' + terms.m
 
 **${author}**<br>
 ${tagline}<br>
-[GitHub](https://github.com/alexandreninja) · [LinkedIn](https://www.linkedin.com/in/alexandrecarvalhoribeirocosta/) · [${t('Perfil no portal local', 'Profile in the local portal')}](${local}index${t('', '.en')}.html#author)
+[GitHub](https://github.com/alexandreninja) · [LinkedIn](https://www.linkedin.com/in/alexandrecarvalhoribeirocosta/) · [${t('Perfil no portfólio', 'Portfolio profile')}](${portal}${t('', 'index.en.html')}#author)
 `;
 }
 

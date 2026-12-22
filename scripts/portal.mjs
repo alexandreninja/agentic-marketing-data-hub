@@ -190,10 +190,15 @@ async function reading({chapters,glossary},lang,experiment) {
         '<span class="plate" aria-hidden="true"></span><template>'+plates[lang][name]+'</template>'+
         '<span class="plate-mark">{{Maximize2}}</span></button>';
     }
+    if(c.discovery) {
+      const {label,intro,paragraphs}=c.discovery;
+      media='<details id="discovery"><summary>'+escape(label)+' {{ChevronDown}}</summary>'+
+        '<p>'+escape(intro)+'</p><div class="agent-prompt">'+paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')+'</div></details>'+media;
+    }
     if(i===2) media=experiment;
     if(i===6) media='<div class="actions"><a class="cta" href="./case'+(en?'.en':'')+'.html">'+(en?'Open the demo':'Abrir a demonstração')+' {{ArrowUpRight}}</a><a class="quiet" href="#case">'+(en?'Compare layouts':'Comparar layouts')+' {{ArrowUp}}</a></div>';
     return '<article tabindex="-1" aria-labelledby="heading-'+(i+1)+'" id="chapter-'+(i+1)+'"><div class="chapter-label">'+num(i)+' &nbsp; / &nbsp; '+acts[act]+'</div>'+
-      '<h2 id="heading-'+(i+1)+'">'+escape(c.title)+'</h2>'+c.paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')+
+      '<h2 id="heading-'+(i+1)+'">'+escape(c.title)+'</h2>'+c.paragraphs.concat(c.discovery ? [c.discovery.bridge] : []).map(p=>'<p>'+escape(p)+'</p>').join('')+
       '<div class="notes" role="group" aria-label="'+(en?'Concept notes':'Notas conceituais')+'">'+terms+'</div>'+media+'</article>';
   }));
   return '<section id="story" class="frame"><aside class="contents"><h2>'+(en?'In this story':'Neste case')+'</h2>'+index+'</aside><div class="chapters">'+blocks.join('')+

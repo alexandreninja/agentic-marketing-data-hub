@@ -174,13 +174,15 @@ Extraia o arquivo `databuilder-source.zip` do candidato baixado e abra seu READM
 
 ## Tutoria
 
+Se você ainda está investigando uma divergência entre sistemas, use o [pedido de diagnóstico](../README.md#antes-de-baixar-o-zip) antes de escolher uma tecnologia ou baixar o código.
+
 Para estudar o case com um assistente de IA, compartilhe apenas os arquivos públicos. Use este pedido como ponto de partida.
 
 > Leia este guia, `data/model.mjs` e `tests/model.test.mjs`. Se algum arquivo estiver inacessível, diga qual falta. Guie-me pelo exemplo de Inscrições, um filtro por vez. Peça que eu identifique o numerador, o denominador e a unidade antes de mostrar a resposta. Confira o resultado na API sintética ou explique como eu posso verificá-lo. Encerre com o exemplo de zero e indisponibilidade. Diferencie o que você verificou de uma hipótese e não solicite credenciais nem dados reais.
 
 ### Da demonstração ao seu primeiro adaptador
 
-![Tutoria do Hub com etapas para mapear uma fonte, adaptar os componentes e verificar os resultados](visual/adapt.pt.png)
+![Uma venda atribuída a dois canais. Compare regras e alternativas antes de propor um teste.](visual/adapt.pt.png)
 
 Comece com uma pergunta que a nova fonte precisa responder. Se ela entrega apenas totais mensais de uma campanha, é possível avaliar o investimento por período, mas faltam os registros por pessoa e iniciativa para calcular leads distintos entre canais.
 

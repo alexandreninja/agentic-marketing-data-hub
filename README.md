@@ -246,15 +246,32 @@ Na demonstração, escolha Inscrições em Objetivo e abra Resultados. Compare a
 
 Hoje, quando volto à pergunta da planilha, consigo mostrar o investimento de um evento e explicar quais inscrições entraram na conta. Para saber quanto custou trazer cada participante, ainda preciso conferir a presença.
 
-Foi desse trabalho que extraí o Agentic Marketing Data Hub. Na edição genérica, você pode estudar os cálculos, adaptar uma fonte ou construir sua própria plataforma com a ajuda do seu agente de IA. A primeira decisão continua sendo sua. O que conta como resultado no seu negócio?
-
 Para 2027, minha proposta é atualizar os dados todos os dias. Antes, preciso validar se as mesmas regras funcionam à medida que chegam novos registros.
+
+Se duas plataformas atribuem a si a mesma venda e seu CRM registra um único pedido, qual número orienta o investimento? Ao integrar sistemas no Sebrae Rio, aprendi a conferir primeiro o que cada fonte contava.
+
+No Agentic Marketing Data Hub, compartilho meus aprendizados, o passo a passo e o código genérico para você investigar seu caso com seu agente de IA. O Hub pode atender à sua necessidade por inteiro, resolver uma parte ou servir de referência para outra solução.
+
+### Antes de baixar o ZIP
+
+Envie este pedido ao seu agente. Use exemplos fictícios para explicar onde os registros divergem.
+
+<details>
+<summary><strong>Investigue seu problema com seu agente de IA</strong></summary>
+
+> Estude o Agentic Marketing Data Hub em https://github.com/alexandreninja/agentic-marketing-data-hub. Leia o README, a especificação (MASTER_SPEC.md), o passo a passo (docs/tour.md) e a tutoria (docs/guide.md). Examine o código genérico e seus testes. Explique o que aprendeu sobre conciliação e contagem. Avise se algum material estiver inacessível.
+>
+> Pergunte qual decisão preciso tomar, que sistemas uso, onde os dados divergem e quais regras, permissões e restrições se aplicam. Use só exemplos fictícios. Não solicite dados pessoais ou credenciais.
+>
+> Compare alternativas tecnológicas. Explique o que posso reutilizar ou adaptar, o que exige outra abordagem e por quê. Apresente um plano com cálculos determinísticos, testes, critérios de aceite, rastreabilidade e controles de acesso e retenção. Aguarde minha aprovação antes de implementar.
+
+</details>
 
 ### Como reutilizar
 
 [![Painel independente do Agentic Marketing Data Hub com indicadores sintéticos.](docs/visual/editions.pt.png)](developer/REUSE.md)
 
-Para trabalhar com seu agente, extraia **apenas** `databuilder-source.zip` do [artefato da candidata](docs/guide.md#reprodução) em uma pasta vazia. Comece pelo README do pacote e pelo [pedido para o agente](developer/REUSE.md#pedido-para-o-seu-agente).
+Para testar a implementação, extraia **apenas** `databuilder-source.zip` do [artefato da candidata](docs/guide.md#reprodução) em uma pasta vazia. Comece pelo README do pacote e pelo [pedido para o agente](developer/REUSE.md#pedido-para-o-seu-agente).
 
 1. [Estudar](developer/REUSE.md#estudar) — confira o mesmo indicador no navegador, na API e no replay SQL.
 2. [Adaptar](developer/REUSE.md#adaptar) — acrescente o formulário fictício e teste uma inscrição repetida.
@@ -291,4 +308,4 @@ Abra as notas de cada capítulo para consultar estes termos em contexto.
 
 **Alexandre Carvalho Ribeiro Costa**<br>
 Marketing Analytics • Digital Analytics • MarTech • AI & Automation<br>
-[GitHub](https://github.com/alexandreninja) · [LinkedIn](https://www.linkedin.com/in/alexandrecarvalhoribeirocosta/) · [Perfil no portal local](http://127.0.0.1:8787/agentic-marketing-data-hub/index.html#author)
+[GitHub](https://github.com/alexandreninja) · [LinkedIn](https://www.linkedin.com/in/alexandrecarvalhoribeirocosta/) · [Perfil no portfólio](https://alexandreninja.github.io/agentic-marketing-data-hub/#author)

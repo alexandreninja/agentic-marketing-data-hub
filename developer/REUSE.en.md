@@ -5,7 +5,9 @@
 > [!WARNING]
 > **All data is fictional.** Spend, campaigns, conversions and metrics are synthetic. Use this example to study and test the methodology. The HTML embeds the entire dataset, which anyone with the file can read offline.
 
-Download **Reusable code** from the Hub’s **Reuse** menu and extract the ZIP into an empty folder. Run the commands there. The package contains the generic dashboard, source code and instructions. You can work with or without an AI assistant.
+If two sources count the same sale, which record should guide your decision? Before choosing a technology, describe a fictional example to your agent. Ask it to compare the rules behind each source and assess whether to use the whole Hub, adapt one component or take another approach. Review and approve the proposal before implementation.
+
+To test the baseline, download **Reusable code** from the Hub’s **Reuse** menu and extract the ZIP into an empty folder. Run the commands there. The package contains the generic dashboard, source code and instructions. You can work with or without an AI assistant.
 
 ## Study
 

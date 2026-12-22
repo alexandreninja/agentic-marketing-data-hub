@@ -246,15 +246,32 @@ In the demo, set Objective to Registrations and open Results. Compare the ad res
 
 When I return to the question behind the spreadsheet, I can now trace spending on an event and explain which registrations count. To work out the cost per attendee, I still need to check attendance.
 
-I drew on that work to build the Agentic Marketing Data Hub. In the standalone edition, you can study the calculations, adapt a source or build your own platform with your AI agent. The first decision is yours. What counts as a result in your business?
-
 For 2027, I’m proposing daily updates. I first need to verify that the same rules hold as new records arrive.
+
+If two ad platforms claim the same sale and your CRM shows one order, which number should guide your spending? When I brought data from different systems together at Sebrae Rio, I learned to check what each source counted first.
+
+In the Agentic Marketing Data Hub, I share what I learned, the walkthrough and the generic code so you can explore your own problem with your AI agent. The Hub might meet all your needs, address one part of the problem or guide you toward a different solution.
+
+### Before downloading the ZIP
+
+Share this prompt with your agent. Use fictional examples to explain where the records differ.
+
+<details>
+<summary><strong>Explore your problem with your AI agent</strong></summary>
+
+> Study the Agentic Marketing Data Hub at https://github.com/alexandreninja/agentic-marketing-data-hub. Read the README, the specification (MASTER_SPEC.en.md), the walkthrough (docs/tour.en.md) and the tutorial (docs/guide.en.md). Examine the generic code and tests. Explain what you learned about reconciliation and counting. Tell me if you cannot access a source.
+>
+> Ask what decision I need to make, which systems I use, where the data diverges and what rules, permissions and constraints apply. Use fictional examples only. Never request personal data or credentials.
+>
+> Compare technology options. Explain what I could reuse or adapt, what needs a different approach and why. Propose a plan with deterministic calculations, tests, acceptance criteria, traceability, access controls and retention rules. Wait for my approval before implementing anything.
+
+</details>
 
 ### Reuse the dashboard
 
 [![The standalone Agentic Marketing Data Hub with synthetic metrics.](docs/visual/editions.en.png)](developer/REUSE.en.md)
 
-To work with your agent, extract **only** `databuilder-source.zip` from the [candidate artifact](docs/guide.en.md#reproduction) into an empty folder. Start with the package README and its [prompt for your agent](developer/REUSE.en.md#prompt-for-your-agent).
+To test the implementation, extract **only** `databuilder-source.zip` from the [candidate artifact](docs/guide.en.md#reproduction) into an empty folder. Start with the package README and its [prompt for your agent](developer/REUSE.en.md#prompt-for-your-agent).
 
 1. [Study](developer/REUSE.en.md#study) — check the same metric in the browser, API and SQL replay.
 2. [Adapt](developer/REUSE.en.md#adapt) — add the fictional form and test a repeated registration.
@@ -291,4 +308,4 @@ Open the notes in each chapter to read these terms in context.
 
 **Alexandre Carvalho Ribeiro Costa**<br>
 Marketing Analytics • Digital Analytics • MarTech • AI & Automation<br>
-[GitHub](https://github.com/alexandreninja) · [LinkedIn](https://www.linkedin.com/in/alexandrecarvalhoribeirocosta/) · [Profile in the local portal](http://127.0.0.1:8787/agentic-marketing-data-hub/index.en.html#author)
+[GitHub](https://github.com/alexandreninja) · [LinkedIn](https://www.linkedin.com/in/alexandrecarvalhoribeirocosta/) · [Portfolio profile](https://alexandreninja.github.io/agentic-marketing-data-hub/index.en.html#author)
