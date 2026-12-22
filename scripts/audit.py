@@ -87,6 +87,9 @@ for file in paths:
     path = ROOT / file
     if path.is_symlink() or not path.is_file():
         failures.append(file + ": link_or_missing")
+    elif file == "portal/perfil-2026.png.webp":
+        if sha256(path.read_bytes()).hexdigest() != "2c74e58dafa06be8aecea2bd4a9183c748eac7da8b6233272366f47c929abc4a":
+            failures.append(file + ": portrait_changed")
     elif file in ALLOWED_BINARY:
         family = "Figtree" if "Figtree" in file else "Alegreya"
         if file.endswith(".otf"):
@@ -99,7 +102,7 @@ for file in paths:
         info = json.loads((ROOT / "docs/visual/tour.json").read_text(encoding="utf-8"))[path.name]
         if not data.startswith(b"GIF89a") or data[-1:] != b";" or sha256(data).hexdigest() != info["sha256"]:
             failures.append(file + ": invalid_animation")
-    elif re.fullmatch(r"portal/avatar\.png|review/screenshots/((before|previous)/)?[a-z-]+\.png|docs/visual/([a-z-]+\.(pt|en)|icon-(16|32|48|180|192|512))\.png", file):
+    elif re.fullmatch(r"review/screenshots/((before|previous)/)?[a-z-]+\.png|docs/visual/([a-z-]+\.(pt|en)|icon-(16|32|48|180|192|512))\.png", file):
         if not path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
             failures.append(file + ": invalid_png")
         if b"eXIf" in path.read_bytes() or b"iTXt" in path.read_bytes():
@@ -114,7 +117,11 @@ for file in paths:
 manifest = json.loads((DIST / "manifest.json").read_text(encoding="utf-8"))
 dataset = json.loads((DIST / "synthetic.json").read_text(encoding="utf-8"))
 institutional = re.compile(r"sebrae|campuni|figtree|alegreyasans|cloudpages", re.I)
-forbidden_files = re.compile(r"^(frontend|review)/|portfolio\.html|\.(otf|ttf|woff2|jpeg|png|zip)$", re.I)
+forbidden_files = re.compile(r"^(frontend|review)/|portfolio\.html|\.(otf|ttf|woff2|jpe?g|webp|png|zip)$", re.I)
+declared = set(manifest["artifacts"]) | {"manifest.json", ".nojekyll"}
+for path in DIST.rglob("*"):
+    if path.is_file() and path.relative_to(DIST).as_posix() not in declared:
+        failures.append("unlisted_distribution_file")
 for name, entry in manifest["artifacts"].items():
     data = (DIST / name).read_bytes()
     if len(data) != entry["bytes"] or sha256(data).hexdigest() != entry["sha256"]:
@@ -169,6 +176,10 @@ for revision in history.stdout.decode().splitlines():
         mode, kind, object_id = header.split()
         if mode == "120000" or kind != "blob":
             failures.append(revision[:7] + "/" + file + ": unexpected_git_mode")
+            continue
+        if file == "portal/perfil-2026.png.webp":
+            if object_id != git("hash-object", file).decode().strip():
+                failures.append(file + ": unexpected_historical_portrait")
             continue
         if file not in ALLOWED_BINARY and not file.endswith(".png") and not re.fullmatch(r"docs/visual/tour[.](pt|en)[.]gif", file):
             objects.setdefault(object_id, revision[:7] + "/" + file)

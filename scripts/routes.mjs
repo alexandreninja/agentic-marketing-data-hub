@@ -1,0 +1,20 @@
+export const prefix = '/agentic-marketing-data-hub/';
+export const staticFiles = new Map([
+  ['favicon.svg', ['favicon.svg', 'image/svg+xml']],
+  ...['favicon-16','favicon-32','favicon-48','icon-192','icon-512','apple-touch-icon',
+    'social','social-en','thumbnail','thumbnail-en','hub-preview'].map(name => [name+'.png',[name+'.png','image/png']]),
+  ...['index.en','case.en','dashboard.en','hub.en'].map(name => [name+'.html',[name+'.html','text/html; charset=utf-8']]),
+  ['', ['index.html', 'text/html; charset=utf-8']],
+  ['index.html', ['index.html', 'text/html; charset=utf-8']],
+  ['case.html', ['case.html', 'text/html; charset=utf-8']],
+  ['portfolio/', ['portfolio/index.html', 'text/html; charset=utf-8']],
+  ['portfolio/index.html', ['portfolio/index.html', 'text/html; charset=utf-8']],
+  ['developer/', ['developer/index.html', 'text/html; charset=utf-8']],
+  ['developer/index.html', ['developer/index.html', 'text/html; charset=utf-8']],
+  ['databuilder.html', ['databuilder.html', 'text/html; charset=utf-8']],
+  ['databuilder-source.zip', ['databuilder-source.zip', 'application/zip']],
+  ['DEVELOPER-NOTICES.txt', ['DEVELOPER-NOTICES.txt', 'text/plain; charset=utf-8']],
+  ['agentic-marketing-data-hub.html', ['agentic-marketing-data-hub.html', 'text/html; charset=utf-8']],
+  ['manifest.json', ['manifest.json', 'application/json']],
+  ['synthetic.json', ['synthetic.json', 'application/json']],
+]);

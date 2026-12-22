@@ -21,14 +21,14 @@ test('dashboard previews, social cards, icons and reusable package are distinct'
     assert.ok(image.equals(await read(source)));
     assert.ok(page.includes('href="'+base+route+'"'));
     assert.ok(page.includes('data:image/svg+xml;base64,'+mark));
-    const photo = await read('portal/avatar.png');
-    assert.equal(digest(photo),'7378531534ec4ee0f57e70789e3e6567b31056a3d3b32ac71e57d19cfb6613fa');
+    const photo = await read('portal/perfil-2026.png.webp');
+    assert.equal(digest(photo),'2c74e58dafa06be8aecea2bd4a9183c748eac7da8b6233272366f47c929abc4a');
     const author = 'Alexandre Carvalho Ribeiro Costa';
     if (route !== 'developer/') {
       const footer = page.match(/<footer\b[^>]*>[\s\S]+?<\/footer>/)[0];
       const rest = page.replace(footer,'');
-      assert.ok(footer.includes(author) && !rest.includes(author));
-      assert.ok(footer.includes('data:image/png;base64,'+photo.toString('base64')));
+      assert.ok(footer.includes(author) && rest.split('<main>')[0].includes(author));
+      assert.ok(footer.includes('data:image/webp;base64,'+photo.toString('base64')));
       assert.ok(!rest.includes(photo.toString('base64')));
       const tagline = 'Marketing Analytics • Digital Analytics • MarTech • AI & Automation';
       assert.ok(footer.replace(/<[^>]+>/g,'').replaceAll('&amp;', '&').includes(tagline));
@@ -58,10 +58,12 @@ test('dashboard previews, social cards, icons and reusable package are distinct'
   }
 });
 
-test('Portfolio hosted and offline files match the published 986459c manifest', async () => {
-  assert.equal(digest(await read('dist/portfolio/index.html')),
+test('Only the welcome disclosure changes in the two published 986459c dashboards', async () => {
+  const baseline = bytes => digest(bytes.toString().replace(/<p class="disclosure"[^>]*>.*?<\/p>/,
+    '<p>Os dados são integralmente sintéticos e não representam resultados institucionais.</p>'));
+  assert.equal(baseline(await read('dist/portfolio/index.html')),
     'd4ded113871095ad83be86edbc9d60bdc76e5c98700fdf5268ba66ee8d34f252');
-  assert.equal(digest(await read('dist/agentic-marketing-data-hub.html')),
+  assert.equal(baseline(await read('dist/agentic-marketing-data-hub.html')),
     '379572cb656492f2ec1dd189dd195bcd874047a90c1e28c7aad38f338d545ff4');
 });
 
@@ -77,9 +79,9 @@ test('portfolio narrative uses reproducible denominators, coverage and rounding'
   assert.deepEqual([zero.spend,zero.result,zero.leads,zero.cplConsolidated],[7889,16,0,null]);
 });
 
-test('all nineteen bilingual illustrations match the PNG dimensions and hashes', async () => {
+test('all twenty bilingual illustrations match the PNG dimensions and hashes', async () => {
   const {files} = JSON.parse(await read('docs/visual/manifest.json'));
-  assert.equal(Object.keys(files).length,38);
+  assert.equal(Object.keys(files).length,40);
   for (const [name,entry] of Object.entries(files)) {
     const bytes = await read('docs/visual/'+name);
     assert.equal(digest(bytes),entry.sha256,name);
@@ -104,5 +106,36 @@ test('READMEs provide a three-step animation and matching stills in each languag
     assert.deepEqual(files[name].ms,[5000,5000,5000]);
     for(const file of files[name].sources) assert.ok(walk.includes('visual/'+file));
     for(const kind of ['NOTE','TIP','IMPORTANT']) assert.ok(article.includes('> [!'+kind+']'));
+  }
+});
+
+test('Shared story, disclosures and original portrait stay in their authorized places', async () => {
+  const story=JSON.parse(await read('portal/story.json'));
+  const photo=(await read('portal/perfil-2026.png.webp')).toString('base64');
+  const plain=markup=>markup.replace(/<[^>]*>/g,'').replaceAll('&amp;','&');
+  for(const lang of ['pt','en']) {
+    const {chapters,warning,glossary}=story[lang];
+    const suffix=lang==='en'?'.en':'';
+    const portal=(await read('dist/index'+suffix+'.html')).toString();
+    const article=(await read('README'+suffix+'.md')).toString();
+    assert.equal(chapters.length,8);
+    assert.ok(article.includes('> [!WARNING]') && article.includes(warning));
+    assert.ok(article.indexOf(warning)<article.indexOf('!['));
+    assert.ok(plain(portal.split('<figure')[0]).includes(warning));
+    assert.equal(portal.split(photo).length,2);
+    assert.equal((portal.match(/<article id=/g)||[]).length,8);
+    let offset=0;
+    for(const [i,c] of chapters.entries()) {
+      const next=portal.indexOf('<article id="chapter-'+(i+1)+'">');
+      assert.ok(next>offset && plain(portal.slice(next).split('</article>')[0]).includes(c.title));
+      assert.ok(article.includes(c.title));
+      for(const id of c.terms) assert.ok(glossary[id].definition && portal.includes('popovertarget="term-'+i+'-'+id+'"'));
+      offset=next;
+    }
+    for(const file of lang==='en'?['dashboard.en.html']:['agentic-marketing-data-hub.html','portfolio/index.html']) {
+      const dash=(await read('dist/'+file)).toString();
+      assert.ok(plain(dash.split('id="enter"')[0]).includes(warning));
+      assert.ok(!dash.includes(photo));
+    }
   }
 });

@@ -1,0 +1,268 @@
+{
+  "baseline": [
+    {
+      "scope": {
+        "start": "2026-01-01",
+        "end": "2026-12-31"
+      },
+      "want": [
+        748,
+        701,
+        47
+      ],
+      "got": [
+        748,
+        701,
+        47
+      ],
+      "sql": {
+        "observations": 1980,
+        "spend": 16482383,
+        "imp": 5689712,
+        "native": 322287,
+        "clicks": null,
+        "result": null,
+        "leads": 748,
+        "leadsLinked": 701,
+        "leadsAdditional": 47,
+        "cpr": null,
+        "cplLinkedInvestment": 7848722,
+        "cplConsolidatedInvestment": 10405124,
+        "cpl": 11196.465049928673,
+        "cplConsolidated": 13910.5935828877
+      }
+    },
+    {
+      "scope": {
+        "start": "2026-01-03",
+        "end": "2026-01-03",
+        "platform": "Meta Ads"
+      },
+      "want": [
+        8,
+        4,
+        4
+      ],
+      "got": [
+        8,
+        4,
+        4
+      ],
+      "sql": {
+        "observations": 4,
+        "spend": 46397,
+        "imp": 12503,
+        "native": 852,
+        "clicks": 665,
+        "result": null,
+        "leads": 8,
+        "leadsLinked": 4,
+        "leadsAdditional": 4,
+        "cpr": null,
+        "cplLinkedInvestment": 16611,
+        "cplConsolidatedInvestment": 26442,
+        "cpl": 4152.75,
+        "cplConsolidated": 3305.25
+      }
+    },
+    {
+      "scope": {
+        "start": "2026-01-01",
+        "end": "2026-12-31",
+        "platform": "Google Ads"
+      },
+      "want": [
+        589,
+        457,
+        132
+      ],
+      "got": [
+        589,
+        457,
+        132
+      ],
+      "sql": {
+        "observations": 660,
+        "spend": 5441815,
+        "imp": 1862971,
+        "native": 106450,
+        "clicks": null,
+        "result": null,
+        "leads": 589,
+        "leadsLinked": 457,
+        "leadsAdditional": 132,
+        "cpr": null,
+        "cplLinkedInvestment": 2632197,
+        "cplConsolidatedInvestment": 3560357,
+        "cpl": 5759.730853391685,
+        "cplConsolidated": 6044.748726655348
+      }
+    },
+    {
+      "scope": {
+        "start": "2026-01-01",
+        "end": "2026-12-31",
+        "platform": "Empty"
+      },
+      "want": [
+        null,
+        null,
+        null
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "sql": {
+        "observations": 0,
+        "spend": null,
+        "imp": null,
+        "native": null,
+        "clicks": null,
+        "result": null,
+        "leads": null,
+        "leadsLinked": null,
+        "leadsAdditional": null,
+        "cpr": null,
+        "cplLinkedInvestment": null,
+        "cplConsolidatedInvestment": null,
+        "cpl": null,
+        "cplConsolidated": null
+      }
+    }
+  ],
+  "adapted": [
+    {
+      "scope": {
+        "start": "2026-01-01",
+        "end": "2026-12-31"
+      },
+      "want": [
+        750,
+        702,
+        48
+      ],
+      "got": [
+        750,
+        702,
+        48
+      ],
+      "sql": {
+        "observations": 1980,
+        "spend": 16482383,
+        "imp": 5689712,
+        "native": 322287,
+        "clicks": null,
+        "result": null,
+        "leads": 750,
+        "leadsLinked": 702,
+        "leadsAdditional": 48,
+        "cpr": null,
+        "cplLinkedInvestment": 7858553,
+        "cplConsolidatedInvestment": 10405124,
+        "cpl": 11194.519943019943,
+        "cplConsolidated": 13873.498666666666
+      }
+    },
+    {
+      "scope": {
+        "start": "2026-01-03",
+        "end": "2026-01-03",
+        "platform": "Meta Ads"
+      },
+      "want": [
+        10,
+        5,
+        5
+      ],
+      "got": [
+        10,
+        5,
+        5
+      ],
+      "sql": {
+        "observations": 4,
+        "spend": 46397,
+        "imp": 12503,
+        "native": 852,
+        "clicks": 665,
+        "result": null,
+        "leads": 10,
+        "leadsLinked": 5,
+        "leadsAdditional": 5,
+        "cpr": null,
+        "cplLinkedInvestment": 26442,
+        "cplConsolidatedInvestment": 26442,
+        "cpl": 5288.4,
+        "cplConsolidated": 2644.2
+      }
+    },
+    {
+      "scope": {
+        "start": "2026-01-01",
+        "end": "2026-12-31",
+        "platform": "Google Ads"
+      },
+      "want": [
+        589,
+        457,
+        132
+      ],
+      "got": [
+        589,
+        457,
+        132
+      ],
+      "sql": {
+        "observations": 660,
+        "spend": 5441815,
+        "imp": 1862971,
+        "native": 106450,
+        "clicks": null,
+        "result": null,
+        "leads": 589,
+        "leadsLinked": 457,
+        "leadsAdditional": 132,
+        "cpr": null,
+        "cplLinkedInvestment": 2632197,
+        "cplConsolidatedInvestment": 3560357,
+        "cpl": 5759.730853391685,
+        "cplConsolidated": 6044.748726655348
+      }
+    },
+    {
+      "scope": {
+        "start": "2026-01-01",
+        "end": "2026-12-31",
+        "platform": "Empty"
+      },
+      "want": [
+        null,
+        null,
+        null
+      ],
+      "got": [
+        null,
+        null,
+        null
+      ],
+      "sql": {
+        "observations": 0,
+        "spend": null,
+        "imp": null,
+        "native": null,
+        "clicks": null,
+        "result": null,
+        "leads": null,
+        "leadsLinked": null,
+        "leadsAdditional": null,
+        "cpr": null,
+        "cplLinkedInvestment": null,
+        "cplConsolidatedInvestment": null,
+        "cpl": null,
+        "cplConsolidated": null
+      }
+    }
+  ]
+}

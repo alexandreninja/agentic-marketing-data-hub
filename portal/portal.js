@@ -106,6 +106,17 @@ function compare() {
 }
 lab.onchange=compare;
 compare();
+for (const button of document.querySelectorAll('.diagram')) {
+  button.onclick=()=>enlarge(button.querySelector('img'));
+}
+for (const note of document.querySelectorAll('.definition')) {
+  const origin=note.previousElementSibling;
+  note.addEventListener('toggle',e=>{
+    if(e.newState==='open') note.querySelector('button').focus({preventScroll:true});
+    else if(document.activeElement===document.body) origin.focus({preventScroll:true});
+  });
+}
+const chapters=[...document.querySelectorAll('.contents a')];
 const sections=[...document.querySelectorAll('nav>a')];
 const observer=new IntersectionObserver(entries=>{
   for(const entry of entries) if(entry.isIntersecting) {
@@ -125,13 +136,35 @@ const footerObserver=new IntersectionObserver(([entry])=>{
 },{threshold:.25});
 footerObserver.observe($('footer'));
 function markSection() {
-  const active=sections.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.35).at(-1) || sections[0];
+  const line=innerHeight*.35;
+  const current=chapters.filter(a=>$(a.hash).getBoundingClientRect().top<=line).at(-1);
+  for(const a of chapters) {
+    if(a===current) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+  $('.progress').style.setProperty('--progress',Math.min(1,Math.max(0,scrollY/(document.documentElement.scrollHeight-innerHeight))));
+  const active=sections.filter(a=>{
+    const rect=$(a.hash).getBoundingClientRect();
+    return rect.top<=line && rect.bottom>=line;
+  }).at(-1) || sections[0];
   for (const a of sections) {
     if (a===active) a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
   }
 }
-addEventListener('scroll',markSection,{passive:true});
+let pending=false;
+addEventListener('scroll',()=>{
+  if(pending) return;
+  pending=true;
+  requestAnimationFrame(()=>{markSection();pending=false});
+},{passive:true});
+const reveal=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries) if(isIntersecting) {
+    enter(target,{opacity:.4,transform:'translateY(16px)'},480);
+    reveal.unobserve(target);
+  }
+},{rootMargin:'0px 0px -4%'});
+document.querySelectorAll('.diagram,.chapter-label').forEach(node=>reveal.observe(node));
 markSection();
 if (location.protocol==='file:') {
   $('[data-demo]').href='./developer/index.html'+(en?'?lang=en':'');

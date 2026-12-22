@@ -6,7 +6,7 @@ import json
 
 root = Path(__file__).resolve().parents[1]
 files = [*root.glob("*.md"), root / "llms.txt", *root.glob("docs/**/*.md"), *root.glob("review/*.md"),
-         *root.glob("infra/README*.md"), *root.glob("connectors/README*.md"), *root.glob("developer/REUSE*.md")]
+         *root.glob("infra/README*.md"), *root.glob("connectors/README*.md"), *root.glob("developer/*.md")]
 remote = set()
 errors = []
 count = 0

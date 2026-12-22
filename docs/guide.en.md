@@ -62,7 +62,7 @@ The [specification](../MASTER_SPEC.en.md) describes the original system. Bronze 
 
 ### What runs in this repository
 
-![Tools used for the interface, the analytics engine and local verification](visual/stack.en.png)
+![Media, conversion and behavior sources by domain](visual/stack.en.png)
 
 | Stage | Where to verify |
 | --- | --- |

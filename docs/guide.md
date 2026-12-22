@@ -62,7 +62,7 @@ A [especificação](../MASTER_SPEC.md) descreve o fluxo institucional. Bronze co
 
 ### O que roda neste repositório
 
-![Ferramentas da interface, do motor analítico e das verificações locais](visual/stack.pt.png)
+![Fontes de mídia, conversão e comportamento por domínio](visual/stack.pt.png)
 
 | Etapa | Onde verificar |
 | --- | --- |

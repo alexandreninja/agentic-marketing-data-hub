@@ -4,7 +4,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
 
 const root = new URL('../docs/visual/',import.meta.url);
-const assets = ['cover','overview','objective','results','editions','architecture','measurement','medallion','engineering','stack',
+const assets = ['cover','sheet','overview','objective','results','editions','architecture','measurement','medallion','engineering','stack',
   'agents','git','context','roadmap','social','thumbnail','case','adapt','evolution'];
 const dimensions = {cover:[1600,600],social:[1280,640],thumbnail:[1200,630]};
 const browser = await chromium.launch({executablePath:process.env.BROWSER_PATH,args:['--disable-gpu']});
@@ -25,12 +25,21 @@ try {
         await Promise.all([...document.images].map(image=>image.decode()));
         const failures=[];
         const heading=getComputedStyle(document.querySelector('h1')).fontFamily.split(',')[0];
+        const main = document.querySelector('main');
+        const jacket = main.matches('.cover,.social,.thumbnail');
         for (const family of [heading,'Figtree','Alegreya Sans']) {
           if (![...document.fonts].some(face=>face.family.replace(/['"]/g,'')===family && face.status==='loaded'))
             failures.push(family);
         }
-        if (/Alexandre Carvalho|portrait|monogram/i.test(document.querySelector('main').innerHTML))
-          failures.push('personal identity in dashboard artwork');
+        if (/portrait|monogram|perfil-2026/i.test(main.innerHTML)) failures.push('portrait or monogram');
+        if (jacket) {
+          const english = document.documentElement.lang==='en';
+          if (main.querySelector('.byline strong')?.textContent!=='Alexandre Carvalho Ribeiro Costa' ||
+              main.querySelector('.byline span')?.textContent!=='Marketing Analytics • Digital Analytics • MarTech • AI & Automation' ||
+              main.querySelector('h1').textContent!==(english?'From spreadsheet to platform':'Da planilha à plataforma') ||
+              !main.querySelector('figcaption span') || !main.querySelector('img[src*="executive"]'))
+            failures.push('missing cover content');
+        } else if (main.innerHTML.includes('Alexandre Carvalho')) failures.push('byline on dashboard artwork');
         if (document.documentElement.scrollWidth>innerWidth+1) failures.push('width');
         if (innerWidth>1100 && document.documentElement.scrollHeight>innerHeight+1) failures.push('height');
         if (document.querySelectorAll('h1').length!==1) failures.push('heading');
@@ -60,7 +69,10 @@ try {
       manifest.files[file]={width,height,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
     }
   }
-  if (!process.argv.includes('--check')) await writeFile(new URL('manifest.json',root),JSON.stringify(manifest,null,2)+'\n');
+  if (process.argv.includes('--check')) {
+    const saved=JSON.parse(await readFile(new URL('manifest.json',root),'utf8'));
+    assert.deepEqual(saved.files,manifest.files);
+  } else await writeFile(new URL('manifest.json',root),JSON.stringify(manifest,null,2)+'\n');
   console.log(assets.length*2+' PNGs · '+assets.length*4+' mobile layouts · '+browser.version());
 } finally {
   await browser.close();

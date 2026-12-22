@@ -10,7 +10,7 @@ A autorização registrada é para exposição demonstrativa, não oficial e nã
 
 ## Apresentação do dashboard
 
-A apresentação usa capturas da demonstração sintética, as três famílias tipográficas do painel e grafismos em HTML e SVG. O vídeo e o guia originais serviram apenas como referência visual. A marca do painel também aparece no cabeçalho e nas capas. O autor autorizou o uso da fotografia pessoal de jaqueta azul no rodapé do portal e dos READMEs. O HTML incorpora o PNG original sem alteração. O CSS define o enquadramento. A fotografia fica fora dos dashboards, das artes e da licença do pacote reutilizável.
+A apresentação usa capturas da demonstração sintética, as três famílias tipográficas do painel e grafismos em HTML e SVG. O vídeo e o guia originais serviram apenas como referência visual. A marca do painel aparece na área do case e nas capas. O autor autorizou o uso da fotografia pessoal no rodapé. Os READMEs apontam para o perfil do portal, cujo HTML incorpora o WebP original sem alteração. O CSS define o enquadramento. A fotografia fica fora dos dashboards, das artes e da licença do pacote reutilizável.
 
 ## Agentic Marketing Data Hub
 

@@ -16,29 +16,29 @@ const title = (a,b) => eyebrow(a)+'<h1>'+b+'</h1>';
 const screen = (name,alt) => '<img class="screen" src="../../review/screenshots/'+(en?(name==='executive'?'executive-en':'hub-en'):name)+'.png" alt="'+alt+'">';
 const dashboard = screen('executive', t('Visão geral do dashboard no layout Executive','Executive dashboard overview'));
 const hubScreen = screen('databuilder-light',t('Visão geral da demonstração do Hub','Overview in the Hub demo'));
-// Staggered ribbons recall the visual language of the management dashboard.
-const ribbons = art('0 0 500 140', paths(6, i => {
-  const x = 4 + i * 84, y = 100 - i * 19;
-  const strip = (dy, color) => '<path fill="'+color+'" d="M'+x+' '+(y+dy)+'h80l-5 19h-80Z"/>';
-  return strip(0,'#68bdf8') + (i > 0 ? strip(38,'#9584f4') : '') + (i > 2 ? strip(76,'#9bf1bd') : '');
-}), 'ribbons');
 function showcase(image) {
   return '<div class="showcase"><div class="screen-mat">'+image+'</div></div>';
 }
 const intro = t('Case profissional','Professional case study');
+
+const author = 'Alexandre Carvalho Ribeiro Costa';
+const tagline = 'Marketing Analytics • Digital Analytics • MarTech • AI & Automation';
+const story = t('Da planilha à plataforma','From spreadsheet to platform');
 function cover() {
-  const heading = t('Plataforma de<br><em>Gestão de Tráfego</em>', 'Paid Media<br><em>Management Platform</em>');
-  const byline = '<div class="case-brand"><img src="../../frontend/assets/sebrae.svg" alt="">'+
-    eyebrow(t('Sebrae Rio · Marketing e Comunicação','Sebrae Rio · Marketing and Communications'))+'</div>';
-  const sub = t('Investimentos, campanhas e conversões em um painel gerencial.', 'Spend, campaigns and conversions in one management dashboard.');
-  return '<div class="cover-spread"><div class="cover-copy">'+byline+'<h1>'+heading+'</h1><p>'+sub+'</p></div>'+
-    showcase(dashboard)+'</div>'+ribbons+foot(t('Dashboard Gerencial 2026  /  Dados fictícios','2026 Management Dashboard  /  Simulated data'));
+  const heading = t('Da planilha <em>à plataforma</em>', 'From spreadsheet <em>to platform</em>');
+  const sub = t('Como desenvolvi uma solução de Marketing Intelligence para o Sebrae Rio',
+    'How I built a Marketing Intelligence solution for Sebrae Rio');
+  const caption = t('Dashboard Gerencial 2026','2026 Management Dashboard');
+  const demo = t('Dados sintéticos','Synthetic data');
+  return '<div class="cover-spread"><div class="cover-copy"><div class="byline"><strong>'+author+'</strong><span>'+tagline+'</span></div>'+
+    '<h1>'+heading+'</h1><p>'+sub.replace('Marketing Intelligence','<span>Marketing Intelligence</span>')+'</p></div>'+
+    '<figure><figcaption><b>'+caption+'</b><span>'+demo+'</span></figcaption>'+showcase(dashboard)+'</figure></div>';
 }
 const statement = (label, head, desc) => '<div class="statement">'+eyebrow(label)+'<h1>'+head+'</h1><p>'+desc+'</p></div>';
 function feature(isHub) {
   const label = isHub ? t('Arquitetura reutilizável','Reusable architecture') : intro+' / Sebrae Rio';
   const head = isHub ? 'Agentic Marketing<br><em>Data Hub</em>' : t('Por dentro do<br><em>Executive.</em>','Inside the<br><em>Executive view.</em>');
-  const body = isHub ? t('Adapte o painel à sua equipe. O navegador e a API usam as mesmas regras de cálculo.','The engineering behind the case now powers an independent interface. The demo and local API use the same calculation engine.') :
+  const body = isHub ? t('A partir do case, criei uma versão independente. O navegador e a API usam as mesmas regras de cálculo.','The engineering behind the case now powers an independent interface. The demo and local API use the same calculation engine.') :
     t('Quanto foi investido? O que cada campanha entregou? A visão gerencial reúne os três canais e preserva a unidade de cada objetivo.','How much was spent? What did each campaign deliver? The management view brings three channels together and keeps each objective in its own unit.');
   const detail = isHub ? t('HTML offline · Fontes · Testes','Offline HTML · Source code · Tests') : 'Meta Ads · Google Ads · TikTok Ads';
   return mast(isHub ? hub : t('Sebrae Rio · Dashboard Gerencial','Sebrae Rio · Management Dashboard'))+'<div class="feature"><div>'+statement(label,head,body)+'<div class="detail">'+detail+'</div></div>'+showcase(isHub?hubScreen:dashboard)+'</div>'+
@@ -64,7 +64,22 @@ const pulse = art('0 0 515 130',paths(8,i=>'<path d="M0 '+(58+i*5)+'C52 '+(115-i
 const ticks = art('0 0 515 130',paths(28,i=>'<path d="M'+(10+i*18)+' 95v-'+(28+(i%7)*8)+'" stroke="currentColor" stroke-width="5"/>'));
 const codeItem = (subject,head,desc) => '<div class="stack-row"><span>'+subject+'</span><h2>'+head+'</h2><p>'+desc+'</p></div>';
 
+function workbook() {
+  const event = t('Evento A','Event A');
+  const call = t('Edital B','Call B');
+  const rows = [['Meta Ads',event,'P01'], ['Google Ads',event,'P01'], ['TikTok Ads',call,'P01']];
+  const columns = [t('Canal','Channel'),t('Iniciativa','Initiative'),t('Pessoa','Person')];
+  const grid = '<table><thead><tr aria-hidden="true"><td></td><th>A</th><th>B</th><th>C</th></tr><tr><td aria-hidden="true">1</td>'+
+    columns.map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map((cells,i)=>'<tr><td aria-hidden="true">'+(i+2)+'</td>'+cells.map(value=>'<td>'+value+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  return '<div class="workbook"><div class="ledger">'+
+    '<div class="sheet-bar">'+t('Registros de conversão','Conversion records')+'<small>'+t('Dados fictícios','Fictional data')+'</small></div>'+grid+'</div>'+
+    '<div class="reading">'+row(t('Evento A · um lead','Event A · one lead'),t('Encontrei P01 em dois canais. Contei essa pessoa uma vez no evento.','I found P01 in two channels. I counted that person once for the event.'))+
+    row(t('Edital B · outro lead','Call B · another lead'),t('Contei P01 novamente porque a inscrição era para outra iniciativa.','I counted P01 again because this registration was for a different initiative.'))+'</div></div>';
+}
 const scenes = {
+  sheet:()=>plate(t('Consolidação manual','Manual reconciliation'),t('Três linhas. Quantos leads?','Three rows. How many leads?'),workbook(),
+    t('Cada par de pessoa e iniciativa conta uma vez.','Each person–initiative pair counts once.')),
   overview:()=>tourStep(0), objective:()=>tourStep(1), results:()=>tourStep(2),
   evolution:()=>plate(t('Sebrae Rio / Medição','Sebrae Rio / Measurement'),t('Por que 1.780 viram 748?','Why does 1,780 become 748?'),
     split('<table><thead><tr><th>'+t('Canal','Channel')+'</th><th>Leads</th></tr></thead><tbody>'+
@@ -75,7 +90,7 @@ const scenes = {
     t('Exemplo com dados sintéticos · Janeiro a dezembro de 2026','Synthetic example · January to December 2026')),
   case:()=>feature(false), editions:()=>feature(true),
   architecture:()=>plate(t('Arquitetura de dados','Data architecture'),t('Do anúncio ao painel.','From ad to dashboard.'),
-    '<div class="lanes">'+item('Sebrae Rio · 2026',t('Entrega institucional','Institutional delivery'),t('Mídia paga e CRM alimentam uma arquitetura em camadas.','Paid media and CRM feed a layered data architecture.'))+
+    '<div class="lanes">'+item('Sebrae Rio · 2026',t('Entrega institucional','Institutional delivery'),t('Reconciliei dados de mídia e registros de conversão em camadas.','I reconciled media data and conversion records across layers.'))+
     flow('Bronze / Silver / Gold','Cloud Run','CloudPages')+
     item('Dashboard + Hub',t('Demonstração pública','Public demonstration'),t('A base sintética percorre o motor compartilhado nas duas interfaces.','Synthetic data runs through the shared engine in both interfaces.'))+
     flow(t('Gerador','Generator'),'makeModel',t('HTML ou API','HTML or API'))+'</div>',
@@ -90,11 +105,11 @@ const scenes = {
     '<div class="signals"><div>'+pulse+item(t('IA probabilística','Probabilistic AI'),t('Investigar a variação','Investigate a change'),t('Um agente pode sugerir como testar se a entrada de um canal alterou o CPL.','An agent can suggest how to test whether adding a channel changed CPL.'))+'</div><div>'+ticks+
     item(t('Código determinístico','Deterministic code'),t('Recalcular o recorte','Recalculate the selection'),t('O motor divide o gasto elegível pelos pares distintos. O replay SQL permite conferir o resultado.','The engine divides eligible spend by distinct pairs. A SQL replay checks the result.'))+'</div></div>',
     t('Os painéis funcionam offline, sem chamadas a modelos de linguagem.','The dashboards run offline without calling a language model.')),
-  stack:()=>plate(t('Implementação / Demonstração','Implementation / Demonstration'),t('O que roda no navegador?','What runs in the browser?'),
-    '<div class="stack">'+codeItem(t('Interface','Interface'),'React + shadcn/ui',t('O Hub usa componentes locais, Tailwind CSS e gráficos acessíveis.','The Hub uses local components, Tailwind CSS and accessible charts.'))+
-    codeItem(t('Cálculo','Calculation'),'JavaScript',t('O mesmo módulo atende o navegador e a API local em Node.js.','The same module powers the browser and the local Node.js API.'))+
-    codeItem(t('Validação','Validation'),'SQLite + Playwright',t('Python coordena o replay SQL. O navegador verifica as interfaces.','Python runs the SQL replay. Browser checks exercise both interfaces.'))+'</div>',
-    t('Vite empacota o Hub em um HTML autocontido.','Vite bundles the Hub into a self-contained HTML file.')),
+  stack:()=>plate(t('Fontes de dados','Data sources'),t('O que cada fonte pode confirmar?','What can each source confirm?'),
+    '<div class="stack">'+codeItem(t('Mídia paga','Paid media'),'Meta, Google, TikTok',t('Cada plataforma informa seus gastos e resultados conforme o objetivo da campanha.','Each platform reports spend and results for the campaign objective.'))+
+    codeItem(t('Conversões','Conversions'),'SQL Server',t('Os registros de conversão permitem identificar a pessoa e a iniciativa da inscrição.','Conversion records help identify the person and the initiative behind each registration.'))+
+    codeItem(t('Origem','Attribution'),'Marketing Cloud',t('Parâmetros de marketing complementam as evidências de origem disponíveis.','Marketing parameters supplement the available evidence about the source.'))+'</div>',
+    t('As regras de cada iniciativa determinam como avaliar a qualificação e a aquisição.','Each initiative has its own rules for assessing qualification and acquisition.')),
   agents:()=>plate(t('Orquestração adaptativa','Adaptive orchestration'),t('Quando dividir o trabalho?','When should work split?'),
     '<div class="workflow"><div>'+item(t('Coordenação','Coordination'),t('Definir o contrato','Set the contract'),t('Delimitar arquivos, critérios e a pergunta de negócio.','Agree on files, criteria and the business question.'))+'</div><div class="fork">'+
     row(t('Texto e narrativa','Copy and narrative'),t('Explicar o problema e o case.','Explain the problem and the case.'))+
@@ -121,7 +136,7 @@ const scenes = {
     t('O agente auxilia a adaptação. O motor calcula os indicadores.','The agent helps with adaptation. The engine calculates the metrics.'))
 };
 function plate(topic, head, body, note) {
-  return mast(['adapt','stack','context','agents','git','engineering'].includes(asset) ? hub : caseTitle+' · Sebrae Rio')+'<div class="plate-heading">'+title(topic,head)+'</div><div class="figure">'+body+'</div>'+foot(note);
+  return mast(asset==='adapt' ? hub : ['context','agents','git','engineering'].includes(asset) ? story+' · Sebrae Rio' : caseTitle+' · Sebrae Rio')+'<div class="plate-heading">'+title(topic,head)+'</div><div class="figure">'+body+'</div>'+foot(note);
 }
 const main = document.querySelector('main');
 const name = Object.hasOwn(scenes,asset) || ['social','thumbnail'].includes(asset) ? asset : 'cover';
@@ -132,11 +147,13 @@ if (!params.has('export')) {
   const nav=document.createElement('nav');
   nav.setAttribute('aria-label',t('Catálogo de imagens','Image catalog'));
   const titles={
-    cover:['Capa','Cover'],overview:['01 · Investimento','01 · Spend'],objective:['02 · Objetivo','02 · Objective'],results:['03 · Resultados','03 · Results'],
-    case:['Dashboard','Dashboard'],evolution:['Contagem de leads','Counting leads'],
-    measurement:['Indicadores','Metrics'],architecture:['Arquitetura','Architecture'],medallion:['Camadas de dados','Data layers'],
+    cover:['Capa','Cover'],sheet:['Planilha','Spreadsheet'],stack:['Fontes','Sources'],
+    evolution:['Contagem de leads','Counting leads'],measurement:['Indicadores','Metrics'],
+    architecture:['Arquitetura','Architecture'],medallion:['Camadas de dados','Data layers'],
     engineering:['IA e cálculo','AI and calculation'],agents:['Agentes','Agents'],context:['Contexto','Context'],
-    git:['Git','Git'],editions:['Hub','Hub'],stack:['Tecnologias','Technology'],adapt:['Tutoria','Tutoring'],
+    git:['Git','Git'],case:['Dashboard','Dashboard'],overview:['01 · Investimento','01 · Spend'],
+    objective:['02 · Objetivo','02 · Objective'],results:['03 · Resultados','03 · Results'],
+    editions:['Hub','Hub'],adapt:['Tutoria','Tutoring'],
     roadmap:['Proposta 2027','2027 proposal'],social:['Imagem social','Social card'],thumbnail:['Miniatura','Thumbnail']
   };
   for(const [lang,label] of [['pt','Português'],['en','English']]){

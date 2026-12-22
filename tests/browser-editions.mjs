@@ -34,7 +34,7 @@ async function noOverflow(page) {
 const btn = (page, name) => page.getByRole('button', {name, exact:true});
 const tiles = (page, attr) => page.locator('[data-metric][' + attr + ']').evaluateAll((elements, attr) =>
   Object.fromEntries(elements.map(el => [el.dataset.metric, el.getAttribute(attr) === '' ? null : Number(el.getAttribute(attr))])), attr);
-const toPortal = async page => {await page.goto(base); await page.getByRole('heading',{name:/Dashboard Gerencial 2026/}).waitFor();};
+const toPortal = async page => {await page.goto(base); await page.getByRole('heading',{name:'Da planilha à plataforma',level:1}).waitFor(); await page.getByText(/Dashboard Gerencial 2026/).first().waitFor();};
 
 try {
   const portfolio = await browser.newPage({viewport, reducedMotion:'reduce', colorScheme:'light', acceptDownloads:true});

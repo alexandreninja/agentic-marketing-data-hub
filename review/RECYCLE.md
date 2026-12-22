@@ -2,6 +2,8 @@
 
 **Aguardando aceite visual.** A publicação continua em `986459c199fd7f84ba2857207f0f1fe657494a33`. A referência comparativa é [a78e796](https://github.com/alexandreninja/agentic-marketing-data-hub/tree/a78e79609856218ac4737338f4703d2e45c84aff). A revisão está na branch `codex/portfolio-experience`. O SHA do workflow **Verify candidate** identifica a versão a avaliar.
 
+> Registro histórico de G4.5. Para as capturas e os critérios vigentes, consulte a [revisão do portfólio](PORTFOLIO.md).
+
 [Português](RECYCLE.md) · [English](RECYCLE.en.md) · [Início](../README.md) · [Provas](../EVIDENCE_INDEX.json) · [Catálogo e orientação audiovisual](../docs/visual/README.md)
 
 Para testar, extraia o artefato de verificação dessa revisão ou execute o [build local](../docs/guide.md#reprodução). Abra `index.html` com a pasta intacta. Os links externos do Pages apontam para a versão publicada.

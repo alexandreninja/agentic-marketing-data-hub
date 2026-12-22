@@ -18,7 +18,24 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - run: node scripts/story.mjs --check
+      - run: python scripts/check_links.py
+      - run: python scripts/replay_sql.py
       - run: npm run audit
+      - name: Rebuild the isolated source ZIP and test the sample adapter
+        run: |
+          target="$(mktemp -d)"
+          unzip -q dist/databuilder-source.zip -d "$target"
+          cd "$target"
+          npm ci
+          for leads in 748 750; do
+            if [ "$leads" = 750 ]; then
+              sed -i 's/const includeRegistrations = false;/const includeRegistrations = true;/' developer/source.mjs
+            fi
+            npm run build
+            npm test
+            python scripts/replay_sql.py | python -c 'import json, sys; assert json.load(sys.stdin)["leads"] == int(sys.argv[1])' "$leads"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: portfolio-and-developer-candidate

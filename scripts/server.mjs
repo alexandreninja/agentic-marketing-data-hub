@@ -1,14 +1,13 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import {generate, YEAR} from '../data/generate.mjs';
+import {prefix, staticFiles} from './routes.mjs';
+import {getSnapshot} from '../developer/source.mjs';
+import {YEAR} from '../data/generate.mjs';
 import {makeModel} from '../data/model.mjs';
 
-const dataset = generate();
-const model = makeModel(dataset);
 const dims = ['type', 'initiative', 'platform', 'account', 'campaign', 'objective', 'funding'];
 const routes = ['indicators', 'investment', 'campaigns', 'results', 'creatives', 'coverage', 'facets'];
-const prefix = '/agentic-marketing-data-hub/';
 const first = YEAR + '-01-01';
 const last = YEAR + '-12-31';
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && value >= first && value <= last &&
@@ -28,7 +27,13 @@ function group(rows, key) {
   }
   return groups;
 }
-export function queryApi(url) {
+export function createQuery(dataset) {
+  const model = makeModel(dataset);
+  return url => query(url, dataset, model);
+}
+export const queryApi = createQuery(getSnapshot());
+
+function query(url, dataset, model) {
   const route = url.pathname.split('/').at(-1);
   if (!routes.includes(route)) return {status: 404, body: {error: 'route_not_found'}};
   const p = url.searchParams;
@@ -92,25 +97,6 @@ export function queryApi(url) {
   }};
 }
 
-const staticFiles = new Map([
-  ['favicon.svg', ['favicon.svg', 'image/svg+xml']],
-  ...['favicon-16','favicon-32','favicon-48','icon-192','icon-512','apple-touch-icon',
-    'thumbnail','thumbnail-en','hub-preview'].map(name => [name+'.png',[name+'.png','image/png']]),
-  ...['index.en','case.en','dashboard.en','hub.en'].map(name => [name+'.html',[name+'.html','text/html; charset=utf-8']]),
-  ['', ['index.html', 'text/html; charset=utf-8']],
-  ['index.html', ['index.html', 'text/html; charset=utf-8']],
-  ['case.html', ['case.html', 'text/html; charset=utf-8']],
-  ['portfolio/', ['portfolio/index.html', 'text/html; charset=utf-8']],
-  ['portfolio/index.html', ['portfolio/index.html', 'text/html; charset=utf-8']],
-  ['developer/', ['developer/index.html', 'text/html; charset=utf-8']],
-  ['developer/index.html', ['developer/index.html', 'text/html; charset=utf-8']],
-  ['databuilder.html', ['databuilder.html', 'text/html; charset=utf-8']],
-  ['databuilder-source.zip', ['databuilder-source.zip', 'application/zip']],
-  ['DEVELOPER-NOTICES.txt', ['DEVELOPER-NOTICES.txt', 'text/plain; charset=utf-8']],
-  ['agentic-marketing-data-hub.html', ['agentic-marketing-data-hub.html', 'text/html; charset=utf-8']],
-  ['manifest.json', ['manifest.json', 'application/json']],
-  ['synthetic.json', ['synthetic.json', 'application/json']],
-]);
 export function makeServer() {
   return createServer(async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
@@ -127,7 +113,7 @@ export function makeServer() {
       return;
     }
     const pathname = url.pathname.startsWith(prefix) ? url.pathname.slice(prefix.length) : url.pathname.slice(1);
-    if (pathname === 'developer' || pathname === 'portfolio') {
+    if (staticFiles.has(pathname + '/')) {
       res.writeHead(308, {Location: url.pathname + '/' + url.search}).end();
       return;
     }

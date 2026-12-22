@@ -1,0 +1,46 @@
+{
+  "browser": "159.0.8154.113",
+  "errors": [],
+  "checks": [
+    {
+      "lang": "pt",
+      "width": 390,
+      "offline": true,
+      "chapters": 8,
+      "notes": "open, close, restore focus",
+      "zoom": true,
+      "portrait": true,
+      "fullWarnings": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "offline": true,
+      "chapters": 8,
+      "notes": "open, close, restore focus",
+      "zoom": true,
+      "portrait": true,
+      "fullWarnings": true
+    },
+    {
+      "lang": "pt",
+      "width": 1440,
+      "offline": true,
+      "chapters": 8,
+      "notes": "open, close, restore focus",
+      "zoom": true,
+      "portrait": true,
+      "fullWarnings": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "offline": true,
+      "chapters": 8,
+      "notes": "open, close, restore focus",
+      "zoom": true,
+      "portrait": true,
+      "fullWarnings": true
+    }
+  ]
+}

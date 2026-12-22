@@ -12,7 +12,7 @@
   "axe": {
     "portal-390": {
       "version": "4.10.3",
-      "passes": 26,
+      "passes": 28,
       "manual": [
         "color-contrast"
       ],
@@ -20,7 +20,7 @@
     },
     "portal-1440": {
       "version": "4.10.3",
-      "passes": 26,
+      "passes": 28,
       "manual": [
         "color-contrast"
       ],
@@ -28,15 +28,13 @@
     },
     "portal-preview": {
       "version": "4.10.3",
-      "passes": 16,
-      "manual": [
-        "color-contrast"
-      ],
+      "passes": 17,
+      "manual": [],
       "violations": []
     },
     "portal-dark": {
       "version": "4.10.3",
-      "passes": 26,
+      "passes": 28,
       "manual": [
         "color-contrast"
       ],

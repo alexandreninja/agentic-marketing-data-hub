@@ -21,13 +21,15 @@ export const publicFiles = {
   'apple-touch-icon.png':await bytes('docs/visual/icon-180.png'),
   'icon-192.png':await bytes('docs/visual/icon-192.png'),
   'icon-512.png':await bytes('docs/visual/icon-512.png'),
+  'social.png':await bytes('docs/visual/social.pt.png'),
+  'social-en.png':await bytes('docs/visual/social.en.png'),
   'thumbnail.png':await bytes('docs/visual/thumbnail.pt.png'),
   'thumbnail-en.png':await bytes('docs/visual/thumbnail.en.png'),
   'hub-preview.png':hub
 };
 
 export function sharing(isHub,en=false,frame=false) {
-  const title = isHub ? 'Agentic Marketing Data Hub' : en ? '2026 Management Dashboard · Sebrae Rio Paid Media Management Platform' :
+  const title = !isHub && !frame ? (en?'From spreadsheet to platform':'Da planilha à plataforma')+' · Sebrae Rio · Alexandre Carvalho Ribeiro Costa' : isHub ? 'Agentic Marketing Data Hub' : en ? '2026 Management Dashboard · Sebrae Rio Paid Media Management Platform' :
     'Dashboard Gerencial 2026 · Plataforma de Gestão de Tráfego do Sebrae Rio';
   const description = en ? 'Compare paid media campaigns and conversions by initiative in an interactive demo with synthetic data.' :
     isHub ? 'Experimente o painel de mídia e adapte o código, as fontes e os testes à sua equipe.' :
@@ -42,7 +44,7 @@ export function sharing(isHub,en=false,frame=false) {
     'image:width':isHub?'1440':'1200','image:height':isHub?'1000':'630','image:alt':alt};
   const twitter = {card:'summary_large_image',title,description,image,'image:alt':alt};
   return [
-    '<meta name="theme-color" content="'+(isHub?'#073741':'#164bdb')+'">',
+    '<meta name="theme-color" content="'+(isHub?'#073741':frame?'#164bdb':'#061927')+'">',
     '<link rel="canonical" href="'+url+'">',
     '<link rel="alternate" hreflang="pt-BR" href="'+ptURL+'">',
     '<link rel="alternate" hreflang="en" href="'+enURL+'">',
@@ -66,16 +68,99 @@ export async function renderPortal(counts,en=false) {
   const preview = async name => inline('image/png',await bytes('review/screenshots/'+name+(en?'-en':'')+'.png'));
   const css = await read('portal/portal.css');
   const script = await read('portal/portal.js');
-  return localize(await read('developer/portal.html'),en)
+  const lang = en?'en':'pt';
+  const story = stories[lang];
+  const [first,last] = localize(await read('developer/portal.html'),en).split('<!-- READING -->');
+  const [experiment,hubSection] = last.split('<!-- CONTINUE -->');
+  return (first+await reading(story,lang,experiment)+hubSection)
+    .replace('WARNING_TEXT',notice(story))
+    .replace('STORY_TITLE',en?'From spreadsheet to platform':'Da planilha à plataforma')
+    .replace('STORY_HEADLINE',en?'From spreadsheet <em>to platform</em>':'Da planilha <em>à plataforma</em>')
+    .replace('STORY_SUBTITLE',en?'How I built a Marketing Intelligence solution for Sebrae Rio':'Como desenvolvi uma solução de Marketing Intelligence para o Sebrae Rio')
+    .replace('STORY_QUESTION',en?'How could I tell how many people signed up for an initiative when several channels claimed the same registration?':'Como saber quantas pessoas se inscreveram em uma iniciativa quando vários canais atribuíam a si a mesma inscrição?')
+    .replace('DEMO_TAG',en?'Synthetic data':'Dados fictícios')
+    .replace('STORY_LINK',en?'Story':'História')
+    .replace('PANEL_NAME',en?'2026 Management Dashboard':'Dashboard Gerencial 2026')
+    .replace('<!-- JOURNEYS -->',journeys(en))
     .replace('</head>',tabIcon+sharing(false,en)+'</head>')
     .replace(/\{\{(\w+)\}\}/g,glyph)
     .replace('/* PORTAL_CSS */',()=>css)
     .replace('/* PORTAL_JS */',()=>script)
     .replace('/* CHANNEL_COUNTS */',JSON.stringify(counts))
     .replace('SEBRAE_LOGO',inline('image/svg+xml',await read('frontend/assets/sebrae.svg')))
-    .replace('AUTHOR_PHOTO',inline('image/png',await bytes('portal/avatar.png')))
+    .replace('AUTHOR_PHOTO',inline('image/webp',await bytes('portal/perfil-2026.png.webp')))
     .replace('PORTFOLIO_PREVIEW',await preview('executive'))
     .replace('MOVIMENTO_PREVIEW',await preview('movimento'))
     .replace('ATLANTICO_PREVIEW',await preview('atlantico'))
     .replace('DEVELOPER_PREVIEW',en?await preview('hub'):inline('image/png',hub));
+}
+
+const stories = JSON.parse(await read('portal/story.json'));
+const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function notice({warning}) {
+  const split = warning.indexOf('.')+1;
+  return '<strong>'+escape(warning.slice(0,split))+'</strong>'+escape(warning.slice(split));
+}
+export function withWarning(html,en=false) {
+  const start = html.indexOf('<div id="intro">');
+  const p = html.indexOf('<p>',start);
+  const end = html.indexOf('</p>',p);
+  if (start<0 || p<0 || end>html.indexOf('id="enter"') || end<0) throw Error('Dashboard welcome changed');
+  return html.slice(0,p)+'<p class="disclosure" style="background:#fff1bd;color:#473400;border-left:4px solid #f0b52c;padding:14px 16px;margin:14px 0;font:16px/1.4 Figtree,sans-serif;border-radius:6px">'+
+    notice(en?stories.en:stories.pt)+html.slice(end);
+}
+
+async function reading({chapters,glossary},lang,experiment) {
+  const en=lang==='en';
+  const acts=en?['The need','Building the platform','The transformation']:['A necessidade','A construção','A transformação'];
+  const art = [
+    ['sheet','A mesma inscrição em duas fontes e a participação em outra iniciativa','One registration in two sources and participation in another initiative'],
+    ['stack','O que cada fonte permite conferir','What each source can verify'],
+    null,
+    ['architecture','Da origem dos registros à consulta gerencial','From source records to the management dashboard'],
+    ['engineering','Hipóteses do agente e cálculos reproduzíveis','Agent hypotheses and reproducible calculations'],
+    ['agents','Divisão do trabalho e revisão independente','Division of work and independent review'],
+    null,
+    ['adapt','Adaptação da edição genérica','Adapting the generic edition']
+  ];
+  const num=i=>String(i+1).padStart(2,'0');
+  const index=chapters.map((c,i)=>'<a href="#chapter-'+(i+1)+'"><span>'+num(i)+'</span>'+escape(c.title)+'</a>').join('');
+
+  const blocks=await Promise.all(chapters.map(async(c,i)=>{
+    const act=i<3?0:i<6?1:2;
+    const terms=c.terms.map(id=>{
+      const {term,definition}=glossary[id];
+      const key='term-'+i+'-'+id;
+      return '<button popovertarget="'+key+'">'+escape(term)+' {{Plus}}</button>'+
+        '<aside popover class="definition" id="'+key+'"><strong>'+escape(term)+'</strong><p>'+escape(definition)+'</p>'+
+        '<button popovertarget="'+key+'" popovertargetaction="hide" aria-label="'+(en?'Close':'Fechar')+'">{{X}}</button></aside>';
+    }).join('');
+    let media='';
+    if(art[i]) {
+      const [name,pt,english]=art[i];
+      const src=await bytes('docs/visual/'+name+'.'+lang+'.png');
+      media='<button class="diagram" aria-haspopup="dialog"><img loading="lazy" width="'+src.readUInt32BE(16)+'" height="'+src.readUInt32BE(20)+'" alt="'+(en?english:pt)+'" src="'+inline('image/png',src)+'"><span>{{Maximize2}}</span></button>';
+    }
+    if(i===2) media=experiment;
+    if(i===6) media='<div class="actions"><a class="cta" href="./case'+(en?'.en':'')+'.html">'+(en?'Open the demo':'Abrir a demonstração')+' {{ArrowUpRight}}</a><a class="quiet" href="#case">'+(en?'Compare layouts':'Comparar layouts')+' {{ArrowUp}}</a></div>';
+    return '<article id="chapter-'+(i+1)+'"><div class="chapter-label">'+num(i)+' &nbsp; / &nbsp; '+acts[act]+'</div>'+
+      '<h2>'+escape(c.title)+'</h2>'+c.paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')+
+      '<div class="notes" role="group" aria-label="'+(en?'Concept notes':'Notas conceituais')+'">'+terms+'</div>'+media+'</article>';
+  }));
+  return '<section id="story" class="frame"><aside class="contents"><h2>'+(en?'In this story':'Neste case')+'</h2>'+index+'</aside><div class="chapters">'+blocks.join('')+
+    '<details class="glossary"><summary>'+(en?'Full glossary':'Glossário completo')+' {{ChevronDown}}</summary><dl>'+
+    Object.values(glossary).sort((a,b)=>a.term.localeCompare(b.term,lang)).map(({term,definition})=>'<dt>'+escape(term)+'</dt><dd>'+escape(definition)+'</dd>').join('')+'</dl></details></div></section>';
+}
+
+function journeys(en) {
+  const items=en?[
+    ['Study','Explore the synthetic dashboard, trace a metric to the engine and replay it in SQL.'],
+    ['Adapt','Unzip the source, give your agent AGENTS.en.md and test the sample mapping against the baseline.'],
+    ['Build','Define your conversion, evidence and access rules. Review the proposed architecture before implementing it.']
+  ]:[
+    ['Estudar','Explore o painel sintético, localize uma métrica no motor e reproduza a conta em SQL.'],
+    ['Adaptar','Extraia o ZIP, entregue AGENTS.md ao seu agente e teste o exemplo de mapeamento contra a referência.'],
+    ['Construir','Defina as regras de conversão, evidência e acesso. Revise com seu agente a arquitetura proposta antes de implementá-la.']
+  ];
+  return '<dl class="routes">'+items.map(([name,text])=>'<dt>'+name+'</dt><dd>'+text+'</dd>').join('')+'</dl>';
 }

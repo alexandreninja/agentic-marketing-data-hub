@@ -1,0 +1,404 @@
+{
+  "pt": {
+    "warning": "ATENÇÃO — DADOS INTEGRALMENTE FICTÍCIOS. Esta demonstração pública foi desenvolvida exclusivamente para fins de portfólio profissional, estudo e reprodução da metodologia. Todos os investimentos, campanhas, indicadores, registros de conversão e resultados apresentados são sintéticos e não representam o desempenho real do Sebrae Rio. A arquitetura e a experiência demonstradas são baseadas no projeto desenvolvido, mas os dados institucionais não são disponibilizados.",
+    "chapters": [
+      {
+        "title": "Tudo começou com uma planilha",
+        "paragraphs": [
+          "Toda semana eu reunia numa planilha os dados de impulsionamento do Sebrae Rio. Para saber quanto havia investido em um evento, eu procurava as campanhas que o divulgavam em diferentes contas e canais.",
+          "Para acompanhar a mídia, eu poderia conectar as plataformas ao Looker Studio. Mas, ao olhar as inscrições atribuídas aos anúncios, eu queria saber também quem atendia aos critérios para participar.",
+          "Ao longo dos anos no Sebrae Rio, aprendi quanto essa resposta varia. Em um edital, a inscrição pode abrir uma etapa de seleção. Um produto pode exigir pagamento. Em um evento, a presença só se confirma no dia. Decidi organizar a análise em torno de cada iniciativa."
+        ],
+        "terms": [
+          "initiative",
+          "qualification"
+        ]
+      },
+      {
+        "title": "Três plataformas, diferentes sistemas",
+        "paragraphs": [
+          "Comecei por Meta Ads, Google Ads e TikTok Ads. Cada plataforma me dizia quanto havia gasto e quantos resultados atribuía aos anúncios. Para conferir as inscrições, precisei mudar de fonte.",
+          "Usei os registros de conversão do SQL Server como referência e os parâmetros de marketing do Salesforce Marketing Cloud para complementar a investigação. No Google Analytics 4, eu podia examinar o percurso digital. O desfecho de um atendimento seguia regras próprias do Sebrae Rio.",
+          "Se duas fontes divergiam, eu investigava o que cada uma tinha contado, em qual período e com que evidência de origem. Um formulário enviado duas vezes e uma inscrição atribuída a dois canais pedem verificações diferentes."
+        ],
+        "terms": [
+          "source",
+          "attribution",
+          "utm"
+        ]
+      },
+      {
+        "title": "Quanto custa um lead para o Sebrae Rio?",
+        "paragraphs": [
+          "Imagine que uma empreendedora veja um anúncio no Instagram, volte por uma busca paga e se inscreva no evento. Mesmo que os dois canais recebam crédito, conto uma vez o interesse dela naquele evento. Se também se inscrever em um edital, conto outro par de pessoa e iniciativa.",
+          "Primeiro aplico os filtros. Depois reúno os pares distintos com evidência de mídia paga. Para calcular o custo por lead vinculado, uso apenas os pares com vínculo aceito a uma campanha e o investimento correspondente. O custo por resultado publicitário responde a outra pergunta, definida pelo objetivo do anúncio.",
+          "Na entrega, priorizei o custo por lead vinculado nas campanhas de geração de leads. O investimento geral por lead me dava uma visão complementar. Já o custo de aquisição de cliente ficou indisponível, porque eu não tinha como confirmar quem havia se tornado cliente."
+        ],
+        "terms": [
+          "pair",
+          "cpr",
+          "cpl",
+          "cac"
+        ]
+      },
+      {
+        "title": "Da necessidade à arquitetura",
+        "paragraphs": [
+          "Imagine tentar reconstruir o gasto de março pelo nome de uma campanha em dezembro. Nesse intervalo, ela pode ter sido renomeada ou reutilizada. A divulgação também pode ter migrado de conta. Para recuperar o histórico de 2026, precisei distinguir a identidade da campanha das informações que mudam com o tempo.",
+          "No BigQuery, organizei os dados em camadas. Preservei a origem dos registros, reconciliei mídia e conversões e preparei os indicadores para cada consulta. Assim, pude investigar um valor do painel voltando às regras que o produziram.",
+          "Uma API no Cloud Run levou os resultados ao painel em Salesforce CloudPages. Usei o Cloud Storage para os criativos e o Firestore para manter o estado da sessão."
+        ],
+        "terms": [
+          "backfill",
+          "medallion",
+          "api"
+        ]
+      },
+      {
+        "title": "A inteligência artificial não faz as contas",
+        "paragraphs": [
+          "Um agente pode sugerir que o custo caiu porque chegaram mais inscrições. Eu começaria conferindo se o período mudou ou se mais registros passaram a ter vínculo com campanhas. Uma explicação plausível ainda precisa passar por esse teste.",
+          "Na plataforma, escrevi as regras de cálculo em SQL e Python. Na demonstração, o navegador e a API usam o mesmo motor em JavaScript. Para conferir os resultados, também posso repetir os cálculos em SQL.",
+          "Duas implementações podem reproduzir o mesmo erro. Para decidir se escolhi a conta certa, preciso voltar à pergunta de negócio e examinar quem entrou no denominador."
+        ],
+        "terms": [
+          "determinism",
+          "mcp",
+          "contract"
+        ]
+      },
+      {
+        "title": "O desafio de construir com agentes",
+        "paragraphs": [
+          "De uma sessão para outra, eu precisava preservar decisões tão específicas quanto a diferença entre o total de leads exibido e o conjunto usado para calcular o custo. Passei a registrar no Git a regra, a versão do código e o teste que permitiria retomá-la.",
+          "Em uma rodada de revisão, distribuí a verificação entre agentes especializados e pedi a outro agente que reproduzisse as falhas de forma independente. Ao voltar à visão geral, por exemplo, a interface ainda usava dados da tela de investimentos.",
+          "Depois da correção, repeti o percurso. Esse tipo de verificação orientou minhas decisões de avançar ou rever cada etapa, inclusive quando os totais pareciam corretos."
+        ],
+        "terms": [
+          "context",
+          "handoff",
+          "agents",
+          "gate"
+        ]
+      },
+      {
+        "title": "A plataforma ganha vida",
+        "paragraphs": [
+          "Em 19 de dezembro de 2026, entreguei a Plataforma de Gestão de Tráfego do Sebrae Rio. No Dashboard Gerencial, pude começar pelo investimento de uma iniciativa e chegar às campanhas, aos anúncios e às peças que a divulgaram.",
+          "Na demonstração, escolha Inscrições em Objetivo e abra Resultados. Compare a contagem dos anúncios com a de leads distintos. Depois, mantenha os filtros e alterne entre Executive, Movimento e Atlântico para escolher como quer ler os mesmos dados."
+        ],
+        "terms": [
+          "scope",
+          "coverage"
+        ]
+      },
+      {
+        "title": "Do case ao conhecimento compartilhado",
+        "paragraphs": [
+          "Hoje, quando volto à pergunta da planilha, consigo mostrar o investimento de um evento e explicar quais inscrições entraram na conta. Para saber quanto custou trazer cada participante, ainda preciso conferir a presença.",
+          "Foi desse trabalho que extraí o Agentic Marketing Data Hub. Na edição genérica, você pode estudar os cálculos, adaptar uma fonte ou construir sua própria plataforma com a ajuda do seu agente de IA. A primeira decisão continua sendo sua. O que conta como resultado no seu negócio?",
+          "Para 2027, minha proposta é atualizar os dados todos os dias. Antes, preciso validar se as mesmas regras funcionam à medida que chegam novos registros."
+        ],
+        "terms": [
+          "independence",
+          "spec"
+        ]
+      }
+    ],
+    "glossary": {
+      "initiative": {
+        "term": "Iniciativa",
+        "definition": "Evento, produto, edital ou jornada com objetivo próprio. Pode reunir campanhas de várias contas e plataformas."
+      },
+      "qualification": {
+        "term": "Qualificação",
+        "definition": "Verificação dos critérios de uma iniciativa. Um lead identificado registrou interesse e ainda pode depender de seleção ou confirmação."
+      },
+      "source": {
+        "term": "Fonte por domínio",
+        "definition": "A fonte de referência depende da pergunta. Para gasto, consulto a plataforma de mídia. Para inscrição, o registro de conversão."
+      },
+      "attribution": {
+        "term": "Atribuição",
+        "definition": "Regra que associa um resultado a uma interação dentro de uma janela de tempo. Mais de um canal pode receber crédito sem que isso prove causalidade."
+      },
+      "utm": {
+        "term": "UTM",
+        "definition": "Parâmetro de um link que registra, por exemplo, origem, meio ou campanha. Ajuda a conferir o caminho até o formulário."
+      },
+      "pair": {
+        "term": "Pessoa × iniciativa",
+        "definition": "Unidade de deduplicação. Depois de aplicar os filtros, conto cada pessoa uma vez por iniciativa elegível, mesmo que apareça em vários canais."
+      },
+      "cpr": {
+        "term": "CPR",
+        "definition": "Custo por resultado publicitário. Divido o gasto pelos resultados comparáveis de um mesmo objetivo, como inscrições."
+      },
+      "cpl": {
+        "term": "CPL",
+        "definition": "Custo por lead. O investimento e os leads precisam cobrir o mesmo universo. O CPL vinculado exige evidência da campanha."
+      },
+      "cac": {
+        "term": "CAC",
+        "definition": "Custo de aquisição de cliente. Exige um critério de aquisição, clientes novos confirmados e custos compatíveis com esse grupo."
+      },
+      "backfill": {
+        "term": "Backfill",
+        "definition": "Processamento retroativo de um período. Recuperar o histórico uma vez e atualizá-lo todos os dias são operações diferentes."
+      },
+      "medallion": {
+        "term": "Medallion",
+        "definition": "Organização em camadas. Bronze preserva a origem, Silver harmoniza os registros e Gold fornece os indicadores para consulta."
+      },
+      "api": {
+        "term": "API",
+        "definition": "Interface de programação que define as consultas disponíveis e o formato da resposta. O painel pede indicadores para os filtros escolhidos."
+      },
+      "determinism": {
+        "term": "Determinismo",
+        "definition": "Com os mesmos dados, filtros e regras, o cálculo se repete. Um erro na regra também pode se repetir."
+      },
+      "mcp": {
+        "term": "MCP",
+        "definition": "O Model Context Protocol permite que um agente descubra e use ferramentas autorizadas, como uma consulta de indicadores."
+      },
+      "contract": {
+        "term": "Contrato de dados",
+        "definition": "Especificação dos campos, unidades e estados válidos. Um custo indisponível tem significado diferente de custo zero."
+      },
+      "context": {
+        "term": "Engenharia de contexto",
+        "definition": "Seleção de instruções, evidências e ferramentas para cada tarefa. Em conversas extensas, o modelo pode deixar de aproveitar detalhes importantes, efeito chamado context rot."
+      },
+      "handoff": {
+        "term": "Handoff",
+        "definition": "Registro para retomar o trabalho. Inclui a versão, a decisão, a evidência e as pendências. Um ADR documenta o motivo de uma decisão de arquitetura."
+      },
+      "agents": {
+        "term": "Orquestração multiagente",
+        "definition": "Distribuição de tarefas entre agentes com responsabilidades específicas. A revisão independente tenta reproduzir o problema com evidência própria."
+      },
+      "gate": {
+        "term": "Stage-Gate",
+        "definition": "Organização por etapas com critérios explícitos para uma pessoa decidir se o trabalho pode avançar."
+      },
+      "scope": {
+        "term": "Recorte",
+        "definition": "Conjunto de registros selecionados pelo período e pelos filtros. Ao mudar um filtro, recalculo os pares distintos."
+      },
+      "coverage": {
+        "term": "Cobertura",
+        "definition": "Parte do recorte para a qual existe a evidência necessária. Um dado ausente pode impedir o cálculo mesmo quando há gasto registrado."
+      },
+      "independence": {
+        "term": "Independência de modelo",
+        "definition": "O cálculo funciona sem depender de um fornecedor de modelos de linguagem. Você escolhe o assistente que vai usar para estudar ou adaptar o código."
+      },
+      "spec": {
+        "term": "Desenvolvimento orientado por especificações",
+        "definition": "Cada requisito orienta a implementação e define uma condição verificável. Por exemplo, um divisor zero deve deixar o custo indisponível."
+      }
+    }
+  },
+  "en": {
+    "warning": "WARNING — ALL DATA IS FICTIONAL. I developed this public demonstration solely for my professional portfolio, for study and to illustrate how to reproduce the methodology. All spending figures, campaigns, metrics, conversion records and results shown are synthetic and do not represent Sebrae Rio’s actual performance. The architecture and user experience reflect the original project. No institutional data is shared.",
+    "chapters": [
+      {
+        "title": "It started with a spreadsheet",
+        "paragraphs": [
+          "Every week, I brought Sebrae Rio’s paid media figures together in a spreadsheet. To work out how much I’d spent promoting one event, I had to track down the campaigns behind it across several accounts and channels.",
+          "I could have connected the ad platforms to Looker Studio to monitor the campaigns. Looking at the registrations credited to those ads, I also wanted to know who was eligible to take part.",
+          "Over the years at Sebrae Rio, I’d learned how much the answer varies. Applying to a program can be the first step in a selection process. A product may require payment. For an event, I can only confirm attendance on the day. I decided to organize the analysis around each initiative."
+        ],
+        "terms": [
+          "initiative",
+          "qualification"
+        ]
+      },
+      {
+        "title": "Three ad platforms and a different set of records",
+        "paragraphs": [
+          "I started with Meta Ads, Google Ads and TikTok Ads. Each told me how much I’d spent and how many results it credited to the ads. To check registrations, I needed another source.",
+          "I used conversion records in SQL Server as my reference and drew on marketing parameters in Salesforce Marketing Cloud for additional context. Google Analytics 4 could help me trace the online journey. Sebrae Rio had its own rules for confirming who ultimately received a service.",
+          "When sources disagreed, I checked what each had counted, over which period and with what evidence of origin. A duplicate form submission and a single registration credited to two channels call for different checks."
+        ],
+        "terms": [
+          "source",
+          "attribution",
+          "utm"
+        ]
+      },
+      {
+        "title": "How much does a lead cost Sebrae Rio?",
+        "paragraphs": [
+          "Imagine a business owner who sees an Instagram ad, returns through paid search and registers for the event. Even if both channels get credit, I count her once for that event. If she also applies to a program, I count a second person–initiative pair.",
+          "I apply the filters first, then count distinct pairs with evidence of paid traffic. To calculate cost per linked lead, I use only pairs with a verified campaign link and the corresponding spend. Cost per ad result answers a different question, one that depends on the campaign objective.",
+          "For lead generation campaigns, I prioritized cost per linked lead. Overall spend per lead gave me a broader view. Customer acquisition cost remained unavailable because I couldn’t verify who had become a customer."
+        ],
+        "terms": [
+          "pair",
+          "cpr",
+          "cpl",
+          "cac"
+        ]
+      },
+      {
+        "title": "From business needs to architecture",
+        "paragraphs": [
+          "Try reconstructing March spending from a campaign’s name in December. Someone may have renamed or reused it, or moved the promotion to another account. To reconstruct 2026, I needed to distinguish campaign identity from details that change over time.",
+          "I organized the data in layers in BigQuery. I preserved the source records, reconciled ad data with conversions and prepared the metrics for each query. That gave me a way to trace a dashboard figure back to the rules behind it.",
+          "An API on Cloud Run served the results to the dashboard on Salesforce CloudPages. I used Cloud Storage for ad creative and Firestore for session state."
+        ],
+        "terms": [
+          "backfill",
+          "medallion",
+          "api"
+        ]
+      },
+      {
+        "title": "AI doesn’t do the math",
+        "paragraphs": [
+          "An agent might suggest that costs fell because more people registered. I’d first check whether the reporting period changed or whether more records could be linked to campaigns. A plausible explanation still needs testing.",
+          "I wrote the platform’s calculation rules in SQL and Python. In the demo, the browser and the API share a JavaScript engine. I can also run the calculations independently in SQL.",
+          "Two implementations can repeat the same mistake. To decide whether I chose the right calculation, I have to go back to the business question and check who made it into the denominator."
+        ],
+        "terms": [
+          "determinism",
+          "mcp",
+          "contract"
+        ]
+      },
+      {
+        "title": "The challenge of building with agents",
+        "paragraphs": [
+          "Between sessions, I needed to preserve decisions as specific as the difference between the lead count on screen and the subset used to calculate cost. I started recording the rule, code version and corresponding test in Git.",
+          "During one review, I split the checks among specialist agents and asked another agent to reproduce the failures independently. For example, navigating back to the overview left the interface using data from the spending screen.",
+          "After the fix, I repeated the same steps. Checks like this helped me decide when to move on and when to revisit a stage, even when the totals looked right."
+        ],
+        "terms": [
+          "context",
+          "handoff",
+          "agents",
+          "gate"
+        ]
+      },
+      {
+        "title": "The platform comes to life",
+        "paragraphs": [
+          "On December 19, 2026, I delivered Sebrae Rio’s Paid Media Management Platform. In the Management Dashboard, I could start with spending on an initiative and drill down to the campaigns, ads and creative behind it.",
+          "In the demo, set Objective to Registrations and open Results. Compare the ad results with the distinct lead count. Keep the filters in place and switch between Executive, Motion and Atlantic to see which layout works best for you."
+        ],
+        "terms": [
+          "scope",
+          "coverage"
+        ]
+      },
+      {
+        "title": "Sharing what I learned",
+        "paragraphs": [
+          "When I return to the question behind the spreadsheet, I can now trace spending on an event and explain which registrations count. To work out the cost per attendee, I still need to check attendance.",
+          "I drew on that work to build the Agentic Marketing Data Hub. In the standalone edition, you can study the calculations, adapt a source or build your own platform with your AI agent. The first decision is yours. What counts as a result in your business?",
+          "For 2027, I’m proposing daily updates. I first need to verify that the same rules hold as new records arrive."
+        ],
+        "terms": [
+          "independence",
+          "spec"
+        ]
+      }
+    ],
+    "glossary": {
+      "initiative": {
+        "term": "Initiative",
+        "definition": "An event, product, call for applications or customer journey with its own objective. It can span multiple ad accounts and platforms."
+      },
+      "qualification": {
+        "term": "Qualification",
+        "definition": "Checking an initiative’s eligibility criteria. An identified lead has expressed interest and may still need to pass selection or confirm participation."
+      },
+      "source": {
+        "term": "Source of record",
+        "definition": "The question determines the source. I check the ad platform for spend and the conversion record for registration."
+      },
+      "attribution": {
+        "term": "Attribution",
+        "definition": "A rule for crediting a result to an interaction within a time window. Several channels can receive credit without establishing causality."
+      },
+      "utm": {
+        "term": "UTM",
+        "definition": "A link parameter that records the source, medium or campaign. It helps trace the path to a form."
+      },
+      "pair": {
+        "term": "Person × initiative",
+        "definition": "The unit of deduplication. After filtering, I count a person once per eligible initiative across channels."
+      },
+      "cpr": {
+        "term": "CPR",
+        "definition": "Cost per ad result. I divide spend by comparable results for a single objective, such as registrations."
+      },
+      "cpl": {
+        "term": "CPL",
+        "definition": "Cost per lead. Spend and leads must cover the same scope. Linked CPL requires evidence connecting leads to a campaign."
+      },
+      "cac": {
+        "term": "CAC",
+        "definition": "Customer acquisition cost. It requires a definition of acquisition, confirmed new customers and costs corresponding to that group."
+      },
+      "backfill": {
+        "term": "Backfill",
+        "definition": "Processing data for an earlier period. Reconstructing history once and refreshing it daily are separate operations."
+      },
+      "medallion": {
+        "term": "Medallion",
+        "definition": "A layered approach to data. Bronze preserves source records, Silver reconciles them and Gold serves metrics for queries."
+      },
+      "api": {
+        "term": "API",
+        "definition": "An application programming interface defines available queries and response formats. The dashboard requests metrics for the selected filters."
+      },
+      "determinism": {
+        "term": "Determinism",
+        "definition": "The same data, filters and rules produce the same calculation. A flawed rule can be just as repeatable."
+      },
+      "mcp": {
+        "term": "MCP",
+        "definition": "The Model Context Protocol lets an agent discover and use authorized tools, such as a query for metrics."
+      },
+      "contract": {
+        "term": "Data contract",
+        "definition": "A specification of fields, units and valid states. An unavailable cost has a different meaning from zero cost."
+      },
+      "context": {
+        "term": "Context engineering",
+        "definition": "Selecting instructions, evidence and tools for a task. In long conversations a model can lose track of important details, an effect known as context rot."
+      },
+      "handoff": {
+        "term": "Handoff",
+        "definition": "A record for resuming work, including the version, decision, evidence and open issues. An architecture decision record (ADR) explains why a design choice was made."
+      },
+      "agents": {
+        "term": "Multi-agent orchestration",
+        "definition": "Coordinating agents with different responsibilities. An independent reviewer tries to reproduce an issue using fresh evidence."
+      },
+      "gate": {
+        "term": "Stage-Gate",
+        "definition": "A process with explicit criteria at each stage for a human decision on whether to proceed."
+      },
+      "scope": {
+        "term": "Scope",
+        "definition": "The records selected by the date range and filters. I recalculate distinct pairs whenever a filter changes."
+      },
+      "coverage": {
+        "term": "Coverage",
+        "definition": "The portion of a selection with the required evidence. Missing data can prevent a calculation even when spend is known."
+      },
+      "independence": {
+        "term": "Model independence",
+        "definition": "Calculations run independently of language model providers. You choose which assistant to use to study or adapt the code."
+      },
+      "spec": {
+        "term": "Spec-driven development",
+        "definition": "Each requirement guides implementation and defines a testable condition. For example, a zero denominator should leave cost unavailable."
+      }
+    }
+  }
+}

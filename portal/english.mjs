@@ -1,16 +1,12 @@
 // Build-time translation keeps each page readable before JavaScript runs.
 const copy = {
-  'Dashboard Gerencial 2026 · Plataforma de Gestão de Tráfego do Sebrae Rio':'2026 Management Dashboard · Sebrae Rio Paid Media Management Platform',
   'Explore campanhas, investimentos e conversões por iniciativa na Plataforma de Gestão de Tráfego do Sebrae Rio. Demonstração com dados sintéticos.':'Explore spend, campaigns and conversions by initiative in the Sebrae Rio paid media dashboard. Demo with synthetic data.',
   'Ir para o dashboard':'Skip to dashboard',
-  'Marketing e Comunicação':'Marketing and Communications',
   'Principal':'Main',
   'Metodologia':'Methodology',
   'Criar meu painel':'Build my dashboard',
   'Usar tema escuro':'Use dark theme',
   'Plataforma de Gestão de Tráfego':'Paid Media Management Platform',
-  'Dashboard<br>Gerencial <em>2026</em>':'Management<br>Dashboard <em>2026</em>',
-  'Quanto foi investido em cada iniciativa? Compare campanhas do Google Ads, Meta Ads e TikTok Ads e confira quais conversões vieram de mídia paga.':'How much did each initiative cost? Compare Google Ads, Meta Ads and TikTok Ads campaigns and see which conversions came from paid media.',
   'Explorar o dashboard':'Explore the dashboard',
   'HTML offline':'Offline HTML',
   'Demonstração não oficial e não comercial com dados sintéticos.':'Unofficial, noncommercial demo with synthetic data.',

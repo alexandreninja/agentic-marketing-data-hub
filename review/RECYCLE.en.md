@@ -2,6 +2,8 @@
 
 [Português](RECYCLE.md) · [English](RECYCLE.en.md) · [Home](../README.en.md) · [Evidence](../EVIDENCE_INDEX.json) · [Image catalog and production notes](../docs/visual/README.en.md)
 
+> Historical G4.5 record. See the [portfolio review](PORTFOLIO.en.md) for current criteria and screenshots.
+
 **Awaiting visual approval.** Pages still serves `986459c199fd7f84ba2857207f0f1fe657494a33`. The previous candidate is [a78e796](https://github.com/alexandreninja/agentic-marketing-data-hub/tree/a78e79609856218ac4737338f4703d2e45c84aff). Use the SHA of the **Verify candidate** run on `codex/portfolio-experience` to identify the revision.
 
 Extract that run’s artifact or follow the [local build instructions](../docs/guide.en.md#reproduction). Open `index.html` with the folder intact and select **English**.

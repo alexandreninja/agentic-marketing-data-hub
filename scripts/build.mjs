@@ -5,7 +5,7 @@ import {build} from 'vite';
 import {generate} from '../data/generate.mjs';
 import {makeModel} from '../data/model.mjs';
 import {packageDeveloper, thirdPartyNotices} from './package-developer.mjs';
-import {renderPortal, publicFiles, sharing, tabIcon} from './portal.mjs';
+import {withWarning, renderPortal, publicFiles, sharing, tabIcon} from './portal.mjs';
 import {localize} from '../portal/english.mjs';
 import {englishDashboard} from '../portal/dashboard-en.mjs';
 
@@ -63,6 +63,8 @@ if (!html.includes(policy)) throw new Error('Required content security policy mi
 new Function(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
 
 const offlineName = 'agentic-marketing-data-hub.html';
+const original = html;
+html = withWarning(original);
 const online = html.replace('</footer>', '<a href="../">Ver edições</a><a href="../' + offlineName +
   '" download>Baixar versão offline</a></footer>');
 const configFile = new URL('developer/vite.config.mjs', root);
@@ -75,7 +77,7 @@ const developer = injectPolicy(hubHtml).replace('</head>', () => tabIcon +
 // Only the portal and hosted Hub have a local apple-touch-icon. Offline files remain data-only.
 const withLocalIcon = page => page.replace('img-src data:;', "img-src data: 'self';");
 const developerHosted = withLocalIcon(developer).replace('</head>', sharing(true)+'<meta name="editions-portal" content="available"></head>');
-const translated=englishDashboard(html);
+const translated=withWarning(englishDashboard(original),true);
 if (process.argv.includes('--previews')) {
   await writeFile(new URL('dashboard.en.html',out),translated);
   await writeFile(new URL('developer/index.html',out),developerHosted);

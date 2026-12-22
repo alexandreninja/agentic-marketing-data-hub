@@ -10,6 +10,7 @@
 | G3 · Publicação | [Portal ativo](https://alexandreninja.github.io/agentic-marketing-data-hub/) em `986459c199fd7f84ba2857207f0f1fe657494a33` |
 | G4.1–4.4 · Experiência de portfólio | [Candidato anterior a78e796](review/G4.md) em `codex/portfolio-experience` |
 | G4.5 · Aceite visual | [Redesign do dashboard e evidências](review/RECYCLE.md). Aguardando decisão humana. Sem integração em main ou atualização do Pages |
+| Goal 03 · Portfólio | [Comparativo e retomada](review/PORTFOLIO.md). Aguardando aceite editorial e visual. Pages preservado. |
 
 A referência é a entrega gerencial de 19/12/2026. Os arquivos públicos de prova documentam o candidato de portfólio. A revisão de procedência mantém seus recibos em custódia privada.
 

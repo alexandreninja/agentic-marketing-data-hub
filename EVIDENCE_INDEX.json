@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "visibility": "portfolio",
   "historicalBasis": {
     "delivery": "2026-12-19",
@@ -16,7 +16,10 @@
     "preservedCheckpoint": "eeba5110287e2455a37a7cd0fd7c2753e11ebd96",
     "publishedBaseline": "986459c199fd7f84ba2857207f0f1fe657494a33",
     "integrationBranch": "codex/portfolio-experience",
-    "gate": "G4.5 RECYCLE awaiting human visual approval",
+    "gate": "Goal 03 candidate awaiting visual and editorial approval",
+    "previousCandidate": "b76e449904c141e26ec7ee2a50dc5e088492638d",
+    "reading": "review/reading.json",
+    "story": "portal/story.json",
     "visualManifest": "docs/visual/manifest.json",
     "tourManifest": "docs/visual/tour.json",
     "storyboards": ["docs/visual/script.md", "docs/visual/script.en.md"],
@@ -26,8 +29,8 @@
     "dataSeed": 814713,
     "buildManifest": "dist/manifest.json",
     "sanitizationManifest": "review/sanitization.json",
-    "review": "review/RECYCLE.md",
-    "previousReview": "review/G4.md",
+    "review": "review/PORTFOLIO.md",
+    "previousReview": "review/RECYCLE.md",
     "browserResults": "review/browser-results.json",
     "integratedBrowserResults": "review/browser-editions.json",
     "distribution": {
@@ -60,6 +63,10 @@
     },
     "tests": [
       "tests/model.test.mjs",
+      "tests/archive.test.mjs",
+      "tests/reuse.test.mjs",
+      "tests/reading.mjs",
+      "scripts/story.mjs",
       "tests/editions.test.mjs",
       "tests/editorial.test.mjs",
       "tests/browser.mjs",

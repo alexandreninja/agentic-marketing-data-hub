@@ -467,13 +467,13 @@ function App() {
         {modal.kind === 'reuse' && <>
           <p>{t('Esta arquitetura deriva da plataforma de gestão de tráfego desenvolvida pelo autor. O painel calcula indicadores no navegador e funciona offline com a base sintética incluída.', 'This architecture is based on the author’s paid media management platform. The dashboard calculates metrics in your browser and runs offline with the included synthetic dataset.')}</p>
           <Metadata entries={[
-            [t('O que adaptar', 'What to adapt'), t('Personalize a interface e os componentes. Para substituir o catálogo, mapeie os dados de origem ao contrato e reproduza os testes do motor.', 'Customize the interface and components. To replace the catalog, map your source data to the contract and rerun the engine tests.')],
-            [t('O que implementar', 'What to implement'), t('Os modelos de conectores e infraestrutura exigem configuração e integração com suas fontes.', 'The connector and infrastructure templates require configuration and integration with your sources.')],
-            [t('Com um agente de IA', 'With an AI agent'), t('Use o guia de reprodução e as instruções do repositório para orientar as mudanças e verificar cada resultado.', 'Use the reproduction guide and repository instructions to plan your changes and verify each result.')]
+            [t('Estudar', 'Study'), t('Siga o README do pacote genérico para conferir a mesma seleção no painel, na API local e no SQLite.', 'Follow the README in the generic package to compare the same selection in the dashboard, local API and SQLite.')],
+            [t('Adaptar', 'Adapt'), t('Experimente o formulário fictício do pacote e descubra por que quatro envios acrescentam apenas dois leads.', 'Try the sample form in the package and find out why four submissions add only two leads.')],
+            [t('Construir', 'Build'), t('Use o roteiro de AGENTS.md no ZIP com seu agente de IA para definir fontes, regras e testes. Crie sua própria identidade e infraestrutura.', 'Use AGENTS.en.md in the ZIP with your AI assistant to define sources, rules and tests. Bring your own identity and infrastructure.')]
           ]} />
           <div className="reuse-links">
             {hasPortal && <a download="agentic-marketing-data-hub-source.zip" href="../databuilder-source.zip"><Download size={16}/> {t('Código reutilizável', 'Reusable code')}</a>}
-            <a href="https://github.com/alexandreninja/agentic-marketing-data-hub"><Code2 size={16}/> {t('Repositório', 'Repository')}</a>
+            <a href={`https://github.com/alexandreninja/agentic-marketing-data-hub/blob/codex/portfolio-experience/developer/REUSE${english ? '.en' : ''}.md`}><Code2 size={16}/> {t('Guia do Hub', 'Hub guide')}</a>
           </div>
         </>}
         {modal.kind === 'methods' && <>
