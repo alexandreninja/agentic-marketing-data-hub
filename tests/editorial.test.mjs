@@ -77,14 +77,32 @@ test('portfolio narrative uses reproducible denominators, coverage and rounding'
   assert.deepEqual([zero.spend,zero.result,zero.leads,zero.cplConsolidated],[7889,16,0,null]);
 });
 
-test('all sixteen bilingual illustrations match the PNG dimensions and hashes', async () => {
+test('all nineteen bilingual illustrations match the PNG dimensions and hashes', async () => {
   const {files} = JSON.parse(await read('docs/visual/manifest.json'));
-  assert.equal(Object.keys(files).length,32);
+  assert.equal(Object.keys(files).length,38);
   for (const [name,entry] of Object.entries(files)) {
     const bytes = await read('docs/visual/'+name);
     assert.equal(digest(bytes),entry.sha256,name);
     assert.deepEqual([bytes.length,bytes.readUInt32BE(16),bytes.readUInt32BE(20)],
       [entry.bytes,entry.width,entry.height],name);
     assert.ok(files[name.replace('.pt.', '.en.')] && files[name.replace('.en.', '.pt.')]);
+  }
+});
+
+test('READMEs provide a three-step animation and matching stills in each language', async () => {
+  const files = JSON.parse(await read('docs/visual/tour.json'));
+  for (const lang of ['pt','en']) {
+    const suffix = lang==='pt' ? '.md' : '.en.md';
+    const article = (await read('README'+suffix)).toString();
+    const walk = (await read('docs/tour'+suffix)).toString();
+    const name = 'tour.'+lang+'.gif';
+    assert.ok(article.includes('docs/visual/'+name) && article.includes('docs/tour'+suffix));
+    assert.doesNotMatch(article,/Portfolio Edition|Developer Edition/);
+    const gif = await read('docs/visual/'+name);
+    assert.equal(digest(gif),files[name].sha256);
+    assert.deepEqual([gif.length,gif.readUInt16LE(6),gif.readUInt16LE(8)],[files[name].bytes,1024,576]);
+    assert.deepEqual(files[name].ms,[5000,5000,5000]);
+    for(const file of files[name].sources) assert.ok(walk.includes('visual/'+file));
+    for(const kind of ['NOTE','TIP','IMPORTANT']) assert.ok(article.includes('> [!'+kind+']'));
   }
 });

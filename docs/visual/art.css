@@ -12,7 +12,8 @@
 }
 * { box-sizing: border-box; }
 nav { display:flex; align-items:center; justify-content:center; gap:4px 18px; padding:8px 12px; background:white; flex-wrap:wrap; }
-nav a,nav select { display:inline-flex; align-items:center; min-height:44px; color:#123796; font:700 1rem Figtree,sans-serif; }
+nav button { cursor:pointer; border:0; padding:0; background:transparent; }
+nav a,nav button,nav select { display:inline-flex; align-items:center; min-height:44px; color:#123796; font:700 1rem Figtree,sans-serif; }
 nav [aria-current] { color:#10254c; text-decoration:none; }
 nav select { border:1px solid #c3d0d5; background:white; padding:0 10px; border-radius:6px; max-width:100%; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: Figtree, Arial, sans-serif; }
@@ -242,4 +243,33 @@ header::after {
   .mast-label { font-size: 15px; }
   .ribbons { width: 42%; opacity: .8; }
   .cover footer,.social footer,.thumbnail footer { max-width:66%; }
+}
+
+/* Three chapters of the dashboard walkthrough */
+.overview,.objective,.results {
+  --ink:#fff; --accent:#9cf0bc; --muted:#e1ecff; --faint:#6584dc;
+  color:white; background:linear-gradient(48deg,#0b226b,#2145c5 73%,#294de0);
+}
+.walk { flex:1; display:grid; grid-template-columns:32% 63%; gap:5%; align-items:center; padding-bottom:38px; }
+.steps { display:flex; align-items:center; gap:10px; font:700 22px Figtree; margin-bottom:65px; }
+.steps i { display:block; width:58px; height:14px; transform:skew(-13deg); background:#6682e3; }
+.steps .now { background:#9cf0bc; }
+.steps i:last-child { margin-right:14px; }
+.walk .eyebrow { color:#fff; font-size:23px; }
+.walk h1 { font-size:clamp(52px,4.9vw,82px); line-height:1.05; margin:21px 0 27px; }
+.walk p { font-size:clamp(25px,1.92vw,32px); line-height:1.38; text-wrap:pretty; }
+.snapshot { position:relative; }
+.snapshot>img { width:100%; display:block; border:4px solid #d9e8ff; border-radius:13px; box-shadow:0 28px 60px #04165359; }
+.magnify { position:absolute; right:5%; bottom:-9%; width:43%; overflow:hidden; border-radius:18px; box-shadow:0 16px 35px #09246766,0 0 0 6px #94f2bb; }
+.objective .magnify { width:65%; }
+.magnify img { position:absolute; max-width:none; }
+@media(max-width:1100px){
+  .walk {grid-template-columns:minmax(0,1fr);gap:26px; padding:15px 0 65px}
+  .walk h1 {font-size:clamp(40px,7vw,66px);margin:14px 0}
+  .walk p {font-size:21px}
+  .walk .eyebrow {font-size:15px}
+  .steps {font-size:16px;margin-bottom:24px}
+  .steps i {width:32px;height:9px}
+  .magnify {border-radius:7px;box-shadow:0 10px 20px #09246755,0 0 0 3px #94f2bb}
+  .walk+footer span:last-child {white-space:normal}
 }

@@ -1,0 +1,30 @@
+{
+  "tour.pt.gif": {
+    "sources": [
+      "overview.pt.png",
+      "objective.pt.png",
+      "results.pt.png"
+    ],
+    "ms": [
+      5000,
+      5000,
+      5000
+    ],
+    "bytes": 206782,
+    "sha256": "9059723131fb1108f33d0309c6b5c16a7c8a6297ad826a902c43026bdf346b30"
+  },
+  "tour.en.gif": {
+    "sources": [
+      "overview.en.png",
+      "objective.en.png",
+      "results.en.png"
+    ],
+    "ms": [
+      5000,
+      5000,
+      5000
+    ],
+    "bytes": 206322,
+    "sha256": "eab4744158d32534a7bd45edc7b61e30208736a135b60668642a24cd5ab5a3af"
+  }
+}

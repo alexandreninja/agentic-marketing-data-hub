@@ -94,6 +94,11 @@ for file in paths:
                 failures.append(file + ": unrecognized_font")
         elif "frontend/assets/" + family + "-OFL.txt" not in paths:
             failures.append(file + ": missing_license")
+    elif re.fullmatch(r"docs/visual/tour[.](pt|en)[.]gif", file):
+        data = path.read_bytes()
+        info = json.loads((ROOT / "docs/visual/tour.json").read_text(encoding="utf-8"))[path.name]
+        if not data.startswith(b"GIF89a") or data[-1:] != b";" or sha256(data).hexdigest() != info["sha256"]:
+            failures.append(file + ": invalid_animation")
     elif re.fullmatch(r"portal/avatar\.png|review/screenshots/((before|previous)/)?[a-z-]+\.png|docs/visual/([a-z-]+\.(pt|en)|icon-(16|32|48|180|192|512))\.png", file):
         if not path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
             failures.append(file + ": invalid_png")
@@ -165,7 +170,7 @@ for revision in history.stdout.decode().splitlines():
         if mode == "120000" or kind != "blob":
             failures.append(revision[:7] + "/" + file + ": unexpected_git_mode")
             continue
-        if file not in ALLOWED_BINARY and not file.endswith(".png"):
+        if file not in ALLOWED_BINARY and not file.endswith(".png") and not re.fullmatch(r"docs/visual/tour[.](pt|en)[.]gif", file):
             objects.setdefault(object_id, revision[:7] + "/" + file)
 if objects:
     batch = subprocess.check_output(["git", "cat-file", "--batch"], cwd=ROOT,

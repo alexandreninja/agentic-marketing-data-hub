@@ -50,11 +50,11 @@ A primeira revisão apontou que o título legado e o retorno no rodapé do paine
 
 | Evidência | Resultado |
 | --- | --- |
-| [Suíte analítica](../tests/model.test.mjs), [edições](../tests/editions.test.mjs) e [regressão editorial](../tests/editorial.test.mjs) | 13 testes. Seed 814713, 1.980 observações, 748 pares, 701 vinculados, 47 adicionais e CPR anual indisponível. Replay SQLite em cinco recortes. |
+| [Suíte analítica](../tests/model.test.mjs), [edições](../tests/editions.test.mjs) e [regressão editorial](../tests/editorial.test.mjs) | 14 testes. Seed 814713, 1.980 observações, 748 pares, 701 vinculados, 47 adicionais e CPR anual indisponível. Replay SQLite em cinco recortes. |
 | [Portfolio](browser-results.json) e [comparação no navegador](browser-editions.json) | Três layouts, temas, filtros, criativos, exportação e execução offline. Seis medidas brutas nas duas interfaces e na API em quatro seleções, incluindo valor nulo. |
 | [Manifesto de distribuição e auditoria](sanitization.json) | Os SHA-256 dos HTMLs institucional hospedado e autocontido coincidem com os da publicação de referência. O gerador, o motor, as regras, os contratos e os endpoints de análise foram preservados. |
 | [Pacote reutilizável](../developer/REUSE.md) | Instalação isolada com lockfile, build, seis testes, replay SQL e abertura do HTML sem rede. Meta Ads retornou 601 leads. O replay autônomo lê a base incorporada quando o pacote não contém um JSON avulso. |
-| [Manifesto de imagens](../docs/visual/manifest.json) | 16 peças em cada idioma, 64 verificações de layout estreito e seis dimensões de ícone. Foram comparados os bytes de duas renderizações no mesmo ambiente. |
+| [Manifesto de imagens](../docs/visual/manifest.json) | 19 peças em cada idioma, 76 verificações de layout estreito e seis dimensões de ícone. Foram comparados os bytes de duas renderizações no mesmo ambiente. |
 
 ## Decisões de interação e responsabilidades
 

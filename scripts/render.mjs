@@ -4,7 +4,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
 
 const root = new URL('../docs/visual/',import.meta.url);
-const assets = ['cover','editions','architecture','measurement','medallion','engineering','stack',
+const assets = ['cover','overview','objective','results','editions','architecture','measurement','medallion','engineering','stack',
   'agents','git','context','roadmap','social','thumbnail','case','adapt','evolution'];
 const dimensions = {cover:[1600,600],social:[1280,640],thumbnail:[1200,630]};
 const browser = await chromium.launch({executablePath:process.env.BROWSER_PATH,args:['--disable-gpu']});

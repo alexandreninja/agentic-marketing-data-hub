@@ -3,7 +3,7 @@ const en = params.get('lang') === 'en';
 const t = (pt, eng) => en ? eng : pt;
 const asset = params.get('asset') || 'cover';
 const hub = 'Agentic Marketing Data Hub';
-const caseTitle = t('Plataforma de Gestão de Tráfego', 'Traffic Management Platform');
+const caseTitle = t('Plataforma de Gestão de Tráfego', 'Paid Media Management Platform');
 document.documentElement.lang = en ? 'en' : 'pt-BR';
 
 const art = (viewBox, body, cls = '') =>
@@ -14,7 +14,7 @@ const foot = (note) => '<footer>'+note+'</footer>';
 const eyebrow = s => '<div class="eyebrow">'+s+'</div>';
 const title = (a,b) => eyebrow(a)+'<h1>'+b+'</h1>';
 const screen = (name,alt) => '<img class="screen" src="../../review/screenshots/'+(en?(name==='executive'?'executive-en':'hub-en'):name)+'.png" alt="'+alt+'">';
-const dashboard = screen('executive', t('Visão geral da Portfolio Edition no layout Executive','Portfolio Edition overview in the Executive layout'));
+const dashboard = screen('executive', t('Visão geral do dashboard no layout Executive','Executive dashboard overview'));
 const hubScreen = screen('databuilder-light',t('Visão geral da demonstração do Hub','Overview in the Hub demo'));
 // Staggered ribbons recall the visual language of the management dashboard.
 const ribbons = art('0 0 500 140', paths(6, i => {
@@ -27,21 +27,21 @@ function showcase(image) {
 }
 const intro = t('Case profissional','Professional case study');
 function cover() {
-  const heading = t('Plataforma de<br><em>Gestão de Tráfego</em>', 'Traffic Management<br><em>Platform</em>');
+  const heading = t('Plataforma de<br><em>Gestão de Tráfego</em>', 'Paid Media<br><em>Management Platform</em>');
   const byline = '<div class="case-brand"><img src="../../frontend/assets/sebrae.svg" alt="">'+
     eyebrow(t('Sebrae Rio · Marketing e Comunicação','Sebrae Rio · Marketing and Communications'))+'</div>';
   const sub = t('Investimentos, campanhas e conversões em um painel gerencial.', 'Spend, campaigns and conversions in one management dashboard.');
   return '<div class="cover-spread"><div class="cover-copy">'+byline+'<h1>'+heading+'</h1><p>'+sub+'</p></div>'+
-    showcase(dashboard)+'</div>'+ribbons+foot(t('Portfolio Edition  /  Dados sintéticos de 2026','Portfolio Edition  /  Synthetic 2026 data'));
+    showcase(dashboard)+'</div>'+ribbons+foot(t('Dashboard Gerencial 2026  /  Dados fictícios','2026 Management Dashboard  /  Simulated data'));
 }
 const statement = (label, head, desc) => '<div class="statement">'+eyebrow(label)+'<h1>'+head+'</h1><p>'+desc+'</p></div>';
 function feature(isHub) {
   const label = isHub ? t('Arquitetura reutilizável','Reusable architecture') : intro+' / Sebrae Rio';
   const head = isHub ? 'Agentic Marketing<br><em>Data Hub</em>' : t('Por dentro do<br><em>Executive.</em>','Inside the<br><em>Executive view.</em>');
-  const body = isHub ? t('A engenharia do case ganhou uma interface independente. O mesmo motor calcula os indicadores na demonstração e na API local.','The engineering behind the case now powers an independent interface. The demo and local API use the same calculation engine.') :
+  const body = isHub ? t('Adapte o painel à sua equipe. O navegador e a API usam as mesmas regras de cálculo.','The engineering behind the case now powers an independent interface. The demo and local API use the same calculation engine.') :
     t('Quanto foi investido? O que cada campanha entregou? A visão gerencial reúne os três canais e preserva a unidade de cada objetivo.','How much was spent? What did each campaign deliver? The management view brings three channels together and keeps each objective in its own unit.');
   const detail = isHub ? t('HTML offline · Fontes · Testes','Offline HTML · Source code · Tests') : 'Meta Ads · Google Ads · TikTok Ads';
-  return mast(isHub ? hub : 'Sebrae Rio · Portfolio Edition')+'<div class="feature"><div>'+statement(label,head,body)+'<div class="detail">'+detail+'</div></div>'+showcase(isHub?hubScreen:dashboard)+'</div>'+
+  return mast(isHub ? hub : t('Sebrae Rio · Dashboard Gerencial','Sebrae Rio · Management Dashboard'))+'<div class="feature"><div>'+statement(label,head,body)+'<div class="detail">'+detail+'</div></div>'+showcase(isHub?hubScreen:dashboard)+'</div>'+
     foot(isHub?t('O pacote reutilizável inclui somente ativos genéricos.','The reusable package includes only generic assets.'):t('Portfólio não oficial, não comercial · Dados sintéticos','Unofficial, noncommercial portfolio · Synthetic data'));
 }
 const row = (head,body) => '<div class="row"><h2>'+head+'</h2><p>'+body+'</p></div>';
@@ -65,7 +65,8 @@ const ticks = art('0 0 515 130',paths(28,i=>'<path d="M'+(10+i*18)+' 95v-'+(28+(
 const codeItem = (subject,head,desc) => '<div class="stack-row"><span>'+subject+'</span><h2>'+head+'</h2><p>'+desc+'</p></div>';
 
 const scenes = {
-  evolution:()=>plate(t('Sebrae Rio / Medição','Sebrae Rio / Measurement'),t('Da planilha ao painel.','From spreadsheet to dashboard.'),
+  overview:()=>tourStep(0), objective:()=>tourStep(1), results:()=>tourStep(2),
+  evolution:()=>plate(t('Sebrae Rio / Medição','Sebrae Rio / Measurement'),t('Por que 1.780 viram 748?','Why does 1,780 become 748?'),
     split('<table><thead><tr><th>'+t('Canal','Channel')+'</th><th>Leads</th></tr></thead><tbody>'+
       [['Meta Ads',601],['Google Ads',589],['TikTok Ads',590],[t('Soma','Sum'),t('1.780','1,780')]].map(([name,n])=>'<tr><td>'+name+'</td><td>'+n+'</td></tr>').join('')+
       '</tbody></table>', '<div class="calc">'+eyebrow(t('Painel · Três canais','Dashboard · All channels'))+
@@ -76,10 +77,10 @@ const scenes = {
   architecture:()=>plate(t('Arquitetura de dados','Data architecture'),t('Do anúncio ao painel.','From ad to dashboard.'),
     '<div class="lanes">'+item('Sebrae Rio · 2026',t('Entrega institucional','Institutional delivery'),t('Mídia paga e CRM alimentam uma arquitetura em camadas.','Paid media and CRM feed a layered data architecture.'))+
     flow('Bronze / Silver / Gold','Cloud Run','CloudPages')+
-    item('Portfolio Edition + Hub',t('Demonstração pública','Public demonstration'),t('A base sintética percorre o motor compartilhado nas duas interfaces.','Synthetic data runs through the shared engine in both interfaces.'))+
+    item('Dashboard + Hub',t('Demonstração pública','Public demonstration'),t('A base sintética percorre o motor compartilhado nas duas interfaces.','Synthetic data runs through the shared engine in both interfaces.'))+
     flow(t('Gerador','Generator'),'makeModel',t('HTML ou API','HTML or API'))+'</div>',
     t('O replay em SQLite verifica os cálculos da demonstração.','SQLite replay verifies the demo calculations.')),
-  measurement:()=>plate(t('Metodologia / Inscrições','Methodology / Registrations'),t('Quanto custa um resultado?','What does a result cost?'),
+  measurement:()=>plate(t('Metodologia / Inscrições','Methodology / Registrations'),t('Um investimento, dois custos.','One budget, two costs.'),
     '<div class="measures">'+calc(t('CPR · Resultados de anúncios','CPR · Ad results'),cash('R$ 4,75','BRL 4.75'),t('R$ 65.599,13 ÷ 13.796','BRL 65,599.13 ÷ 13,796'),t('Resultados de inscrição reportados pelas plataformas.','Registration results reported by ad platforms.'))+
     calc(t('CPL consolidado · Conversões','Consolidated CPL · Conversions'),cash('R$ 145,13','BRL 145.13'),t('R$ 65.599,13 ÷ 452','BRL 65,599.13 ÷ 452'),t('Pares distintos de pessoa e iniciativa com evidência de mídia paga.','Distinct person–initiative pairs with evidence of paid media.'))+'</div>',
     t('Três canais · Mesmo investimento elegível · Dados sintéticos de 2026','Three channels · Same eligible spend · Synthetic 2026 data')),
@@ -131,7 +132,8 @@ if (!params.has('export')) {
   const nav=document.createElement('nav');
   nav.setAttribute('aria-label',t('Catálogo de imagens','Image catalog'));
   const titles={
-    cover:['Capa','Cover'],case:['Dashboard','Dashboard'],evolution:['Da planilha ao painel','From spreadsheet to dashboard'],
+    cover:['Capa','Cover'],overview:['01 · Investimento','01 · Spend'],objective:['02 · Objetivo','02 · Objective'],results:['03 · Resultados','03 · Results'],
+    case:['Dashboard','Dashboard'],evolution:['Contagem de leads','Counting leads'],
     measurement:['Indicadores','Metrics'],architecture:['Arquitetura','Architecture'],medallion:['Camadas de dados','Data layers'],
     engineering:['IA e cálculo','AI and calculation'],agents:['Agentes','Agents'],context:['Contexto','Context'],
     git:['Git','Git'],editions:['Hub','Hub'],stack:['Tecnologias','Technology'],adapt:['Tutoria','Tutoring'],
@@ -152,6 +154,30 @@ if (!params.has('export')) {
   const save=document.createElement('a');
   save.href=save.download=name+'.'+t('pt','en')+'.png';
   save.textContent=t('Baixar PNG','Download PNG');
-  nav.append(select,save);
+  const order=Object.keys(titles);
+  function advance(delta) {
+    const next=order[(order.indexOf(name)+delta+order.length)%order.length];
+    location.search='?asset='+next+'&lang='+t('pt','en');
+  }
+  for(const delta of [-1,1]){
+    const button=document.createElement('button');
+    button.textContent=delta<0?t('← Anterior','← Previous'):t('Próxima →','Next →');
+    button.onclick=()=>advance(delta);
+    if(delta>0) nav.append(select);
+    nav.append(button);
+  }
+  addEventListener('keydown',event=>{
+    if(event.target===select||event.altKey||event.ctrlKey||event.metaKey) return;
+    if(['ArrowLeft','ArrowRight'].includes(event.key)) advance(event.key==='ArrowRight'?1:-1);
+  });
+  let start;
+  main.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
+  main.ontouchend=e=>{
+    if(!start||e.touches.length) return;
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    if(Math.abs(dx)>55&&Math.abs(dx)>2*Math.abs(dy)) advance(dx<0?1:-1);
+    start=null;
+  };
+  nav.append(save);
   main.before(nav);
 }

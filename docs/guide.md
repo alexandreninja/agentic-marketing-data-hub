@@ -16,7 +16,7 @@ O dashboard entregue em **19 de dezembro de 2026** organiza a análise em torno 
 | Preservar a unidade de cada objetivo | Comparar custos de campanhas que buscam o mesmo tipo de resultado. |
 | Reconciliar conversões com evidências de origem | Conferir quantos pares de pessoa e iniciativa têm vínculo direto e quantos entram pela identificação da mídia paga. |
 
-O resultado foi uma interface gerencial com indicadores, campanhas, criativos e metodologia. A [Portfolio Edition](#reprodução) demonstra essa experiência. O [Agentic Marketing Data Hub](#reprodução) permite estudar e adaptar a solução genérica. O [resumo do case](../CASE_BRIEF.md) delimita a entrega. Todos os exemplos a seguir usam uma simulação de 2026.
+O resultado foi uma interface gerencial com indicadores, campanhas, criativos e metodologia. O [guia em três telas](tour.md) mostra como comparar os resultados. O [Agentic Marketing Data Hub](#reprodução) permite estudar e adaptar a solução genérica. O [resumo do case](../CASE_BRIEF.md) delimita a entrega. Todos os exemplos a seguir usam uma simulação de 2026.
 
 ## Indicadores
 

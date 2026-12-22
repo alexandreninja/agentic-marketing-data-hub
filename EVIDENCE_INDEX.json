@@ -18,6 +18,8 @@
     "integrationBranch": "codex/portfolio-experience",
     "gate": "G4.5 RECYCLE awaiting human visual approval",
     "visualManifest": "docs/visual/manifest.json",
+    "tourManifest": "docs/visual/tour.json",
+    "storyboards": ["docs/visual/script.md", "docs/visual/script.en.md"],
     "handoff": "docs/visual/README.md",
     "previousScreenshots": "review/screenshots/previous/",
     "experienceResults": "review/experience.json",

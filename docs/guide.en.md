@@ -16,7 +16,7 @@ Three management decisions shaped the dashboard delivered on **December 19, 2026
 | Keep the unit of measurement for each objective | Compare costs across campaigns pursuing the same kind of result. |
 | Reconcile conversion records using source evidence | Check how many person–initiative pairs have a direct link and how many qualify through paid traffic tags. |
 
-The deliverable was a management dashboard covering metrics, campaigns, creatives and methodology. [Portfolio Edition](#reproduction) demonstrates that experience. [Agentic Marketing Data Hub](#reproduction) lets developers explore and adapt the generic solution. The [case brief](../CASE_BRIEF.en.md) defines the scope. All examples below use simulated 2026 data. Choose English in the candidate. The published site may show the original Portuguese labels.
+The deliverable was a management dashboard covering metrics, campaigns, creatives and methodology. The [three-screen guide](tour.en.md) shows how to compare the results. [Agentic Marketing Data Hub](#reproduction) lets developers explore and adapt the generic solution. The [case brief](../CASE_BRIEF.en.md) defines the scope. All examples below use simulated 2026 data. Choose English in the candidate. The published site may show the original Portuguese labels.
 
 ## Metrics
 

@@ -2,13 +2,17 @@
 
 [Português](README.md) · [English](README.en.md) · [Início](../../README.md) · [Dimensões e SHA-256](manifest.json) · [Inspeção visual](../../review/RECYCLE.md)
 
-A tela do dashboard é a imagem principal. A capa do README mede 1600 × 600, a imagem para o GitHub mede 1280 × 640 e a miniatura para links mede 1200 × 630. Os 13 quadros restantes de cada idioma têm 1600 × 900. A capa, a imagem social e a miniatura usam o mesmo SVG da marca que aparece no painel. As peças não levam assinatura nem retratos.
+A tela do dashboard é a imagem principal. A capa do README mede 1600 × 600, a imagem para o GitHub mede 1280 × 640 e a miniatura para links mede 1200 × 630. Os 16 quadros restantes de cada idioma têm 1600 × 900. A capa, a imagem social e a miniatura usam o mesmo SVG da marca que aparece no painel. As peças não levam assinatura nem retratos.
 
 | Peça · Asset | Português | English |
 | --- | --- | --- |
 | Capa · Cover | [cover.pt](cover.pt.png) | [cover.en](cover.en.png) |
+| 01 · Investimento / Spend | [overview.pt](overview.pt.png) | [overview.en](overview.en.png) |
+| 02 · Objetivo / Objective | [objective.pt](objective.pt.png) | [objective.en](objective.en.png) |
+| 03 · Resultados / Results | [results.pt](results.pt.png) | [results.en](results.en.png) |
+| GIF · 15 s | [tour.pt](tour.pt.gif) | [tour.en](tour.en.gif) |
 | Dashboard · Executive | [case.pt](case.pt.png) | [case.en](case.en.png) |
-| Da planilha ao painel · From spreadsheet to dashboard | [evolution.pt](evolution.pt.png) | [evolution.en](evolution.en.png) |
+| Contagem de leads · Counting leads | [evolution.pt](evolution.pt.png) | [evolution.en](evolution.en.png) |
 | Custo por resultado e por lead · Cost per result and per lead | [measurement.pt](measurement.pt.png) | [measurement.en](measurement.en.png) |
 | Arquitetura · Architecture | [architecture.pt](architecture.pt.png) | [architecture.en](architecture.en.png) |
 | Camadas de dados · Data layers | [medallion.pt](medallion.pt.png) | [medallion.en](medallion.en.png) |
@@ -51,6 +55,19 @@ node scripts/capture-dashboard.mjs ../capturas-en --en
 O [exportador do dashboard](../../scripts/capture-dashboard.mjs) abre o HTML aprovado sem rede e grava nove PNGs de cada idioma diretamente da interface. Para cada layout há uma vista 4K de 3840 × 2160, uma tela completa com 3840 px de largura e uma vista móvel de 1170 × 2532. A pasta de destino inclui dimensões e SHA-256. Use essas telas quando a montagem pedir somente o painel.
 
 Execute na raiz do projeto. A variável `BROWSER_PATH` permite escolher um Chrome instalado. O primeiro build usa as capturas versionadas. O segundo incorpora os PNGs revisados. Compare bytes no mesmo sistema e navegador, pois a rasterização pode variar. Os [testes de composição](../../scripts/render.mjs) verificam carregamento das fontes, limites de texto e telas de 320 e 390 px.
+
+## História e movimento
+
+[Guia em três telas](../tour.md) · [Roteiro de produção](script.md) · [Manifesto dos GIFs](tour.json)
+
+A capa abre a história. O GIF de 15 segundos mostra o caminho no painel. As imagens estáticas explicam os cálculos, a arquitetura e a solução reutilizável. No catálogo HTML, use as setas, deslize na tela ou escolha Anterior e Próxima. Para refazer a sequência após o build, capture os filtros e resultados e exporte as imagens. Só a última etapa exige o codificador opcional de GIF.
+
+```sh
+node scripts/tour-screens.mjs
+npm run render
+npm install --no-save --package-lock=false --ignore-scripts gifenc@1.0.3
+node scripts/tour-gif.mjs
+```
 
 ## Orientação para montagem posterior
 

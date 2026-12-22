@@ -50,11 +50,11 @@ The initial review found that the legacy tab title and footer return link made i
 
 | Check | Result |
 | --- | --- |
-| [Model](../tests/model.test.mjs), [editions](../tests/editions.test.mjs) and [editorial regressions](../tests/editorial.test.mjs) | 13 tests. Seed 814713, 1,980 observations, 748 pairs, 701 linked and 47 additional. Annual CPR unavailable. SQLite replay across five selections. |
+| [Model](../tests/model.test.mjs), [editions](../tests/editions.test.mjs) and [editorial regressions](../tests/editorial.test.mjs) | 14 tests. Seed 814713, 1,980 observations, 748 pairs, 701 linked and 47 additional. Annual CPR unavailable. SQLite replay across five selections. |
 | [Portfolio](browser-results.json) and [integrated browser comparison](browser-editions.json) | Three layouts, themes, filters, creatives, exports and offline use. Six raw measures across both interfaces and the API under four selections, including a null value. |
 | [Distribution and audit manifest](sanitization.json) | Hosted and offline Portuguese dashboard SHA-256 hashes match the approved release. The generator, engine, rules, contracts and analytics endpoints are preserved. |
 | [Reusable package](../developer/REUSE.en.md) | Isolated lockfile install, build, six tests, SQL replay and offline HTML opening. Meta Ads returned 601 leads. Standalone replay reads the embedded data when the archive has no separate JSON. |
-| [Image manifest](../docs/visual/manifest.json) | 16 assets per language, 64 narrow layouts and six icon sizes. Two renders were compared byte-for-byte on the same machine. |
+| [Image manifest](../docs/visual/manifest.json) | 19 assets per language, 76 narrow layouts and six icon sizes. Two renders were compared byte-for-byte on the same machine. |
 
 ## Interaction choices and contributors
 
