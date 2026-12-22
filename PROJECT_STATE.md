@@ -12,6 +12,7 @@
 | G4.5 · Aceite visual | [Redesign do dashboard e evidências](review/RECYCLE.md). Aguardando decisão humana. Sem integração em main ou atualização do Pages |
 | Goal 03 · Portfólio | [Referência daf82d1](review/PORTFOLIO.md). Avaliação positiva. |
 | Navegação editorial | [Linha do tempo, rodapé e gravação](review/TIMELINE.md). Aguarda aceite visual. Pages preservado. |
+| Dados fictícios | [Avisos nas três experiências](review/NOTICES.md). Aguarda aceite visual. |
 
 A referência é a entrega gerencial de 19/12/2026. Os arquivos públicos de prova documentam o candidato de portfólio. A revisão de procedência mantém seus recibos em custódia privada.
 

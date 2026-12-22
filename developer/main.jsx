@@ -2,15 +2,17 @@ import {displayLabel, english, languageUrl, locale, t} from './locale.mjs';
 import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowDown, ArrowLeft, ArrowUp, BarChart3, BookOpen, CalendarDays, ChevronRight, Code2, ExternalLink,
-  Columns3, Download, Funnel, Image, LayoutDashboard, Layers3, Megaphone, Moon, Sun, X, SlidersHorizontal, CircleHelp, Search, ArrowUpDown} from 'lucide-react';
+  Columns3, Download, Funnel, Image, LayoutDashboard, Layers3, Megaphone, Moon, Sun, TriangleAlert, X, SlidersHorizontal, CircleHelp, Search, ArrowUpDown} from 'lucide-react';
 import {Button} from './ui/button';
 import {Checkbox} from './ui/checkbox';
-import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from './ui/dialog';
+import {Dialog, DialogTrigger, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle} from './ui/dialog';
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from './ui/table';
 import {Breakdown, CreativeArt, MetricBand, NoData, ResultGroups, Trend} from './visuals';
 import {createExplorer, dateRange, dimensions, exportMonthly, formatValue, indicators, monthName, setFacet}
   from './analytics.mjs';
 import './style.css';
+import {noticeText} from './notice-text.mjs';
+import './data-notice.css';
 
 document.documentElement.lang = locale;
 if (english) {
@@ -280,6 +282,31 @@ function MetricMethod({name, total, series, scope}) {
     </details></>;
 }
 
+function DataNotice() {
+  const title = useRef(null);
+  return <Dialog defaultOpen>
+    <DialogTrigger asChild>
+      <button className="edition-note" type="button">
+        <span aria-hidden="true" /> {t('Dados sintéticos', 'Synthetic data')}
+      </button>
+    </DialogTrigger>
+    <DialogContent className="data-notice" onOpenAutoFocus={event => {
+      event.preventDefault();
+      title.current?.focus({preventScroll:true});
+    }}>
+      <TriangleAlert aria-hidden="true" className="notice-icon" />
+      <DialogTitle className="notice-title" ref={title} tabIndex={-1}>
+        {t('Atenção: dados integralmente sintéticos','Warning: all data is synthetic')}
+      </DialogTitle>
+      <DialogDescription className="notice-copy">{noticeText(t(
+        'O Agentic Marketing Data Hub usa uma base sintética para demonstrar como analisar campanhas e conversões. Todos os investimentos, campanhas, indicadores e registros desta demonstração são fictícios. Os resultados não representam o desempenho de uma organização real.',
+        'Agentic Marketing Data Hub uses a synthetic dataset to demonstrate how to analyze campaigns and conversions. All spending figures, campaigns, metrics and records in this demo are fictional. The results do not reflect the performance of any real organization.'
+      ))}</DialogDescription>
+      <DialogClose data-slot="notice-confirm" className="notice-confirm">{t('Entendi, continuar','Got it, continue')}</DialogClose>
+    </DialogContent>
+  </Dialog>;
+}
+
 function App() {
   const [preferences, savePreferences] = useState(loadPreferences);
   const [scope, setScope] = useState(dateRange);
@@ -384,9 +411,7 @@ function App() {
       </aside>
       <div className="app-body">
         <header className="top-bar">
-          <button className="edition-note" type="button" onClick={() => setModal({kind:'methods'})}>
-            <span aria-hidden="true" /> {t('Dados sintéticos', 'Synthetic data')}
-          </button>
+          <DataNotice />
           <div className="top-actions">
             <Button variant="ghost" size="sm" onClick={() => {setGuideStep(0); setModal({kind:'guide'});}}><CircleHelp />{t('Guia', 'Guide')}</Button>
             <Button id="preferences" variant="outline" size="sm" aria-label={t('Personalizar', 'Customize')} onClick={() => configure()}>

@@ -184,7 +184,7 @@ dialog img {width:100%;min-width:940px}
 }
 
 :root{--ink:#092433;--blue:#006957;--text:#354e5d;--wash:#ddf7ef;--paper:#f0f8f7;--edge:#d5e5e6}
-:root.dark{--blue:#68f0c4;--bg:#061927;--paper:#0b3041;--wash:#153d4d}
+:root.dark{--primary-ink:#061927;--blue:#68f0c4;--bg:#061927;--paper:#0b3041;--wash:#153d4d}
 h1,h2,h3{font-family:Figtree,system-ui,sans-serif;letter-spacing:-.045em}
 .frame{width:min(91%,1400px)}
 html{--anchor:215px;scroll-padding-top:var(--anchor)}
@@ -194,10 +194,10 @@ html{--anchor:215px;scroll-padding-top:var(--anchor)}
 .languages a{padding-inline:9px;color:var(--text)}
 .languages a:hover{text-decoration:underline}
 .languages a[aria-current]{color:var(--blue);background:var(--wash);border-radius:8px}
-.data-tag{color:#ffdc77;font-size:.8rem;white-space:nowrap;margin-left:auto}
+.data-tag{display:block;line-height:1.25;font-weight:500;color:#ffdc77;font-size:.8rem;white-space:nowrap;margin-left:auto}
+.data-tag:hover{text-decoration:underline;text-underline-offset:3px}
 .data-tag:before{content:"";display:inline-block;border-radius:50%;width:6px;height:6px;background:currentColor;margin:0 7px 2px 0}
 #case{background:radial-gradient(ellipse at 86% 60%,#20335b,transparent 47%),radial-gradient(ellipse at 48% 99%,#0b414c,transparent 54%),#061927;padding-top:22px}
-.caution{background:#fff2c7;border-radius:8px;padding:12px 18px;font-size:clamp(.875rem,1vw,.98rem);color:#483605;line-height:1.45;border-left:5px solid #f5bf34}
 .hero{padding:36px 0 52px;gap:30px}
 h1{font-size:clamp(2.6rem,10.3vw,5.2rem);line-height:1;letter-spacing:-.059em;margin:0 0 22px}
 h1 em{display:block;color:#68f0c4;background:linear-gradient(105deg,#68f0c4 8%,#59dbff 55%,#b9a2ff 95%);background-clip:text;-webkit-text-fill-color:transparent;width:fit-content;padding:0 .05em .1em 0}
@@ -255,8 +255,6 @@ dd{margin:0 0 18px;color:var(--text);max-width:62ch}
   .languages a{padding-inline:5px}
   .client{font-size:.86rem}.logo{width:52px}
   .client b{display:block}
-  .caution{font-size:.82rem;line-height:1.37;padding:10px 12px}
-  .caution strong{display:block;margin-bottom:4px}
   #case{padding-top:14px}
   figcaption{margin-top:16px}
   .switch button{padding-inline:7px}

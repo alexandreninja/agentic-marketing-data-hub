@@ -60,9 +60,15 @@ test('dashboard previews, social cards, icons and reusable package are distinct'
   }
 });
 
-test('Only the welcome disclosure changes in the two published 986459c dashboards', async () => {
-  const baseline = bytes => digest(bytes.toString().replace(/<p class="disclosure"[^>]*>.*?<\/p>/,
-    '<p>Os dados são integralmente sintéticos e não representam resultados institucionais.</p>'));
+test('Only notice markup and triggers change in the two published 986459c dashboards', async () => {
+  const baseline = bytes => digest(bytes.toString()
+    .replace(/<style id="notice-styles">[\s\S]*?<\/style>/,'')
+    .replace(/<dialog class="data-notice"[\s\S]*?<\/script><\/body>/,'</body>')
+    .replace(/<button type="button" class="notice-link" aria-haspopup="dialog" data-open-notice>Dados fictícios<\/button>/g,'Dados fictícios*')
+    .replace('data-act="method">Demonstração de portfólio</button> · Dados fictícios*',
+      'data-act="method">Demonstração de portfólio · Dados fictícios*</button>')
+    .replace('não comercial</strong>\n<button class="btn primary" id="enter"',
+      'não comercial</strong>\n<p>Os dados são integralmente sintéticos e não representam resultados institucionais.</p>\n<button class="btn primary" id="enter"'));
   assert.equal(baseline(await read('dist/portfolio/index.html')),
     'd4ded113871095ad83be86edbc9d60bdc76e5c98700fdf5268ba66ee8d34f252');
   assert.equal(baseline(await read('dist/agentic-marketing-data-hub.html')),
@@ -123,7 +129,19 @@ test('Shared story, disclosures and original portrait stay in their authorized p
     assert.equal(chapters.length,8);
     assert.ok(article.includes('> [!WARNING]') && article.includes(warning));
     assert.ok(article.indexOf(warning)<article.indexOf('!['));
-    assert.ok(plain(portal.split('<figure')[0]).includes(warning));
+    function checkNotice(html) {
+      const dialogs=html.match(/<dialog class="data-notice"[\s\S]*?<\/dialog>/g);
+      assert.equal(dialogs.length,1);
+      const [heading,description]=dialogs[0].split('</h2>');
+      const [label,title]=lang==='en'?['WARNING','ALL DATA IS FICTIONAL']:['ATENÇÃO','DADOS INTEGRALMENTE FICTÍCIOS'];
+      assert.equal(plain(heading).trim(),lang==='en'?'Warning: all data is fictional':'Atenção: dados integralmente fictícios');
+      assert.equal(heading.match(/<svg /g).length,1);
+      const body=plain(description.split('</p>')[0]).trim().replaceAll('\u00ad','');
+      assert.equal(label+' — '+title+'. '+body,warning);
+      assert.ok(!html.replace(dialogs[0],'').replaceAll('\u00ad','').includes(body));
+      assert.ok(html.includes('data-open-notice'));
+    }
+    checkNotice(portal);
     assert.equal(portal.split(photo).length,2);
     assert.equal((portal.match(/<article [^>]*id="chapter-/g)||[]).length,8);
     let offset=0;
@@ -136,11 +154,7 @@ test('Shared story, disclosures and original portrait stay in their authorized p
     }
     for(const file of lang==='en'?['dashboard.en.html']:['agentic-marketing-data-hub.html','portfolio/index.html']) {
       const dash=(await read('dist/'+file)).toString();
-      const disclosure=dash.split('id="enter"')[0].match(/<p class="disclosure"[^>]*>(.*?)<\/p>/)[1];
-      const [heading,explanation]=disclosure.split('</strong>');
-      const [label,title]=lang==='en'?['WARNING','ALL DATA IS FICTIONAL']:['ATENÇÃO','DADOS INTEGRALMENTE FICTÍCIOS'];
-      assert.equal(plain(heading),'⚠️ '+label+' ⚠️'+title);
-      assert.equal(label+' — '+title+'. '+plain(explanation),warning);
+      checkNotice(dash);
       assert.ok(!dash.includes(photo));
     }
   }

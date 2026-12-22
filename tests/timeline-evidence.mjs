@@ -1,3 +1,4 @@
+import {acceptNotice} from './notice-helper.mjs';
 // Pass the extracted daf82d1 artifact and a fresh output directory.
 import {chromium} from 'playwright';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
@@ -16,7 +17,8 @@ const current=await manifest(dist);
 assert.equal(digest(await readFile(join(before,'index.html'))),reference['index.html'].sha256);
 assert.deepEqual(Object.keys(current).sort(),Object.keys(reference).sort());
 const changed=Object.keys(current).filter(k=>current[k].sha256!==reference[k].sha256);
-assert.deepEqual(changed.sort(),['index.en.html','index.html']);
+assert.deepEqual(changed.sort(),['agentic-marketing-data-hub.html','dashboard.en.html','databuilder-source.zip',
+  'databuilder.html','developer/index.html','hub.en.html','index.en.html','index.html','portfolio/index.html']);
 await mkdir(join(output,'before'),{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH});
 const file=path=>pathToFileURL(join(path,'index.html')).href;
@@ -28,6 +30,7 @@ try {
       const dir=source===before?join(output,'before'):output;
       const page=await browser.newPage({offline:true,reducedMotion:'reduce',viewport:{width,height}});
       await page.goto(file(source));
+      if(source===dist) await acceptNotice(page);
       await page.evaluate(()=>document.fonts.ready);
       await page.locator('.contents a').nth(4).click();
       await page.mouse.move(1,height-2);
@@ -44,6 +47,7 @@ try {
   const viewport={width:1280,height:800};
   const page=await browser.newPage({viewport,offline:true,recordVideo:{dir:output,size:viewport}});
   await page.goto(file(dist));
+  await acceptNotice(page);
   await page.evaluate(()=>document.fonts.ready);
   await page.waitForTimeout(1200);
   await page.mouse.move(1120,450);

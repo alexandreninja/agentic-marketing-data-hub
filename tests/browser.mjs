@@ -1,3 +1,4 @@
+import {acceptNotice} from './notice-helper.mjs';
 import assert from 'node:assert/strict';
 import {mkdir, writeFile} from 'node:fs/promises';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -55,6 +56,7 @@ try {
   observe(page);
   await check('file://, rede offline, abertura sem senha e progresso simulado', async () => {
     await page.goto(url);
+    await acceptNotice(page);
     assert.match(await page.title(), /Agentic Marketing Data Hub/);
     assert.equal(await page.locator('input[type=password]').count(), 0);
     await page.locator('#enter').click();
@@ -62,7 +64,7 @@ try {
     assert.match(await page.locator('#stage').innerText(), /Simulação local/);
     await ready(page);
     assert.equal(await page.locator('.heading h2').innerText(), 'Visão geral');
-    assert.equal(await page.locator('.portfolio-note').innerText(), 'Demonstração de portfólio · Dados fictícios*');
+    assert.equal(await page.locator('.portfolio-note').innerText(), 'Demonstração de portfólio');
     await page.evaluate(() => document.fonts.ready);
   });
   const original = await values(page);
@@ -73,7 +75,7 @@ try {
       await page.locator('.look').filter({has: page.locator('input[value="' + layout + '"]')}).click();
       await page.locator('.lights label').filter({has: page.locator('input[value=light]')}).click();
       await page.locator('#chooseLook [type=submit]').click();
-      await page.locator('dialog').waitFor({state:'hidden'});
+      await page.locator('#dialog').waitFor({state:'hidden'});
       assert.equal(await page.locator('body').getAttribute('data-layout'), layout);
       assert.deepEqual(await values(page), original);
       assert.ok(await noOverflow(page));
@@ -122,11 +124,12 @@ try {
     assert.ok(await page.locator('#coach').innerText());
     await page.keyboard.press('Escape');
     await page.locator('.portfolio-note').click();
-    assert.match(await page.locator('dialog').innerText(), /integralmente sintéticos/);
+    assert.match(await page.locator('#dialog').innerText(), /integralmente sintéticos/);
     await page.keyboard.press('Escape');
   });
   await check('preferências por navegador e visualização móvel', async () => {
     await page.reload();
+    await acceptNotice(page);
     await page.locator('#enter').click();
     await ready(page);
     assert.equal(await page.locator('body').getAttribute('data-layout'), 'atlantico');
@@ -140,6 +143,7 @@ try {
   });
   await check('cancelamento e retomada em simulação lenta', async () => {
     await page.goto(url + '?scenario=slow');
+    await acceptNotice(page);
     await page.locator('#enter').click();
     await act(page, 'abort').click();
     await page.locator('#enter').waitFor();
@@ -150,6 +154,7 @@ try {
   observe(hosted);
   await check('build servido no subcaminho do Pages, download offline e API HTTP', async () => {
     await hosted.goto(origin + '/agentic-marketing-data-hub/portfolio/');
+    await acceptNotice(hosted);
     await hosted.locator('#enter').click();
     await ready(hosted);
     const downloadEvent = hosted.waitForEvent('download');

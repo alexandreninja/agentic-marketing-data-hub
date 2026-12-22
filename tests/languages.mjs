@@ -1,3 +1,4 @@
+import {acceptNotice} from './notice-helper.mjs';
 import {chromium} from 'playwright';
 import {readFile,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -32,9 +33,11 @@ async function sizes(id) {
 }
 try{
   await page.goto(base);
+  await acceptNotice(page);
   await lang('pt-BR');
   assert.deepEqual(await page.locator('.languages a').allTextContents(),['PT','EN']);
   await link('English').click();
+  await acceptNotice(page);
   await lang('en');
   await sizes('portal');
   assert.equal(await page.locator('output b').first().innerText(),'1,780');
@@ -43,9 +46,11 @@ try{
   assert.deepEqual(await page.locator('.switch button').allTextContents(),['Executive','Motion','Atlantic']);
   await page.locator('nav a[href="#metodo"]').click();
   await link('Português').click();
+  await acceptNotice(page);
   await lang('pt-BR');
   assert.ok(page.url().endsWith('#metodo'));
   await link('English').click();
+  await acceptNotice(page);
   await lang('en');
   for (const a of await page.locator('a[download]').all()){
     const event=page.waitForEvent('download');
@@ -60,6 +65,7 @@ try{
   await link('Português').click();
   await lang('pt-BR');
   await link('English').click();
+  await acceptNotice(page.frameLocator('iframe'));
   const frame=page.frameLocator('iframe');
   assert.equal(await frame.locator('#enter').innerText(),'Explore the dashboard');
   await frame.locator('#enter').click();
@@ -84,8 +90,10 @@ try{
   await frame.locator('.tags').getByText(/Meta Ads/).first().waitFor();
   await verify(frame,'data-number','?platform=Meta+Ads');
   await page.locator('nav a').first().click();
+  await acceptNotice(page);
   await lang('en');
   await page.locator('#hub .cta').click();
+  await acceptNotice(page);
   await page.getByRole('heading',{name:'Overview',exact:true}).waitFor();
   await lang('en');
   await sizes('hub-page');
@@ -96,18 +104,25 @@ try{
   await page.getByRole('heading',{name:'Reuse the architecture'}).waitFor();
   await page.keyboard.press('Escape');
   await link('Português').click();
+  await acceptNotice(page);
   await page.getByRole('heading',{name:'Visão geral'}).waitFor();
   await link('English').click();
+  await acceptNotice(page);
   await page.locator('.rail-footer a').click();
+  await acceptNotice(page);
   await lang('en');
   report.checks.push('Case and Hub language controls, four raw values against API for year and Meta Ads, contextual return');
   await page.context().setOffline(true);
   await page.goto(new URL('index.en.html',dist).href);
+  await acceptNotice(page);
   await page.locator('#hub .cta').click();
+  await acceptNotice(page);
   await page.getByRole('heading',{name:'Overview',exact:true}).waitFor();
   await page.goto(new URL('hub.en.html',dist).href);
+  await acceptNotice(page);
   await page.getByRole('heading',{name:'Overview',exact:true}).waitFor();
   await page.goto(new URL('case.en.html',dist).href);
+  await acceptNotice(frame);
   await frame.locator('#enter').click();
   await frame.locator('.heading h2').waitFor();
   assert.equal(await frame.locator('.heading h2').innerText(),'Overview');

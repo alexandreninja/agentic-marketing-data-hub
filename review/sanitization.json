@@ -1,6 +1,6 @@
 {
-  "stagedPaths": 260,
-  "historyCommits": 13,
+  "stagedPaths": 279,
+  "historyCommits": 17,
   "generatedArtifacts": {
     "seed": 814713,
     "artifacts": {
@@ -61,40 +61,40 @@
         "sha256": "8e1dc30a5b1b2ded3137a5345b8e621e9f7979c0ea2797e673f41e8346afad24"
       },
       "index.html": {
-        "bytes": 2940865,
-        "sha256": "f4bc86f58b0576778675a72e59828ea9cccf559482e12414ac36106984461fc4"
+        "bytes": 2947811,
+        "sha256": "eeef17784f860a9298282e47475daf6881cefe1056892bb557462efe0429432c"
       },
       "index.en.html": {
-        "bytes": 2897760,
-        "sha256": "f241c7d042192d008753015db44f291a277c22e05daeed3dd734698e068ac9d4"
+        "bytes": 2904649,
+        "sha256": "c3b80cfab6cf790c315b21118254e64f09952ed2ed793ffdd64c81d6754405e4"
       },
       "portfolio/index.html": {
-        "bytes": 1854284,
-        "sha256": "c1afd5495c788717a3aa1d68ba590d2982437639632c18b635f602feb7a96fb7"
+        "bytes": 1861242,
+        "sha256": "f2487202812e160076ff726845276dca29e3c9816927d32929ef37757c16c3db"
       },
       "agentic-marketing-data-hub.html": {
-        "bytes": 1854173,
-        "sha256": "a62b0c10276438ca7aea531d6026915bb627c1d028d6c37763908cf32c956566"
+        "bytes": 1861131,
+        "sha256": "1fb126137a968022af0830dc016ffeebc8fe97ccb8dcf3f49d9def9e737ebeec"
       },
       "dashboard.en.html": {
-        "bytes": 1893104,
-        "sha256": "0c188818237c955f86a547f34cba599426d446cf4a4512b2e69d5bfd6ed6aba3"
+        "bytes": 1899984,
+        "sha256": "2096f2e4e1e246cfdfe1cc47f730be3b8fc8688693a3f03d219e02e723efaf8a"
       },
       "hub.en.html": {
-        "bytes": 1690580,
-        "sha256": "56b8fd6e36e1171ac1692121cd52754426785639a3dda0347455455207cbcb80"
+        "bytes": 1696716,
+        "sha256": "ebd4576916743577c9af8648b6be9abeb49858a165da446600819df1ffa76e99"
       },
       "developer/index.html": {
-        "bytes": 1692455,
-        "sha256": "56bbdb84dca4d35fe3b319a6b4279ee0f5e3c66a025721561d47a52062e4d0b9"
+        "bytes": 1698591,
+        "sha256": "d9e6e4088a00b21a5cc308dae562c24fad78614fd2050cebee8db818246dbe64"
       },
       "databuilder.html": {
-        "bytes": 1690583,
-        "sha256": "60b7c06340f04a6505f53469ee6bd386d7bfee5e28138fa1a163206124ac5f5d"
+        "bytes": 1696719,
+        "sha256": "822a6bcf7b0e819f7fda9f717c2c6dd3edd0d18c562432e7442e0421f2806b08"
       },
       "databuilder-source.zip": {
-        "bytes": 94058,
-        "sha256": "579abc7658f8219fecec7d055f45460b06116d97649483049c9c5d4c90817fc0"
+        "bytes": 96812,
+        "sha256": "25e8a0a8d58a3a07e15fab70ebd1f19c265b50751acad508a57391daee1cd3cb"
       },
       "DEVELOPER-NOTICES.txt": {
         "bytes": 102382,

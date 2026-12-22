@@ -1,3 +1,4 @@
+import {acceptNotice} from './notice-helper.mjs';
 import assert from 'node:assert/strict';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -34,7 +35,7 @@ async function noOverflow(page) {
 const btn = (page, name) => page.getByRole('button', {name, exact:true});
 const tiles = (page, attr) => page.locator('[data-metric][' + attr + ']').evaluateAll((elements, attr) =>
   Object.fromEntries(elements.map(el => [el.dataset.metric, el.getAttribute(attr) === '' ? null : Number(el.getAttribute(attr))])), attr);
-const toPortal = async page => {await page.goto(base); await page.getByRole('heading',{name:'Da planilha à plataforma',level:1}).waitFor(); await page.getByText(/Dashboard Gerencial 2026/).first().waitFor();};
+const toPortal = async page => {await page.goto(base); await acceptNotice(page); await page.getByRole('heading',{name:'Da planilha à plataforma',level:1}).waitFor(); await page.getByText(/Dashboard Gerencial 2026/).first().waitFor();};
 
 try {
   const portfolio = await browser.newPage({viewport, reducedMotion:'reduce', colorScheme:'light', acceptDownloads:true});
@@ -46,6 +47,7 @@ try {
   await portfolio.evaluate(() => document.fonts.ready);
   await portfolio.screenshot({path:screenshots('editions-portal.png')});
   await portfolio.getByRole('link',{name:'Explorar o dashboard'}).click();
+  await acceptNotice(portfolio.frameLocator('iframe'));
   assert.match(await portfolio.title(),/Sebrae Rio/);
   await portfolio.frameLocator('iframe').locator('#enter').click();
   await portfolio.frameLocator('iframe').locator('.heading h2').waitFor();
@@ -53,6 +55,7 @@ try {
   await portfolio.getByRole('link',{name:/Voltar ao portfólio/}).click();
   await portfolio.locator('#case').waitFor();
   await portfolio.goto(base+'portfolio/');
+  await acceptNotice(portfolio);
   await portfolio.locator('#enter').click();
   await portfolio.locator('.heading h2').waitFor();
   assert.match(await portfolio.locator('.portfolio-purpose').innerText(), /Não oficial e não comercial/);
@@ -62,6 +65,7 @@ try {
   await zipLink.click();
   assert.equal((await zipEvent).suggestedFilename(), 'agentic-marketing-data-hub-source.zip');
   await dev.getByRole('link',{name:'Experimentar o Hub'}).click();
+  await acceptNotice(dev);
   await dev.getByRole('heading',{name:'Visão geral'}).waitFor();
   await dev.evaluate(() => document.fonts.ready);
   await noOverflow(dev);
@@ -126,6 +130,7 @@ try {
   await dev.keyboard.press('Escape');
   assert.equal(await dev.locator('.trend-panel').count(),0);
   await dev.reload();
+  await acceptNotice(dev);
   assert.equal(await dev.locator('.trend-panel').count(),0);
   await btn(dev,'Personalizar').click();
   await btn(dev,'Restaurar padrão').click();
@@ -152,6 +157,7 @@ try {
   const offline = await browser.newPage({offline:true, viewport, reducedMotion:'reduce'});
   observe(offline);
   await offline.goto(new URL('databuilder.html',dist).href);
+  await acceptNotice(offline);
   await offline.getByRole('heading',{name:'Visão geral'}).waitFor();
   assert.equal((await tiles(offline,'data-raw')).spend,16482383);
   assert.equal(await offline.getByRole('link',{name:'Portfólio do autor'}).count(),0);

@@ -11,7 +11,7 @@ const copy = {
   'Plataforma de Gestão de Tráfego':'Paid Media Management Platform',
   'Explorar o dashboard':'Explore the dashboard',
   'HTML offline':'Offline HTML',
-  'Demonstração não oficial e não comercial com dados sintéticos.':'Unofficial, noncommercial demo with synthetic data.',
+  'Demonstração não oficial e não comercial.':'Unofficial, noncommercial demo.',
   'Layouts do painel do Sebrae Rio':'Sebrae Rio dashboard layouts',
   'Ampliar painel do Sebrae Rio':'Enlarge Sebrae Rio dashboard',
   'Painel gerencial no layout Executive':'Management dashboard in the Executive layout',

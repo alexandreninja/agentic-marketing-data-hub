@@ -4,7 +4,7 @@ import {strToU8, zipSync} from 'fflate';
 const root = new URL('../', import.meta.url);
 const readText = async name => (await readFile(new URL(name, root), 'utf8')).replace(/\r\n/g, '\n');
 const archiveRoots = {
-  developer: ['analytics.mjs','index.html','main.jsx','style.css','visuals.jsx','vite.config.mjs','locale.mjs',
+  developer: ['analytics.mjs','index.html','main.jsx','style.css','data-notice.css','notice-text.mjs','visuals.jsx','vite.config.mjs','locale.mjs',
     'source.mjs','registrations.mjs','standalone.mjs',
     'ui/LICENSE.txt','ui/button.tsx','ui/card.tsx','ui/checkbox.tsx','ui/dialog.tsx','ui/empty.tsx','ui/table.tsx','ui/utils.ts'],
   data: ['generate.mjs','model.mjs','metrics.sql','schema.sql'],

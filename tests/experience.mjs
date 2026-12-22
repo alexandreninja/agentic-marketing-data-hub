@@ -1,3 +1,4 @@
+import {acceptNotice} from './notice-helper.mjs';
 import assert from 'node:assert/strict';
 import {readFile, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -46,12 +47,15 @@ async function sizes(id) {
 }
 try {
   await page.goto(base);
-  await page.keyboard.press('Tab');
+  await audit('portal-notice');
+  await acceptNotice(page);
+  await page.keyboard.press('Shift+Tab');
   assert.equal(await page.locator(':focus').innerText(),'Ir para o dashboard');
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
   assert.equal(await page.locator(':focus').getAttribute('href'),'./case.html');
   await page.goto(base+'?review');
+  await acceptNotice(page);
   await sizes('portal');
   assert.ok(await page.locator('img[src]').evaluateAll(imgs=>imgs.every(i=>i.naturalWidth>0)));
   await page.getByRole('button',{name:'Executive',exact:true}).focus();
@@ -83,6 +87,7 @@ try {
   assert.ok(await page.locator('details[open]').count());
   await page.locator('#theme').click();
   await page.reload();
+  await acceptNotice(page);
   await page.locator('html.dark').waitFor();
   await audit('portal-dark');
   for (const a of await page.locator('a').all()) {
@@ -91,6 +96,9 @@ try {
     if (href.startsWith('#')) assert.equal(await page.locator(href).count(),1);
   }
   await page.goto(base+'developer/');
+  await page.locator('.data-notice').waitFor();
+  await audit('hub-notice');
+  await acceptNotice(page);
   await page.locator('[data-metric]').first().waitFor();
   await sizes('developer');
   await page.getByRole('button',{name:'2º tri'}).click();
@@ -126,7 +134,9 @@ try {
   await page.getByText('Sem dados neste recorte').waitFor();
   await audit('empty-320');
   await page.goto(new URL('../dist/index.html',import.meta.url).href);
+  await acceptNotice(page);
   await page.getByRole('link',{name:'Experimentar o Hub'}).click();
+  await acceptNotice(page);
   await page.getByRole('heading',{name:'Visão geral'}).waitFor();
   assert.deepEqual(report.errors,[]);
   assert.deepEqual(report.external,[]);

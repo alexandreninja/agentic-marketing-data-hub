@@ -1,3 +1,4 @@
+import {acceptNotice} from './notice-helper.mjs';
 // Run after npm run build. No server or network access needed.
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
@@ -77,6 +78,7 @@ async function verify(lang,mobile) {
   page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text())});
   page.on('request',r=>{if(/^https?:/.test(r.url()))report.errors.push(r.url())});
   await page.goto(new URL('dist/index'+(lang==='en'?'.en':'')+'.html',root).href);
+  await acceptNotice(page);
   await page.evaluate(()=>document.fonts.ready);
   await settle(page);
   const count=stories[lang].chapters.map(c=>[c.title,...c.paragraphs].join(' ').match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu).length);
@@ -147,6 +149,7 @@ async function verify(lang,mobile) {
     await pins.nth(4).click();
     await settle(page);
     await page.locator('.languages a:not([aria-current])').click();
+    await acceptNotice(page);
     await page.evaluate(()=>document.fonts.ready);
     await settle(page);
     assert.equal((await state(page)).current,5);

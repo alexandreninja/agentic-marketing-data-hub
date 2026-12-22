@@ -18,7 +18,7 @@
       <strong class="percent" role="progressbar" aria-label="Progresso de navegação" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</strong>
       <span class="estimate">{{Clock3}} <span class="total"></span><span class="remaining"></span></span>
     </div>
-    <span class="data-tag">DEMO_TAG</span>
+    <button type="button" class="data-tag" aria-haspopup="dialog" data-open-notice>DEMO_TAG</button>
     <!-- LANGUAGES -->
     <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">{{Menu}}{{X}}</button>
     <nav id="nav" aria-label="Principal">
@@ -35,7 +35,6 @@
 </header>
 <main>
   <section id="case" aria-labelledby="title">
-    <div class="frame caution">WARNING_TEXT</div>
     <div class="frame hero">
       <div class="lead">
         <div class="byline">Por Alexandre Carvalho Ribeiro Costa</div>
@@ -46,7 +45,7 @@
           <a class="cta" href="./case.html">Explorar o dashboard {{ArrowUpRight}}</a>
           <a class="quiet" href="./agentic-marketing-data-hub.html" download="plataforma-gestao-trafego.html">{{Download}} HTML offline</a>
         </div>
-        <small>Demonstração não oficial e não comercial com dados sintéticos.</small>
+        <small>Demonstração não oficial e não comercial.</small>
       </div>
       <figure class="showcase" aria-label="Layouts do painel do Sebrae Rio">
         <div class="client"><span class="logo" aria-hidden="true"></span><span>Plataforma de Gestão de Tráfego <b>· PANEL_NAME</b></span></div>
@@ -148,5 +147,6 @@
 const counts = /* CHANNEL_COUNTS */;
 /* PORTAL_JS */
 </script>
+<!-- DATA NOTICE -->
 </body>
 </html>

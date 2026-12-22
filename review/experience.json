@@ -10,6 +10,14 @@
   "errors": [],
   "external": [],
   "axe": {
+    "portal-notice": {
+      "version": "4.10.3",
+      "passes": 13,
+      "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
     "portal-390": {
       "version": "4.10.3",
       "passes": 29,
@@ -36,6 +44,15 @@
       "version": "4.10.3",
       "passes": 29,
       "manual": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    "hub-notice": {
+      "version": "4.10.3",
+      "passes": 20,
+      "manual": [
+        "aria-hidden-focus",
         "color-contrast"
       ],
       "violations": []

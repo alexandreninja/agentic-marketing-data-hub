@@ -1,3 +1,4 @@
+import {acceptNotice} from './notice-helper.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
@@ -18,7 +19,15 @@ try {
     const screen=async name=>page.screenshot({path:fileURLToPath(new URL('review/screenshots/'+name+'.png',root))});
     await page.goto(new URL('dist/index'+(lang==='en'?'.en':'')+'.html',root).href);
     await page.evaluate(()=>document.fonts.ready);
-    assert.equal(await page.locator('.caution').textContent(),story[lang].warning);
+    async function checkWarning(scope) {
+      const modal=scope.locator('.data-notice');
+      await modal.waitFor();
+      const [title,copy]=story[lang].warning.split(/\. (.+)/u);
+      assert.equal((await modal.locator('.notice-title').innerText()).replace(': ',' — ').toUpperCase(),title);
+      assert.equal((await modal.locator('.notice-copy').textContent()).replaceAll('\u00ad',''),copy);
+      await acceptNotice(scope);
+    }
+    await checkWarning(page);
     assert.equal(await page.locator('.contents a').count(),8);
     assert.equal(await page.locator('article').count(),8);
     if(lang==='pt' && mobile)await screen('opening-mobile');
@@ -46,22 +55,7 @@ try {
     await go(page.locator('#case .cta'));
     const frame=page.frameLocator('iframe');
     await frame.locator('#enter').waitFor();
-    const notice=frame.locator('#intro .disclosure');
-    const lines=notice.locator('strong > span');
-    const [label,title]=await lines.allTextContents();
-    const signal=lang==='pt'?'ATENÇÃO':'WARNING';
-    assert.equal(label,'⚠️ '+signal+' ⚠️');
-    const body=await notice.locator('.explanation').textContent();
-    assert.equal(signal+' — '+title+'. '+body,story[lang].warning);
-    await frame.locator('body').evaluate(()=>document.fonts.ready);
-    const [first,second]=await lines.evaluateAll(nodes=>nodes.map(node=>{
-      const style=getComputedStyle(node);
-      return {size:parseFloat(style.fontSize),weight:style.fontWeight,align:style.textAlign,
-        single:node.offsetHeight<=parseFloat(style.lineHeight)+1 && node.scrollWidth<=node.clientWidth+1};
-    }));
-    assert.ok(first.size>second.size);
-    for(const line of [first,second]) assert.ok(line.single && line.align==='center' && line.weight==='700');
-    assert.equal(await notice.evaluate(node=>getComputedStyle(node).textAlign),'left');
+    await checkWarning(frame);
     if(lang==='pt') await screen(mobile?'welcome-mobile':'welcome');
     report.checks.push({lang,width,offline:true,chapters:8,notes:'open, close, restore focus',zoom:true,portrait:true,fullWarnings:true});
     await page.close();

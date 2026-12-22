@@ -1,3 +1,4 @@
+import {acceptNotice} from './notice-helper.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
@@ -21,11 +22,14 @@ try {
   const local=await browser.newPage({offline:true,viewport:{width:320,height:844}});
   watch(local);
   await local.goto(new URL('index.html',dist).href);
+  await acceptNotice(local);
   await local.locator('#case .cta').click();
   await local.frameLocator('iframe').locator('#enter').waitFor();
   assert.ok(await local.evaluate(()=>document.documentElement.scrollWidth<=320));
   await local.locator('nav a').first().click();
+  await acceptNotice(local);
   await local.locator('#hub .cta').click();
+  await acceptNotice(local);
   await local.getByRole('heading',{name:'Visão geral'}).waitFor();
   await local.getByRole('link',{name:'Portfólio do autor'}).click();
   await local.locator('#hub').waitFor();
@@ -35,6 +39,7 @@ try {
     const page=await browser.newPage({viewport:{width,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
     watch(page);
     await page.goto(base);
+    await acceptNotice(page);
     await page.locator('#menu').tap();
     await page.locator('#theme').tap();
     await page.locator('html.dark').waitFor();
@@ -52,19 +57,22 @@ try {
     await page.locator('.zoom').evaluate(el=>el.scrollIntoView({block:'center'}));
     await page.locator('.zoom').tap();
     await page.getByRole('dialog').waitFor();
-    assert.match(await page.locator('dialog h2').innerText(),/Atlântico/);
+    assert.match(await page.locator('#zoom-title').innerText(),/Atlântico/);
     assert.ok(await page.locator('.pan-hint').isVisible());
     await page.locator('dialog div').focus();
     await page.keyboard.press('ArrowRight');
     await page.waitForFunction(()=>document.querySelector('dialog div').scrollLeft>0);
-    await page.locator('dialog button').tap();
+    await page.locator('dialog[open] button').tap();
     await page.getByRole('checkbox',{name:'Meta Ads'}).tap();
     assert.equal(await page.locator('output b').first().innerText(),'1.179');
     await page.locator('#case .cta').tap();
+    await acceptNotice(page.frameLocator('iframe'));
     await page.frameLocator('iframe').locator('#enter').tap();
     await page.frameLocator('iframe').locator('.heading h2').waitFor();
     await page.locator('nav a').first().tap();
+    await acceptNotice(page);
     await page.locator('#hub .cta').tap();
+    await acceptNotice(page);
     await page.getByRole('button',{name:'2º tri'}).tap();
     assert.equal(await page.getByLabel('Data inicial').inputValue(),'2026-04-01');
     await page.getByRole('link',{name:'Portfólio do autor'}).tap();
@@ -75,6 +83,7 @@ try {
   const links=await browser.newPage();
   watch(links);
   await links.goto(base);
+  await acceptNotice(links);
   for(const a of await links.locator('a[download]').all()){
     const expected=await a.getAttribute('download');
     const source=await a.getAttribute('href');
@@ -91,6 +100,7 @@ try {
   watch(page);
   const pause=ms=>page.waitForTimeout(dir?ms:Math.min(ms,700));
   await page.goto(base);
+  await acceptNotice(page);
   await page.evaluate(()=>document.fonts.ready);
   await pause(1250);
   await page.locator('#case .cta').hover();
@@ -121,6 +131,7 @@ try {
   await page.locator('footer a').first().hover();
   await pause(650);
   await page.locator('#hub .cta').click();
+  await acceptNotice(page);
   await page.getByRole('heading',{name:'Visão geral'}).waitFor();
   await pause(1450);
   await page.getByRole('button',{name:'2º tri'}).click();

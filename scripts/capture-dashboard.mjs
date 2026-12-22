@@ -1,3 +1,4 @@
+import {acceptNotice} from '../tests/notice-helper.mjs';
 // Export the approved interface directly. No overlays, compositing or resampling.
 import {chromium} from 'playwright';
 import {createHash} from 'node:crypto';
@@ -15,6 +16,7 @@ try {
   for(const [width,height,scale] of [[1600,900,2.4],[390,844,3]]) {
     const page=await browser.newPage({offline:true,viewport:{width,height},deviceScaleFactor:scale,reducedMotion:'reduce'});
     await page.goto(new URL('../dist/'+(en?'dashboard.en.html':'agentic-marketing-data-hub.html'),import.meta.url).href);
+    await acceptNotice(page);
     await page.locator('#enter').click();
     await page.locator('.heading h2').waitFor();
     for (const layout of ['executive','movimento','atlantico']) {
@@ -22,7 +24,7 @@ try {
       await page.locator('.look').filter({has:page.locator('input[value="'+layout+'"]')}).click();
       await page.locator('.lights label').filter({has:page.locator('input[value=light]')}).click();
       await page.locator('#chooseLook [type=submit]').click();
-      await page.locator('dialog').waitFor({state:'hidden'});
+      await page.locator('#dialog').waitFor({state:'hidden'});
       await page.waitForFunction(()=>!document.querySelector('#toast').textContent);
       await page.evaluate(()=>document.fonts.ready);
       assert.equal(await page.locator('body').getAttribute('data-layout'),layout);

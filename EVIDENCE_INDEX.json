@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "visibility": "portfolio",
   "historicalBasis": {
     "delivery": "2026-12-19",
@@ -16,8 +16,8 @@
     "preservedCheckpoint": "eeba5110287e2455a37a7cd0fd7c2753e11ebd96",
     "publishedBaseline": "986459c199fd7f84ba2857207f0f1fe657494a33",
     "integrationBranch": "codex/portfolio-experience",
-    "gate": "Editorial timeline and footer awaiting visual approval",
-    "previousCandidate": "daf82d17255ad27a932167ee85e8f878e801a412",
+    "gate": "Synthetic data notices awaiting visual approval",
+    "previousCandidate": "7057dad8273c0e3d319cc2641230824343687811",
     "timeline": "review/timeline.json",
     "timelineCapture": "review/timeline-capture.json",
     "recording": "review/timeline.webm",
@@ -32,8 +32,8 @@
     "dataSeed": 814713,
     "buildManifest": "dist/manifest.json",
     "sanitizationManifest": "review/sanitization.json",
-    "review": "review/TIMELINE.md",
-    "previousReview": "review/PORTFOLIO.md",
+    "review": "review/NOTICES.md",
+    "previousReview": "review/TIMELINE.md",
     "browserResults": "review/browser-results.json",
     "integratedBrowserResults": "review/browser-editions.json",
     "distribution": {
@@ -69,6 +69,7 @@
       "tests/archive.test.mjs",
       "tests/reuse.test.mjs",
       "tests/reading.mjs",
+      "tests/notices.mjs",
       "tests/timeline.mjs",
       "tests/timeline-evidence.mjs",
       "scripts/story.mjs",

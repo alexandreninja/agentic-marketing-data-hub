@@ -2,6 +2,7 @@ import {readFile} from 'node:fs/promises';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import * as lucide from 'lucide-react';
+import {noticeText} from '../developer/notice-text.mjs';
 import {localize} from '../portal/english.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -74,7 +75,7 @@ export async function renderPortal(counts,en=false) {
   const [experiment,hubSection] = last.split('<!-- CONTINUE -->');
   return (first+await reading(story,lang,experiment)+hubSection)
     .replace('<!-- TIMELINE -->',timeline(story,en))
-    .replace('WARNING_TEXT',notice(story))
+    .replace('<!-- DATA NOTICE -->',()=>notice(en))
     .replace('STORY_TITLE',en?'From spreadsheet to platform':'Da planilha à plataforma')
     .replace('STORY_HEADLINE',en?'From spreadsheet <em>to platform</em>':'Da planilha <em>à plataforma</em>')
     .replace('STORY_SUBTITLE',en?'How I built a Marketing Intelligence solution for Sebrae Rio':'Como desenvolvi uma solução de Marketing Intelligence para o Sebrae Rio')
@@ -85,7 +86,7 @@ export async function renderPortal(counts,en=false) {
     .replace('<!-- JOURNEYS -->',journeys(en))
     .replace('</head>',tabIcon+sharing(false,en)+'</head>')
     .replace(/\{\{(\w+)\}\}/g,glyph)
-    .replace('/* PORTAL_CSS */',()=>css)
+    .replace('/* PORTAL_CSS */',()=>css+'\n'+noticeStyles)
     .replace('/* PORTAL_JS */',()=>script)
     .replace('/* CHANNEL_COUNTS */',JSON.stringify(counts))
     .replace('SEBRAE_LOGO',inline('image/svg+xml',await read('frontend/assets/sebrae.svg')))
@@ -98,25 +99,45 @@ export async function renderPortal(counts,en=false) {
 
 const stories = JSON.parse(await read('portal/story.json'));
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-function notice({warning}) {
-  const split = warning.indexOf('.')+1;
-  return '<strong>'+escape(warning.slice(0,split))+'</strong>'+escape(warning.slice(split));
-}
-export function withWarning(html,en=false) {
-  const start = html.indexOf('<div id="intro">');
-  const p = html.indexOf('<p>',start);
-  const end = html.indexOf('</p>',p);
-  if (start<0 || p<0 || end>html.indexOf('id="enter"') || end<0) throw Error('Dashboard welcome changed');
+const noticeStyles = await read('developer/data-notice.css');
+const noticeScript = await read('portal/data-notice.js');
+function notice(en) {
   const {warning}=en?stories.en:stories.pt;
   const parts=warning.match(/^(.+?) — (.+?)\. (.+)$/u);
-  if (!parts) throw Error('Expected a two-part dashboard warning and explanation');
+  if (!parts) throw Error('Expected a two-part notice and explanation');
   const [,label,title,body]=parts;
-  const icon='<span aria-hidden="true">⚠️</span>';
-  return html.slice(0,p)+'<p class="disclosure" style="background:#fff1bd;color:#473400;border-left:4px solid #f0b52c;padding:14px 16px;margin:14px 0;font:16px/1.4 Figtree,sans-serif;border-radius:6px;container-type:inline-size;text-align:left">'+
-    '<strong style="display:block;text-align:center;line-height:1.25;margin-bottom:16px;font-weight:700">'+
-    '<span style="display:block;font-size:clamp(20px,7cqi,24px);margin-bottom:6px">'+icon+' '+escape(label)+' '+icon+'</span>'+
-    '<span style="display:block;font-size:clamp(12px,5.1cqi,16px);letter-spacing:-.015em;text-wrap:balance">'+escape(title)+'</span></strong>'+
-    '<span class="explanation">'+escape(body)+'</span>'+html.slice(end);
+  const heading=label[0]+label.slice(1).toLowerCase()+': '+title.toLowerCase();
+  const icon=renderToStaticMarkup(createElement(lucide.TriangleAlert,{'aria-hidden':true,className:'notice-icon'}));
+  return `<dialog class="data-notice" style="--notice-font:Figtree" aria-labelledby="notice-title" aria-describedby="notice-body">
+  ${icon}
+  <h2 class="notice-title" id="notice-title" tabindex="-1">${escape(heading)}</h2>
+  <p class="notice-copy" id="notice-body">${escape(noticeText(body))}</p>
+  <button type="button" class="notice-confirm">${en?'Got it, continue':'Entendi, continuar'}</button>
+  <button type="button" class="notice-close" aria-label="${en?'Close':'Fechar'}">${glyph(null,'X')}</button>
+</dialog>
+<script>${noticeScript}</script>`;
+}
+
+export function withWarning(html,en=false) {
+  // Only the public demo has this welcome screen. Keep the methodology action available.
+  const start=html.indexOf('<div id="intro">');
+  const end=html.indexOf('<button class="btn primary" id="enter"',start);
+  if(start<0 || end<0) throw Error('Dashboard welcome changed');
+  const trigger='<button type="button" class="notice-link" aria-haspopup="dialog" data-open-notice>'+
+    (en?'Synthetic data':'Dados fictícios')+'</button>';
+  const demo=en?'Portfolio demonstration':'Demonstração de portfólio';
+  const purpose=en?'Unofficial and noncommercial':'Não oficial e não comercial';
+  const intro='<div id="intro">\n<h2>'+(en?'Welcome':'Boas-vindas')+'</h2>\n'+
+    '<strong class="small">'+demo+' · '+trigger+' · '+purpose+'</strong>\n';
+  const styles=`<style id="notice-styles">${noticeStyles}
+    body.dark .data-notice{--primary-ink:#071b35}
+    .notice-link{display:inline;white-space:nowrap;background:none;padding:0;border:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  </style>`;
+  return (html.slice(0,start)+intro+html.slice(end))
+    .replace('data-act="method">Demonstração de portfólio · Dados fictícios*</button>',
+      'data-act="method">'+demo+'</button> · '+trigger)
+    .replace('</head>',()=>styles+'</head>')
+    .replace('</body>',()=>notice(en)+'</body>');
 }
 
 async function reading({chapters,glossary},lang,experiment) {
