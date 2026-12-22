@@ -6,7 +6,7 @@ These three screens use simulated data for 2026. Click any image to enlarge it o
 
 ## Spend
 
-**01 / 03**　 [Objective →](#objective)
+**01 / 03** · [Objective →](#objective)
 
 ![Annual overview showing R$164.8K in spend](visual/overview.en.png)
 
@@ -16,7 +16,7 @@ The total includes all 24 campaigns. Some ads aim for video views, others for vi
 
 ## Objective
 
-[← Spend](#spend)　 **02 / 03**　 [Results →](#results)
+[← Spend](#spend) · **02 / 03** · [Results →](#results)
 
 ![Filters with Registrations selected as the objective](visual/objective.en.png)
 
@@ -26,7 +26,7 @@ Open **Filters**, set **Objective** to **Registrations** and choose **Apply filt
 
 ## Results
 
-[← Objective](#objective)　 **03 / 03**　 [Start over ↺](#spend)
+[← Objective](#objective) · **03 / 03** · [Start over ↺](#spend)
 
 ![Results show 452 distinct leads and a consolidated cost of R$145.13 per lead](visual/results.en.png)
 

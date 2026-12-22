@@ -72,6 +72,6 @@ node scripts/tour-gif.mjs
 ## Notes for future production
 
 1. Open with Executive, then show Motion and Atlantic. Use native resolution to highlight a number or filter.
-2. Move from 1,780 channel counts to 748 distinct pairs. For registrations, keep the spend of R$65,599.13 visible with each denominator, either 13,796 reported outcomes or 452 distinct pairs. Label all examples as synthetic.
+2. In the [lead count](evolution.en.png), move from 1,780 channel counts to 748 distinct pairs. For registrations, keep the spend of R$65,599.13 visible with each denominator, either 13,796 reported outcomes or 452 distinct pairs. Label all examples as synthetic.
 3. Use the data layers to explain the distinction between investigation and calculation. The transition from blue to green introduces the reusable Hub. The 2027 query interface is a proposal.
 4. Reflow the HTML for other formats. Use Campuni for case headings, Figtree for body text and Alegreya Sans for notes. Preserve the [asset terms](../../ASSET_NOTICE.en.md). The original institutional references, portraits, final article and final video are outside this graphics library.

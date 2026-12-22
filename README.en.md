@@ -1,4 +1,4 @@
-[Português](README.md) · [English](README.en.md)　　 [📊 Dashboard walkthrough](docs/tour.en.md) · [English dashboard files](docs/guide.en.md#reproduction) · [Code and tests](#reuse-the-dashboard)
+[Português](README.md) · [English](README.en.md) · [📊 Dashboard walkthrough](docs/tour.en.md) · [English dashboard files](docs/guide.en.md#reproduction) · [Code and tests](#reuse-the-dashboard)
 
 [![Sebrae Rio paid media management platform. Annual dashboard for spend, campaigns and conversions.](docs/visual/cover.en.png)](docs/tour.en.md)
 
@@ -24,7 +24,7 @@ I brought Meta Ads, Google Ads and TikTok Ads together in a single view organize
 
 I defined how registration records match campaigns, organized data access and built the interface for exploring metrics, ads and creative assets. A manager can trace a number back to its source during a meeting.
 
-**From spend to registrations in three steps**　 [Read at your own pace](docs/tour.en.md)
+**From spend to registrations in three steps** · [Read at your own pace](docs/tour.en.md)
 
 [![15-second walkthrough. Start with 2026, filter by Registrations and find 452 distinct leads under Results.](docs/visual/tour.en.gif)](docs/tour.en.md)
 
@@ -32,7 +32,7 @@ I defined how registration records match campaigns, organized data access and bu
 2. Open **Filters**, set **Objective** to **Registrations** and select **Apply filters**.
 3. Open **Results**. Compare **Ad results** with **Distinct leads**.
 
-[① Overview](docs/tour.en.md#spend)　 [② Filters](docs/tour.en.md#objective)　 [③ Results](docs/tour.en.md#results)　 [Mobile view](review/screenshots/portal-mobile-en.png)
+[① Overview](docs/tour.en.md#spend) · [② Filters](docs/tour.en.md#objective) · [③ Results](docs/tour.en.md#results) · [Mobile view](review/screenshots/portal-mobile-en.png)
 
 ## Cost per lead
 
@@ -92,7 +92,7 @@ I extracted the reusable parts into the **Agentic Marketing Data Hub**. You can 
 > [!IMPORTANT]
 > The [MIT license](LICENSE-DEVELOPER.txt) covers the original code in the reusable package. Use your own visual identity. The Sebrae brand, institutional interface, photograph and screenshots have [separate terms](ASSET_NOTICE.en.md).
 
-**Related projects**　 [Google Analytics MCP](https://github.com/alexandreninja/google-analytics-mcp-cloud-run-guide) · [Google Ads MCP](https://github.com/alexandreninja/google-ads-mcp-cloud-run-guide)
+**Related projects** · [Google Analytics MCP](https://github.com/alexandreninja/google-analytics-mcp-cloud-run-guide) · [Google Ads MCP](https://github.com/alexandreninja/google-ads-mcp-cloud-run-guide)
 
 ---
 

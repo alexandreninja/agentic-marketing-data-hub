@@ -23,7 +23,9 @@ try {
     await p.locator('[data-result-group]').first().waitFor();
     await capture('results');
     const text=await p.locator('#content').innerText();
-    console.log(text.slice(0,570));
+    assert.match(text,/452/);
+    assert.match(text,/145[.,]13/);
+    assert.match(text,/4[.,]75/);
     assert.match(text,/13[.,]796/);
     await p.close();
   }

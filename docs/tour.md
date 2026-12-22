@@ -6,7 +6,7 @@ São três telas do painel de 2026. Os dados são fictícios. Você pode clicar 
 
 ## Investimento
 
-**01 / 03**　 [Objetivo →](#objetivo)
+**01 / 03** · [Objetivo →](#objetivo)
 
 ![Visão geral com R$ 164,8 mil de investimento no ano](visual/overview.pt.png)
 
@@ -16,7 +16,7 @@ O total inclui todas as 24 campanhas. Há anúncios que buscam visualizações d
 
 ## Objetivo
 
-[← Investimento](#investimento)　 **02 / 03**　 [Resultados →](#resultados)
+[← Investimento](#investimento) · **02 / 03** · [Resultados →](#resultados)
 
 ![Filtros abertos com o objetivo Inscrições selecionado](visual/objective.pt.png)
 
@@ -26,7 +26,7 @@ Em **Filtros**, escolha **Inscrições** em **Objetivo**. Clique em **Aplicar fi
 
 ## Resultados
 
-[← Objetivo](#objetivo)　 **03 / 03**　 [Voltar ao início ↺](#investimento)
+[← Objetivo](#objetivo) · **03 / 03** · [Voltar ao início ↺](#investimento)
 
 ![A tela Resultados destaca 452 leads distintos e R$ 145,13 de custo consolidado](visual/results.pt.png)
 

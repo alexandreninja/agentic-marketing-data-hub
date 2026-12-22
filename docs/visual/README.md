@@ -72,6 +72,6 @@ node scripts/tour-gif.mjs
 ## Orientação para montagem posterior
 
 1. Abra com a visão Executive. Alterne para Movimento e Atlântico para mostrar escolhas de leitura. Use a tela em resolução nativa ao destacar filtros ou valores.
-2. Em **Da planilha ao painel**, passe de 1.780 ocorrências por canal para 748 pares distintos. Em **Inscrições**, exiba R$ 65.599,13 com os dois denominadores, 13.796 resultados de plataforma ou 452 pares. Preserve a unidade e o aviso de simulação.
+2. Na [contagem de leads](evolution.pt.png), passe de 1.780 ocorrências por canal para 748 pares distintos. Em **Inscrições**, exiba R$ 65.599,13 com os dois denominadores, 13.796 resultados de plataforma ou 452 pares. Preserve a unidade e o aviso de simulação.
 3. Para explicar a engenharia, use as camadas de dados e a separação entre hipótese e cálculo. A passagem do azul para o verde identifica a mudança para o Hub. A consulta de 2027 é uma proposta.
 4. Para outro formato, recomponha o HTML antes de exportar. Use Campuni nos títulos do case, Figtree no texto e Alegreya Sans nas notas. Mantenha o [escopo dos ativos](../../ASSET_NOTICE.md). As referências institucionais originais, fotografias, artigo e vídeo final ficam fora da biblioteca gráfica.

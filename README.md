@@ -1,4 +1,4 @@
-[Português](README.md) · [English](README.en.md)　　 [📊 Explorar o painel](https://alexandreninja.github.io/agentic-marketing-data-hub/portfolio/) · [Guia visual](docs/tour.md) · [Código e testes](#como-reutilizar)
+[Português](README.md) · [English](README.en.md) · [📊 Explorar o painel](https://alexandreninja.github.io/agentic-marketing-data-hub/portfolio/) · [Guia visual](docs/tour.md) · [Código e testes](#como-reutilizar)
 
 [![Plataforma de Gestão de Tráfego do Sebrae Rio. Visão anual de investimentos, campanhas e conversões.](docs/visual/cover.pt.png)](https://alexandreninja.github.io/agentic-marketing-data-hub/portfolio/)
 
@@ -24,7 +24,7 @@ Reuni os dados de Meta Ads, Google Ads e TikTok Ads em uma visão por **iniciati
 
 Modelei as regras que ligam os registros de inscrição às campanhas, organizei a consulta dos dados e construí a interface para explorar indicadores, anúncios e criativos. O painel permite investigar a origem de um número durante a própria reunião.
 
-**Do investimento à inscrição em três passos**　 [Ver sem animação](docs/tour.md)
+**Do investimento à inscrição em três passos** · [Ver sem animação](docs/tour.md)
 
 [![Sequência de 15 segundos. Comece pelo ano de 2026, filtre o objetivo Inscrições e consulte os 452 leads distintos em Resultados.](docs/visual/tour.pt.gif)](docs/tour.md)
 
@@ -32,7 +32,7 @@ Modelei as regras que ligam os registros de inscrição às campanhas, organizei
 2. Abra **Filtros**, escolha **Inscrições** em **Objetivo** e clique em **Aplicar filtros**.
 3. Abra **Resultados**. Compare **Resultados Ads** com **Leads distintos**.
 
-[① Visão geral](docs/tour.md#investimento)　 [② Filtros](docs/tour.md#objetivo)　 [③ Resultados](docs/tour.md#resultados)　 [Ver o painel no celular](review/screenshots/atlantico-mobile.png)
+[① Visão geral](docs/tour.md#investimento) · [② Filtros](docs/tour.md#objetivo) · [③ Resultados](docs/tour.md#resultados) · [Ver o painel no celular](review/screenshots/atlantico-mobile.png)
 
 ## Quanto custa um lead
 
@@ -92,7 +92,7 @@ Extraí a parte reutilizável do projeto no **Agentic Marketing Data Hub**. Voc�
 > [!IMPORTANT]
 > A [licença MIT](LICENSE-DEVELOPER.txt) cobre o código original do pacote reutilizável. Para criar seu painel, use sua própria identidade visual. A marca Sebrae, a interface institucional, a fotografia e as capturas têm [condições de uso próprias](ASSET_NOTICE.md).
 
-**Outros projetos**　 [Google Analytics MCP](https://github.com/alexandreninja/google-analytics-mcp-cloud-run-guide) · [Google Ads MCP](https://github.com/alexandreninja/google-ads-mcp-cloud-run-guide)
+**Outros projetos** · [Google Analytics MCP](https://github.com/alexandreninja/google-analytics-mcp-cloud-run-guide) · [Google Ads MCP](https://github.com/alexandreninja/google-ads-mcp-cloud-run-guide)
 
 ---
 
