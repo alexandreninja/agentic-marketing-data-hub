@@ -136,7 +136,11 @@ test('Shared story, disclosures and original portrait stay in their authorized p
     }
     for(const file of lang==='en'?['dashboard.en.html']:['agentic-marketing-data-hub.html','portfolio/index.html']) {
       const dash=(await read('dist/'+file)).toString();
-      assert.ok(plain(dash.split('id="enter"')[0]).includes(warning));
+      const disclosure=dash.split('id="enter"')[0].match(/<p class="disclosure"[^>]*>(.*?)<\/p>/)[1];
+      const [heading,explanation]=disclosure.split('</strong>');
+      const [label,title]=lang==='en'?['WARNING','ALL DATA IS FICTIONAL']:['ATENÇÃO','DADOS INTEGRALMENTE FICTÍCIOS'];
+      assert.equal(plain(heading),'⚠️ '+label+' ⚠️'+title);
+      assert.equal(label+' — '+title+'. '+plain(explanation),warning);
       assert.ok(!dash.includes(photo));
     }
   }

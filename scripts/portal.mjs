@@ -107,8 +107,16 @@ export function withWarning(html,en=false) {
   const p = html.indexOf('<p>',start);
   const end = html.indexOf('</p>',p);
   if (start<0 || p<0 || end>html.indexOf('id="enter"') || end<0) throw Error('Dashboard welcome changed');
-  return html.slice(0,p)+'<p class="disclosure" style="background:#fff1bd;color:#473400;border-left:4px solid #f0b52c;padding:14px 16px;margin:14px 0;font:16px/1.4 Figtree,sans-serif;border-radius:6px">'+
-    notice(en?stories.en:stories.pt)+html.slice(end);
+  const {warning}=en?stories.en:stories.pt;
+  const parts=warning.match(/^(.+?) — (.+?)\. (.+)$/u);
+  if (!parts) throw Error('Expected a two-part dashboard warning and explanation');
+  const [,label,title,body]=parts;
+  const icon='<span aria-hidden="true">⚠️</span>';
+  return html.slice(0,p)+'<p class="disclosure" style="background:#fff1bd;color:#473400;border-left:4px solid #f0b52c;padding:14px 16px;margin:14px 0;font:16px/1.4 Figtree,sans-serif;border-radius:6px;container-type:inline-size;text-align:left">'+
+    '<strong style="display:block;text-align:center;line-height:1.25;margin-bottom:16px;font-weight:700">'+
+    '<span style="display:block;font-size:clamp(20px,7cqi,24px);margin-bottom:6px">'+icon+' '+escape(label)+' '+icon+'</span>'+
+    '<span style="display:block;font-size:clamp(12px,5.1cqi,16px);letter-spacing:-.015em;text-wrap:balance">'+escape(title)+'</span></strong>'+
+    '<span class="explanation">'+escape(body)+'</span>'+html.slice(end);
 }
 
 async function reading({chapters,glossary},lang,experiment) {

@@ -46,7 +46,22 @@ try {
     await go(page.locator('#case .cta'));
     const frame=page.frameLocator('iframe');
     await frame.locator('#enter').waitFor();
-    assert.equal(await frame.locator('#intro .disclosure').textContent(),story[lang].warning);
+    const notice=frame.locator('#intro .disclosure');
+    const lines=notice.locator('strong > span');
+    const [label,title]=await lines.allTextContents();
+    const signal=lang==='pt'?'ATENÇÃO':'WARNING';
+    assert.equal(label,'⚠️ '+signal+' ⚠️');
+    const body=await notice.locator('.explanation').textContent();
+    assert.equal(signal+' — '+title+'. '+body,story[lang].warning);
+    await frame.locator('body').evaluate(()=>document.fonts.ready);
+    const [first,second]=await lines.evaluateAll(nodes=>nodes.map(node=>{
+      const style=getComputedStyle(node);
+      return {size:parseFloat(style.fontSize),weight:style.fontWeight,align:style.textAlign,
+        single:node.offsetHeight<=parseFloat(style.lineHeight)+1 && node.scrollWidth<=node.clientWidth+1};
+    }));
+    assert.ok(first.size>second.size);
+    for(const line of [first,second]) assert.ok(line.single && line.align==='center' && line.weight==='700');
+    assert.equal(await notice.evaluate(node=>getComputedStyle(node).textAlign),'left');
     if(lang==='pt') await screen(mobile?'welcome-mobile':'welcome');
     report.checks.push({lang,width,offline:true,chapters:8,notes:'open, close, restore focus',zoom:true,portrait:true,fullWarnings:true});
     await page.close();
