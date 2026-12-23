@@ -252,6 +252,8 @@ Se duas plataformas atribuem a si a mesma venda e seu CRM registra um único ped
 
 No Agentic Marketing Data Hub, compartilho meus aprendizados, o passo a passo e o código genérico para você investigar seu caso com seu agente de IA. O Hub pode atender à sua necessidade por inteiro, resolver uma parte ou servir de referência para outra solução.
 
+![Agentic Marketing Data Hub. Três camadas conectam os fluxos de dados aos indicadores da implementação de referência.](review/screenshots/hub-identity.png)
+
 ### Antes de baixar o ZIP
 
 Envie este pedido ao seu agente. Use exemplos fictícios para explicar onde os registros divergem.

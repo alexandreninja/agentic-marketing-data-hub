@@ -167,10 +167,94 @@ const minuteLabel=words=>Math.ceil(words/wordsPerMinute)+' min';
 let wordEnds=[], targets=[], limit=0, offset=0, hubTop=0, activeIndex=-1;
 let pending=false, dirty=true;
 
+// The first screen of travel happens on approach. A direct #chapter-7 visit
+// lands on the title and foundation, never an empty sticky screen.
+function setupHubScene() {
+  const scene=$('.hub-scene');
+  if(!window.CSS?.supports('width:1cqw') || !CSS.supports('height:1svh') ||
+     !CSS.supports('position:sticky') || !reduced.addEventListener) return;
+  const stage=$('.hub-stage');
+  const beats=[];
+  const add=(selector,start,end,y=0,kind='fade')=>{
+    beats.push({node:$(selector),start,end,y,kind});
+  };
+  add('.hub-sky',0,.24);
+  add('.hub-stage',.08,.375,0,'edge');
+  add('.hub-lockup span',.115,.29,28);
+  add('.hub-lockup span+span',.17,.34,24);
+  add('#scene-fundo-luminoso',.16,.54);
+  add('#scene-base',.215,.36,16);
+  ['inferior','central','superior'].forEach((name,i)=>
+    add('#scene-camada-'+name,.25+i*.116,.42+i*.116,38+i*9));
+  add('#scene-faixas',.54,.755);
+  add('#scene-trajetos',.6,.83,0,'dash');
+  add('#scene-fluxo',.55,.8,0,'trace');
+  add('#scene-fluxo-brilho',.58,.81,0,'trace');
+  for(let i=1;i<=3;i++) {
+    add('#scene-barra-0'+i,.55+i*.032,.68+i*.032,0,'bar');
+    add('#scene-ponto-verde-0'+i,.55+i*.034,.63+i*.034);
+    add('#scene-ponto-violeta-0'+i,.704+i*.018,.795+i*.018);
+  }
+  const length=Math.ceil($('#scene-thread').getTotalLength());
+  const index=$('.contents');
+  let start,travel,last,entry,exit,sidebar;
+  scene.classList.add('scrub');
+  return {
+    measure() {
+      const box=scene.getBoundingClientRect();
+      travel=box.height;
+      entry=scrollY+box.top-offset;
+      exit=entry+box.height;
+      sidebar=getComputedStyle(index).position==='sticky' ? index.offsetHeight : 0;
+      start=entry+13-stage.getBoundingClientRect().height;
+      if(getComputedStyle(stage).position!=='sticky') travel=0;
+    },
+    draw(y) {
+      // Let the index travel out with chapter 6, then return with chapter 7.
+      // While covered it can return to its sticky position without a visible cut.
+      let shift=0;
+      if(sidebar && travel) {
+        if(y<entry) shift=Math.min(0,entry-y-sidebar-40);
+        else if(y>exit-innerHeight+offset) shift=Math.max(0,exit-y+40);
+      }
+      index.style.setProperty('--index-shift',shift+'px');
+      const p=travel ? Math.min(1,Math.max(0,(y-start)/travel)) : 1;
+      if(p===last) return;
+      last=p;
+      for(const beat of beats) {
+        const {node,start,end,y,kind}=beat;
+        const t=Math.min(1,Math.max(0,(p-start)/(end-start)));
+        if(t===beat.previous) continue;
+        beat.previous=t;
+        // Sine in/out. Remove every transient property at rest so SVG
+        // opacity, transforms, dash patterns and filters remain authoritative.
+        if(t===1) {node.removeAttribute('style'); continue}
+        const amount=(1-Math.cos(Math.PI*t))/2;
+        const style=node.style;
+        if(kind==='edge') {
+          style.maskImage='linear-gradient(transparent,black '+(1-amount)*38+'%)';
+          continue;
+        }
+        style.opacity=amount;
+        if(y) style.transform='translateY('+y*(1-amount)+'px)';
+        if(kind==='dash') style.strokeDashoffset=33*(1-amount);
+        if(kind==='trace') {
+          style.strokeDasharray=length;
+          style.strokeDashoffset=length*(1-amount);
+          style.opacity=Math.min(1,amount*5);
+        }
+        if(kind==='bar') style.transform='scaleY('+amount+')';
+      }
+    }
+  };
+}
+const hubScene=setupHubScene();
+
 function measureReading() {
   const root=document.documentElement;
   offset=Math.ceil(mast.getBoundingClientRect().height)+12;
   root.style.setProperty('--anchor',offset+'px');
+  hubScene?.measure();
   limit=Math.max(1,root.scrollHeight-innerHeight);
   const top=node=>node.getBoundingClientRect().top+scrollY-offset;
   hubTop=top($('#hub'));
@@ -211,6 +295,7 @@ function measureReading() {
 function markSection() {
   if(dirty){dirty=false;measureReading()}
   const y=Math.max(0,Math.min(scrollY,limit));
+  hubScene?.draw(y);
   const progress=y>=limit-1?1:y/limit;
   const value=Math.floor(progress*100);
   $('.progress').style.transform='scaleX('+progress+')';
@@ -258,6 +343,9 @@ function schedule() {
 function reflow() {dirty=true;schedule()}
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',reflow);
+reduced.addEventListener?.('change',reflow);
+addEventListener('beforeprint',()=>hubScene?.draw(Infinity));
+addEventListener('afterprint',reflow);
 const geometry=new ResizeObserver(reflow);
 for(const element of [mast,document.body,...articles]) geometry.observe(element);
 document.fonts.ready.then(reflow);

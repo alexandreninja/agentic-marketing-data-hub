@@ -252,6 +252,8 @@ If two ad platforms claim the same sale and your CRM shows one order, which numb
 
 In the Agentic Marketing Data Hub, I share what I learned, the walkthrough and the generic code so you can explore your own problem with your AI agent. The Hub might meet all your needs, address one part of the problem or guide you toward a different solution.
 
+![Agentic Marketing Data Hub. Three layers connect data streams to the metrics in the reference implementation.](review/screenshots/hub-identity.png)
+
 ### Before downloading the ZIP
 
 Share this prompt with your agent. Use fictional examples to explain where the records differ.

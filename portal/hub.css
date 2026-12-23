@@ -1,0 +1,52 @@
+/* Act III. The chapter keeps its reading column and native fragment target. */
+#chapter-7{border:0;padding-top:0}
+.hub-scene{position:relative;top:-12px;z-index:1;margin-bottom:clamp(40px,5vw,76px);background:var(--bg)}
+@supports (width:1cqw){
+  main{container-type:inline-size}
+  .hub-scene{width:100cqw;margin-left:calc(50% - 50cqw)}
+  @media(min-width:960px){
+    .hub-scene{margin-left:calc(100% - 50cqw - min(45.5cqw,615px))}
+    .contents{transform:translateY(var(--index-shift,0px))}
+    .contents:focus-within{z-index:2;background:var(--bg);transform:none}
+  }
+}
+.hub-stage{position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.hub-sky{
+  position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse at 101% 100%,#393665,transparent 44%),
+    radial-gradient(ellipse at 88% -10%,#104653,transparent 57%),linear-gradient(108deg,#061927 20%,#092636)
+}
+.hub-lockup{position:relative;width:100%;max-width:1920px;aspect-ratio:2.55;display:flex;align-items:center}
+.hub-lockup strong{
+  position:relative;z-index:1;color:white;font:700 min(5.625vw,108px)/1.005 Figtree,sans-serif;
+  letter-spacing:-.047em;margin-left:5.83%
+}
+.hub-lockup span{display:block;width:fit-content}
+@supports (background-clip:text){
+  .hub-lockup span+span{
+    background:linear-gradient(100deg,#68f0c4 6%,#59dbff 68%,#b9a2ff);
+    background-clip:text;color:transparent;padding-right:.07em
+  }
+}
+#scene-hub{position:absolute;right:1.82%;width:57.083%;height:auto;aspect-ratio:8/5;stroke-width:1}
+#scene-grafico rect{transform-box:fill-box;transform-origin:50% 100%}
+@media(orientation:portrait), (max-width:540px){
+  .hub-lockup{flex-direction:column;justify-content:center;aspect-ratio:auto;gap:3vw;padding:12vw 0 8vw}
+  .hub-lockup strong{font-size:10.25vw;margin:0}
+  .hub-lockup span{margin-inline:auto}
+  #scene-hub{position:static;width:100%}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) and (min-height:480px){
+  .hub-scene.scrub{--room:calc(100svh - var(--anchor) + 12px);height:calc(2.65 * var(--room))}
+  .scrub .hub-stage{position:sticky;top:calc(var(--anchor) - 13px);height:calc(var(--room) + 1px)}
+  .scrub .hub-lockup{max-width:min(1920px,calc(2.55 * var(--room)));container-type:inline-size}
+  .scrub strong{font-size:5.625cqw}
+  @media(orientation:portrait), (max-width:540px){
+    .scrub .hub-lockup{max-width:calc(.95 * var(--room));padding:0}
+    .scrub strong{font-size:10.25cqw}
+  }
+}
+@media print,(forced-colors:active){
+  .hub-stage{print-color-adjust:exact;forced-color-adjust:none}
+  .hub-scene{break-inside:avoid}
+}

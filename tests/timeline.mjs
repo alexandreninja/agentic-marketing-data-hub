@@ -81,7 +81,8 @@ async function verify(lang,mobile) {
   await acceptNotice(page);
   await page.evaluate(()=>document.fonts.ready);
   await settle(page);
-  const count=stories[lang].chapters.map(c=>[c.title,...c.paragraphs].join(' ').match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu).length);
+  const count=stories[lang].chapters.map(c=>[c.title,...c.paragraphs,c.discovery?.bridge]
+    .join(' ').match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu).length);
   const sum=values=>values.reduce((a,b)=>a+b,0);
   const total=sum(count);
   assert.equal((await state(page)).percent,0);

@@ -74,7 +74,7 @@ function glyph(_, name) {
 }
 export async function renderPortal(counts,en=false) {
   const preview = async name => inline('image/png',await bytes('review/screenshots/'+name+(en?'-en':'')+'.png'));
-  const css = await read('portal/portal.css');
+  const css = await read('portal/portal.css')+'\n'+await read('portal/hub.css');
   const script = await read('portal/portal.js');
   const lang = en?'en':'pt';
   const compact = async name => {
@@ -113,6 +113,23 @@ export async function renderPortal(counts,en=false) {
     .replace('MOVIMENTO_PREVIEW',await preview('movimento'))
     .replace('ATLANTICO_PREVIEW',await preview('atlantico'))
     .replace('DEVELOPER_PREVIEW',en?await preview('hub'):inline('image/png',hub));
+}
+
+// Scope the artwork's IDs and internal references, including the root (#hub is a destination).
+const layers = (await read('docs/visual/hub-camadas.svg'))
+  .replace(/(id="|href="#|url\(#)([\w-]+)/g,'$1scene-$2');
+function hubScene(en) {
+  const art=en ? layers.replace(/aria-label="[^"]+"/,
+    'aria-label="Three translucent layers topped by a bar chart, surrounded by streams of data."') : layers;
+  return `<figure class="hub-scene">
+    <div class="hub-stage">
+      <div class="hub-sky"></div>
+      <div class="hub-lockup">
+        <strong lang="en"><span>Agentic Marketing</span> <span>Data Hub</span></strong>
+        ${art}
+      </div>
+    </div>
+  </figure>`;
 }
 
 const stories = JSON.parse(await read('portal/story.json'));
@@ -197,7 +214,8 @@ async function reading({chapters,glossary},lang,experiment) {
     }
     if(i===2) media=experiment;
     if(i===6) media='<div class="actions"><a class="cta" href="./case'+(en?'.en':'')+'.html">'+(en?'Open the demo':'Abrir a demonstração')+' {{ArrowUpRight}}</a><a class="quiet" href="#case">'+(en?'Compare layouts':'Comparar layouts')+' {{ArrowUp}}</a></div>';
-    return '<article tabindex="-1" aria-labelledby="heading-'+(i+1)+'" id="chapter-'+(i+1)+'"><div class="chapter-label">'+num(i)+' &nbsp; / &nbsp; '+acts[act]+'</div>'+
+    return '<article tabindex="-1" aria-labelledby="heading-'+(i+1)+'" id="chapter-'+(i+1)+'">'+
+      (i===6 ? hubScene(en) : '')+'<div class="chapter-label">'+num(i)+' &nbsp; / &nbsp; '+acts[act]+'</div>'+
       '<h2 id="heading-'+(i+1)+'">'+escape(c.title)+'</h2>'+c.paragraphs.concat(c.discovery ? [c.discovery.bridge] : []).map(p=>'<p>'+escape(p)+'</p>').join('')+
       '<div class="notes" role="group" aria-label="'+(en?'Concept notes':'Notas conceituais')+'">'+terms+'</div>'+media+'</article>';
   }));

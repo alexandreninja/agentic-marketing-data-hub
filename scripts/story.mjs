@@ -174,6 +174,8 @@ ${chapter(8)}
 
 ${discovery.bridge}
 
+![${t('Agentic Marketing Data Hub. Três camadas conectam os fluxos de dados aos indicadores da implementação de referência.', 'Agentic Marketing Data Hub. Three layers connect data streams to the metrics in the reference implementation.')}](review/screenshots/hub-identity.png)
+
 ### ${discovery.heading}
 
 ${discovery.intro}
