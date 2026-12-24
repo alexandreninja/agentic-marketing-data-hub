@@ -2,7 +2,7 @@
 
 [Português](CASE_BRIEF.md) · [English](CASE_BRIEF.en.md)
 
-Delivered on December 19, 2026, the platform tracks media investment through to conversions attributed to individual initiatives.
+The delivered platform tracks media investment through to conversions attributed to individual initiatives.
 
 Managers needed to follow spend and results both by campaign and by initiative. The platform brought together three ad platforms, reconciled conversion records and made metrics, creatives and methodology accessible in one management dashboard. A person can appear in multiple sources. A registration, a visit and a video view also have different units. The model accounts for both issues when presenting comparable costs.
 

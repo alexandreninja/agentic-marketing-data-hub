@@ -220,7 +220,7 @@ Escolhi os ambientes conforme o acesso necessário a cada etapa e distribuí tar
 
 ## A plataforma ganha vida
 
-Em 19 de dezembro de 2026, entreguei a Plataforma de Gestão de Tráfego do Sebrae Rio. No Dashboard Gerencial, pude começar pelo investimento de uma iniciativa e chegar às campanhas, aos anúncios e às peças que a divulgaram.
+Entreguei a Plataforma de Gestão de Tráfego do Sebrae Rio. No Dashboard Gerencial, pude começar pelo investimento de uma iniciativa e chegar às campanhas, aos anúncios e às peças que a divulgaram.
 
 Na demonstração, escolha Inscrições em Objetivo e abra Resultados. Compare a contagem dos anúncios com a de leads distintos. Depois, mantenha os filtros e alterne entre Executive, Movimento e Atlântico para escolher como quer ler os mesmos dados.
 

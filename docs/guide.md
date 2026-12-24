@@ -8,7 +8,7 @@
 
 Imagine que a equipe de Growth precise explicar o custo de captar participantes para um evento. A campanha de vídeo trouxe visualizações, a de tráfego trouxe visitas e a de inscrição registrou resultados na plataforma. Qual desses números ajuda a decidir quanto investir na próxima edição?
 
-O dashboard entregue em **19 de dezembro de 2026** organiza a análise em torno de três decisões de gestão.
+O dashboard entregue organiza a análise em torno de três decisões de gestão.
 
 | Escolha | O que o gestor consegue fazer |
 | --- | --- |

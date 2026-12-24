@@ -8,7 +8,7 @@
 
 Suppose a growth team needs to explain the cost of recruiting participants for an event. A video campaign generated views, a traffic campaign drove visits and a registration campaign recorded results on the ad platform. Which number should guide the budget for the next event?
 
-Three management decisions shaped the dashboard delivered on **December 19, 2026**.
+Three management decisions shaped the dashboard.
 
 | Decision | What a manager can do |
 | --- | --- |

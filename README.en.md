@@ -220,7 +220,7 @@ I chose environments based on the access each task required and split the work a
 
 ## The platform comes to life
 
-On December 19, 2026, I delivered Sebrae Rio’s Paid Media Management Platform. In the Management Dashboard, I could start with spending on an initiative and drill down to the campaigns, ads and creative behind it.
+I delivered Sebrae Rio’s Paid Media Management Platform. In the Management Dashboard, I could start with spending on an initiative and drill down to the campaigns, ads and creative behind it.
 
 In the demo, set Objective to Registrations and open Results. Compare the ad results with the distinct lead count. Keep the filters in place and switch between Executive, Motion and Atlantic to see which layout works best for you.
 

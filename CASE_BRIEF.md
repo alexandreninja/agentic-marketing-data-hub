@@ -2,7 +2,7 @@
 
 [Português](CASE_BRIEF.md) · [English](CASE_BRIEF.en.md)
 
-A plataforma entregue em 19 de dezembro de 2026 permite acompanhar o caminho do investimento em mídia até as conversões atribuídas a cada iniciativa.
+A plataforma entregue permite acompanhar o caminho do investimento em mídia até as conversões atribuídas a cada iniciativa.
 
 O problema era acompanhar investimentos e resultados de mídia por campanha e por iniciativa. O projeto reuniu três plataformas de anúncios, reconciliou registros de conversão e disponibilizou indicadores, criativos e metodologia em uma interface gerencial. Uma mesma pessoa pode aparecer em mais de uma fonte. Uma inscrição, uma visita e uma visualização de vídeo também têm unidades diferentes. O modelo precisa tratar essas diferenças antes de apresentar um custo comparável.
 

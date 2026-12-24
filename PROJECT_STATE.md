@@ -19,6 +19,6 @@ Alexandre homologou o [refinamento editorial](https://github.com/alexandreninja/
 | Dados fictícios | [Avisos nas três experiências](review/NOTICES.md). Aprovados visualmente em `138c213`. |
 | Ativos visuais | [Diagramas responsivos e prévias dos painéis](review/FOCUS.md). Aguarda aceite integral do portfólio. |
 
-A referência é a entrega gerencial de 19/12/2026. Os arquivos públicos de prova documentam o candidato de portfólio. A revisão de procedência mantém seus recibos em custódia privada.
+A referência é a entrega gerencial. Os arquivos públicos de prova documentam o candidato de portfólio. A revisão de procedência mantém seus recibos em custódia privada.
 
 O checkpoint `eeba5110287e2455a37a7cd0fd7c2753e11ebd96` é a base da Portfolio Edition. A [revisão anterior](review/REVIEW.md) documenta o G3. O [índice de evidências](EVIDENCE_INDEX.json) identifica o material de avaliação e o [catálogo bilíngue](docs/visual/README.md) orienta a produção posterior.

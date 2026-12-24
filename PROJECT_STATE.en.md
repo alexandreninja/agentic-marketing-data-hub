@@ -19,6 +19,6 @@ Alexandre approved the [editorial update](https://github.com/alexandreninja/agen
 | Synthetic data | [Notices in the three experiences](review/NOTICES.en.md). Visually approved at `138c213`. |
 | Visual assets | [Responsive diagrams and dashboard previews](review/FOCUS.en.md). Awaiting final portfolio review. |
 
-The reference is the management platform delivered on December 19, 2026. Public evidence documents the portfolio candidate. Provenance receipts remain in private custody.
+The reference is the management platform delivered. Public evidence documents the portfolio candidate. Provenance receipts remain in private custody.
 
 The Portfolio Edition is based on checkpoint `eeba5110287e2455a37a7cd0fd7c2753e11ebd96`. The [previous review](review/REVIEW.md) covers G3. The [evidence index](EVIDENCE_INDEX.json) identifies review materials. The [bilingual image catalogue](docs/visual/README.en.md) supports subsequent production.
